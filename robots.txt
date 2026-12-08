@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://frandieaigames.com/sitemap.xml
+Sitemap: https://frandiegames.github.io/frandie-ai-games-website/sitemap.xml

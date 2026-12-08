@@ -2,23 +2,19 @@
 
 Hub web de prototipos y experimentos de juegos hechos con inteligencia artificial (Claude), jugables directo desde el navegador.
 
-**Sitio:** https://frandieaigames.com
+**Sitio:** https://frandiegames.github.io/frandie-ai-games-website
 
 ## Juegos
 
-- The Pocket Garden Shop
-- Zárate VN: Ramiro & Natalia
-- QUIERO MATE
 - King of the Playground
+- QUIERO MATE
 - Rise of the Undying
+- SWORDLOOT
+- The Pocket Garden Shop
 - Through the Camera
+- Zárate VN: Ramiro & Natalia
 - Zero Mana
 - Zora's Cards
-- SWORDLOOT
-
-## Estructura
-
-Sitio estático (HTML, CSS y JavaScript, sin dependencias de build). El lobby está en `index.html` y cada juego vive en su propia carpeta (`/<juego>/index.html`), con un botón "← Lobby" para volver. Los guardados de cada juego se almacenan solo en el navegador (localStorage).
 
 ---
 
