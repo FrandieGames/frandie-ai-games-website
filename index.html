@@ -149,7 +149,7 @@ dialog.priv .x{float:right;background:none;border:1px solid var(--line);color:va
 @media (max-width:520px){.grid{grid-template-columns:1fr}.notice{padding:18px}header.wrap{padding-top:112px}.tools{right:14px;top:14px}}
 @media (prefers-reduced-motion:reduce){.track,html{scroll-behavior:auto}}
 </style>
-
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f144c772710346aa88d9f894d76bc4a6"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
 <header class="wrap">
@@ -207,8 +207,6 @@ dialog.priv .x{float:right;background:none;border:1px solid var(--line);color:va
 // =====================================================================
 //  EDITÁ ACÁ — un bloque por juego.
 //  slug = carpeta/URL · stars 1-5 · polish 1-10 · order = antigüedad (mayor = más reciente)
-//  length: 'short' (menos de 30 min) | 'long' (más de 30 min) · endless:true = muestra "Sin final"
-//  devices: [] vacío = no se muestra. Opciones: 'pc', 'mobile'
 // =====================================================================
 const GAMES = [
  {
@@ -221,9 +219,7 @@ const GAMES = [
   "stars": 4,
   "polish": 9,
   "thumb": "the-pocket-garden-shop.jpg",
-  "order": 5,
-  "length": "long",
-  "devices": []
+  "order": 5
  },
  {
   "slug": "zarate-vn",
@@ -236,9 +232,7 @@ const GAMES = [
   "stars": 4,
   "polish": 8,
   "thumb": "zarate-vn.jpg",
-  "order": 1,
-  "length": "short",
-  "devices": []
+  "order": 1
  },
  {
   "slug": "quiero-mate",
@@ -250,9 +244,7 @@ const GAMES = [
   "stars": 5,
   "polish": 7,
   "thumb": "quiero-mate.jpg",
-  "order": 3,
-  "length": "long",
-  "devices": []
+  "order": 3
  },
  {
   "slug": "king-of-the-playground",
@@ -264,9 +256,7 @@ const GAMES = [
   "stars": 5,
   "polish": 7,
   "thumb": "king-of-the-playground.jpg",
-  "order": 4,
-  "length": "short",
-  "devices": []
+  "order": 4
  },
  {
   "slug": "rise-of-the-undying",
@@ -278,9 +268,7 @@ const GAMES = [
   "stars": 5,
   "polish": 8,
   "thumb": "rise-of-the-undying.jpg",
-  "order": 9,
-  "length": "long",
-  "devices": []
+  "order": 9
  },
  {
   "slug": "through-the-camera",
@@ -292,9 +280,7 @@ const GAMES = [
   "stars": 3,
   "polish": 7,
   "thumb": "through-the-camera.jpg",
-  "order": 2,
-  "length": "short",
-  "devices": []
+  "order": 2
  },
  {
   "slug": "zero-mana",
@@ -306,9 +292,7 @@ const GAMES = [
   "stars": 2,
   "polish": 3,
   "thumb": "zero-mana.jpg",
-  "order": 6,
-  "length": "short",
-  "devices": []
+  "order": 6
  },
  {
   "slug": "zoras-cards",
@@ -320,9 +304,7 @@ const GAMES = [
   "stars": 3,
   "polish": 5,
   "thumb": "zoras-cards.jpg",
-  "order": 7,
-  "length": "long",
-  "devices": []
+  "order": 7
  },
  {
   "slug": "swordloot",
@@ -334,9 +316,7 @@ const GAMES = [
   "stars": 2,
   "polish": 2,
   "thumb": "swordloot.jpg",
-  "order": 8,
-  "length": "short",
-  "devices": []
+  "order": 8
  }
 ];
 
@@ -400,13 +380,6 @@ function badges(g){
   if(recentUpd(g.slug))b.push(`<span class="badge upd">${t.bUpd}</span>`);
   return b.length?`<div class="badges">${b.join('')}</div>`:'';
 }
-function chips(g){
-  const t=T(),c=[];
-  if(g.length)c.push(`⏱ ${t.len[g.length]}`);
-  if(g.endless)c.push(`♾ ${t.endless}`);
-  (g.devices||[]).forEach(d=>c.push((d==='pc'?'🖥 ':'📱 ')+t.dev[d]));
-  return c.length?`<div class="chips">${c.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`:'';
-}
 function card(g){
   const t=T(),stars=[1,2,3,4,5].map(i=>`<span class="${i<=g.stars?'on':''}">★</span>`).join('');
   const upd=recentUpd(g.slug)?`<span class="updlink" data-goto="novedades">${t.seeChanges}</span>`:'';
@@ -415,7 +388,7 @@ function card(g){
     <div class="body">
       <h3>${esc(gTitle(g))}</h3>
       <p>${esc(gDesc(g))}</p>
-      ${chips(g)}${upd}
+      ${upd}
       <div class="meta">
         <div class="row"><span class="lbl">${t.myRating}</span><span class="stars" role="img" aria-label="${g.stars}/5">${stars}</span></div>
         <div class="row"><span class="lbl">${t.polish}</span><div class="bar" role="img" aria-label="${t.polish} ${g.polish}/10"><i style="width:${g.polish*10}%;--full:${(100/(g.polish/10)).toFixed(0)}%"></i></div><span class="num">${g.polish}/10</span></div>
