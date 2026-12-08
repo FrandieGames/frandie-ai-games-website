@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta name="description" content="Duelos de cartas contra la IA en una aldea que heredó los hechizos del mago Zora. Armá tu mazo, descubrí cartas nuevas y desentrañá el misterio de las cartas originales."><link rel="canonical" href="https://frandieaigames.com/zoras-cards/"><meta property="og:type" content="website"><meta property="og:site_name" content="Frandie AI Games"><meta property="og:title" content="Zora&#x27;s Cards · Frandie AI Games"><meta property="og:description" content="Duelos de cartas contra la IA en una aldea que heredó los hechizos del mago Zora. Armá tu mazo, descubrí cartas nuevas y desentrañá el misterio de las cartas originales."><meta property="og:url" content="https://frandieaigames.com/zoras-cards/"><meta property="og:image" content="https://frandieaigames.com/assets/thumbs/zoras-cards.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Zora&#x27;s Cards · Frandie AI Games"><meta name="twitter:description" content="Duelos de cartas contra la IA en una aldea que heredó los hechizos del mago Zora. Armá tu mazo, descubrí cartas nuevas y desentrañá el misterio de las cartas originales."><meta name="twitter:image" content="https://frandieaigames.com/assets/thumbs/zoras-cards.jpg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zora's Cards</title>
+<style>
+:root{--bg:#12141a;--panel:#1c2029;--stone:#262b36;--stone2:#313846;--gold:#d9b25a;--parch:#efe4c8;--red:#d04a40;--blue:#4c7fd0;--green:#58c56b;
+--s:min(calc((100dvh - 210px)/3),calc((100vw - 290px)/6.3),134px)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--parch);font-family:Georgia,"Palatino Linotype",serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font-family:inherit;color:#201607;background:linear-gradient(#ecc977,#c9973a);border:2px solid #6b4a14;border-radius:10px;padding:.55em 1.1em;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #5a3d10}
+button:hover{filter:brightness(1.1)}button:active{transform:translateY(2px);box-shadow:0 1px 0 #5a3d10}
+button:disabled{filter:grayscale(1) brightness(.6);cursor:default}
+button.ghost{background:transparent;color:var(--parch);border-color:#5b6272;box-shadow:none}
+button.sm{font-size:.82rem;padding:.35em .7em}
+#app{height:100dvh;width:100vw;position:relative;background:radial-gradient(ellipse at 50% 40%,#232836 0%,#12141a 75%)}
+.screen{height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:24px 16px;gap:16px}
+h1{font-size:clamp(2.4rem,7vw,4.2rem);margin:0;color:var(--gold);letter-spacing:.04em;text-shadow:0 3px 0 #4a3209,0 0 30px rgba(217,178,90,.35)}
+h2{margin:0;color:var(--gold);font-size:1.6rem}
+.lore{max-width:640px;line-height:1.55;text-align:center;color:#cfc6ae;font-size:.98rem}
+.credit{margin-top:auto;font-size:.8rem;color:#7d8394}
+.row3{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.col{display:flex;flex-direction:column;gap:12px;align-items:center}
+/* tazos */
+.tazo{width:var(--s);height:var(--s);border-radius:50%;position:relative;flex:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.55));transition:transform .15s}
+.tazo svg{width:100%;height:100%;display:block;overflow:visible}
+.tazo .dood{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;shape-rendering:crispEdges}
+.tn{font:700 13px Georgia,serif;fill:#fbe9b8;letter-spacing:.4px}
+.tt{font:700 12px Georgia,serif;fill:#ffd76a;letter-spacing:2px}
+.efx{font:13.5px/1.2 Georgia,serif;color:#1d1a14;text-align:center;display:flex;align-items:center;justify-content:center;height:100%}
+.badge{position:absolute;top:-4%;right:-4%;background:#111;border:2px solid var(--gold);border-radius:50%;width:30%;height:30%;display:flex;align-items:center;justify-content:center;font:700 calc(var(--s)*.15) system-ui;color:#fff}
+.badge.l{right:auto;left:-4%;border-color:#8fd4ff}
+.tazo.acted{filter:drop-shadow(0 4px 5px rgba(0,0,0,.55)) saturate(.55) brightness(.85)}
+.die{animation:die .38s forwards}
+@keyframes die{to{transform:scale(.2) rotate(200deg);opacity:0}}
+.shake{animation:shake .2s}
+@keyframes shake{25%{transform:translate(-6px,2px)}50%{transform:translate(6px,-2px)}75%{transform:translate(-4px,0)}}
+.pop{animation:pop .3s}
+@keyframes pop{from{transform:scale(1.5);opacity:0}}
+/* duelo */
+#duel{height:100%;display:grid;grid-template-columns:1fr 250px;grid-template-rows:100%}
+#table{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 10px;min-width:0;height:100%}
+.hud{width:100%;max-width:calc(var(--s)*6.6);display:flex;align-items:center;gap:12px;min-height:40px}
+.who{font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.hearts{display:inline-flex;gap:3px;font-size:1.5rem;line-height:1;padding:2px 8px;border-radius:12px}
+.hearts i{font-style:normal;color:#e23b3b;text-shadow:0 0 8px rgba(226,59,59,.6)}.hearts i.off{color:#3a3f4c;text-shadow:none}
+.hearts.hl{outline:3px solid var(--red);animation:pulse 1s infinite;cursor:pointer}
+.rhand{display:flex;margin-left:auto}.rhand .mini{width:34px;height:34px;border-radius:50%;margin-left:-10px;background:radial-gradient(#2b3a6b,#131a33);border:2px solid var(--gold)}
+.board{background:linear-gradient(#2a2f3a,#20242d);border:3px solid #0c0d11;outline:2px solid #3b4252;border-radius:18px;padding:calc(var(--s)*.1) calc(var(--s)*.16);display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
+.brow{display:flex;gap:calc(var(--s)*.22);align-items:center;justify-content:center}
+.slot,.pile{width:calc(var(--s)*1.08);height:calc(var(--s)*1.08);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.slot{background:radial-gradient(#3a4150,#2a303c);border:2px dashed #596175;cursor:pointer}
+.pile{border:2px solid #444b5b;background:#1a1d25}
+.pile .lbl{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);background:#0d0e12;border:1px solid #596175;border-radius:8px;font:700 .72rem system-ui;padding:1px 7px;white-space:nowrap;z-index:3}
+.pile .skull{font-size:calc(var(--s)*.4);opacity:.25}
+.pile .tazo{width:calc(var(--s)*.94);height:calc(var(--s)*.94)}
+.pile.grave .tazo{filter:grayscale(.8) brightness(.7)}
+.slot.hl{border:3px solid var(--green);animation:pulse 1s infinite}
+.slot.hl.en{border-color:var(--red)}
+.slot.sel{border:3px solid var(--gold);box-shadow:0 0 18px var(--gold)}
+@keyframes pulse{50%{box-shadow:0 0 16px 3px currentColor}}
+.slot.hl{color:var(--green)}.slot.hl.en,.hearts.hl{color:var(--red)}
+.mid{display:flex;align-items:center;justify-content:center;gap:10px;min-height:34px;border-top:1px solid #454c5c;border-bottom:1px solid #454c5c;margin:2px 0}
+#msg{font-size:.92rem;color:#e9dfc3;text-align:center;padding:0 6px}
+#actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#hint{font-size:.85rem;color:#b9c0d0;font-style:italic;text-align:right}
+#hand{display:flex;justify-content:center;min-height:var(--s);padding-top:6px}
+#hand .tazo{cursor:pointer;margin:0 calc(var(--s)*-.03)}
+#hand .tazo:hover{transform:translateY(-8%)}
+#hand .tazo.sel{transform:translateY(-16%);filter:drop-shadow(0 0 12px var(--gold))}
+#hand.discard .tazo{filter:drop-shadow(0 0 8px var(--red))}
+#side{background:#171a21;border-left:2px solid #0c0d11;padding:12px;display:flex;flex-direction:column;gap:10px;align-items:center;overflow:auto}
+#insp{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:.86rem;min-height:330px}
+#insp .tazo{--s:210px}
+#insp b{color:var(--gold);font-size:1.02rem}
+#insp .d{color:#cfc6ae;line-height:1.35}
+#insp .st{font:700 .95rem system-ui}
+.turninfo{font-size:.8rem;color:#8d93a3;text-align:center}
+/* overlays */
+.ov{position:absolute;inset:0;background:rgba(8,9,12,.78);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.box{background:var(--panel);border:2px solid var(--gold);border-radius:16px;padding:22px 26px;display:flex;flex-direction:column;gap:12px;align-items:center;max-width:560px;max-height:92%;overflow:auto;text-align:center}
+.box.wide{max-width:820px}
+#splash{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:40}
+#splash .tazo{--s:min(250px,60vw);animation:pop .3s}
+/* rivales */
+.rival{background:var(--panel);border:2px solid #444b5b;border-radius:16px;padding:16px;width:240px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;text-align:center;transition:.15s}
+.rival:hover{border-color:var(--gold);transform:translateY(-4px)}
+.rival .tazo{--s:120px}.rival small{color:#aab0bf;line-height:1.35}.rival q{font-style:italic;color:#cfc6ae;font-size:.88rem}
+.diff{color:var(--gold);letter-spacing:3px}
+/* rps */
+.rps{font-size:3rem;width:110px;height:110px;border-radius:50%;padding:0}
+.rpsShow{font-size:4rem;display:flex;gap:40px;align-items:center}
+/* mazo */
+.grid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:1100px;--s:104px}
+.gc{display:flex;flex-direction:column;align-items:center;gap:4px;font:.74rem system-ui;color:#b9c0d0}
+.gc.un .tazo{filter:grayscale(1) brightness(.45)}
+.gc .pm{display:flex;gap:6px;align-items:center}
+.gc .pm button{padding:0 .5em;font-size:.9rem;border-radius:6px;box-shadow:none}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;position:sticky;top:-24px;background:#12141af0;padding:10px;z-index:5;border-radius:12px}
+.rules{text-align:left;line-height:1.5;font-size:.92rem;color:#d8cfb6}.rules li{margin-bottom:4px}
+#pauseBtn{margin-left:8px}
+
+.coin{display:inline-block;width:.95em;height:.95em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#e0b040 55%,#a8781e);border:2px solid #6b4a14;vertical-align:-.14em;margin-right:.3em}
+.tazo.orig{animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 14px #ffd84a) drop-shadow(0 4px 5px rgba(0,0,0,.55))}}
+.map{position:relative;width:min(1000px,96vw,calc((100dvh - 150px)*1.6667));aspect-ratio:5/3;flex:none;margin-bottom:24px}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-38%);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;--s:clamp(38px,6.6vw,70px);text-align:center;z-index:2}
+.node b{font-size:clamp(.6rem,1.3vw,.85rem);color:#2b1d0c;background:#f6ecd0ee;border:1px solid #8a6a3a;border-radius:8px;padding:0 6px;white-space:nowrap}
+.node small{font-size:clamp(.52rem,1.05vw,.72rem);color:#4a3418;font-style:italic;white-space:nowrap}
+.node.locked .tazo{filter:grayscale(1) brightness(.5)}
+.node .stt{position:absolute;top:-6px;right:-8px;font:700 .75rem system-ui;background:#2b1d0c;color:#ffd76a;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;border:2px solid #ffd76a;z-index:3}
+.node .og{position:absolute;bottom:-4px;left:-8px;font-size:.8rem;color:#ffd84a;text-shadow:0 0 6px #000,0 0 2px #000;z-index:3}
+.node.next .tazo{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.node .ico{width:var(--s);height:var(--s);border-radius:50%;background:#f6ecd0;border:3px solid #8a6a3a;display:flex;align-items:center;justify-content:center;font-size:calc(var(--s)*.46)}
+.topbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.talk{display:flex;gap:16px;align-items:center;text-align:left;max-width:600px}
+.talk .tazo{--s:110px}
+.talk p{margin:0;font-size:1.06rem;line-height:1.5}
+.talk .nm{color:var(--gold);font-weight:700;margin-bottom:4px}
+.pack{width:190px;height:250px;border-radius:14px;border:3px solid #6b4a14;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#201607;box-shadow:0 6px 0 #3a280a;text-align:center;padding:12px}
+.pack.p1{background:linear-gradient(160deg,#efe4c8,#c9b07a)}
+.pack.p2{background:linear-gradient(160deg,#ffe48a,#c9973a 60%,#8a5a1c)}
+.pack .z{font:700 64px Georgia,serif;color:transparent;-webkit-text-stroke:2px #6b4a14}
+.pack small{font-size:.8rem;line-height:1.3}
+.rar{font:700 .7rem system-ui;letter-spacing:.05em;padding:0 7px;border-radius:8px;border:1px solid;white-space:nowrap}
+.rC{color:#d8b583;border-color:#b08d57}.rR{color:#9fc5e8;border-color:#9fc5e8}.rE{color:#d9a5ff;border-color:#c27cf0}.rO{color:#ffd84a;border-color:#ffd84a}
+.flipc{cursor:pointer}.flipc:hover{transform:scale(1.05)}
+#log{width:100%;flex:1;min-height:120px;overflow:auto;font-size:.76rem;line-height:1.35;color:#b9c0d0;border-top:1px solid #333a48;padding-top:6px;display:flex;flex-direction:column;gap:3px}
+#log .sep{color:var(--gold);font-weight:700;margin-top:4px}
+#log .ev{color:#9fd3ff}
+.face{--s:40px;display:inline-block}
+#bub{position:absolute;top:50px;left:14px;max-width:320px;background:#f6ecd0;color:#2b1d0c;border:2px solid #6b4a14;border-radius:12px;padding:6px 10px;font-size:.9rem;z-index:42;pointer-events:none;opacity:0;transform:translateY(-6px);transition:.2s}
+#bub.on{opacity:1;transform:none}
+#bub:before{content:'';position:absolute;top:-9px;left:20px;border:8px solid transparent;border-bottom-color:#6b4a14;border-top:0}
+#evb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:44}
+#evb .eb{background:#171a21f2;border:2px solid var(--gold);border-radius:16px;padding:14px 22px;text-align:center;max-width:420px;animation:pop .3s}
+#evb .eb .i{font-size:2.6rem}
+#evb .eb b{display:block;color:var(--gold);font-size:1.3rem;letter-spacing:.05em}
+.evchip{font-size:.78rem;color:#cfd6e4;background:#0d0e12;border:1px solid #596175;border-radius:8px;padding:1px 8px;white-space:nowrap}
+.fx{position:fixed;pointer-events:none;z-index:45;display:flex;align-items:center;justify-content:center}
+.fx .rg{position:absolute;inset:6%;border-radius:50%;border:4px solid var(--c);box-shadow:0 0 22px var(--c),inset 0 0 22px var(--c);animation:fxr .9s ease-out forwards}
+@keyframes fxr{from{transform:scale(.55);opacity:1}to{transform:scale(1.3);opacity:0}}
+.fx .lb{position:relative;font:800 1.45rem system-ui;color:var(--c);text-shadow:0 2px 0 #000,0 0 10px #000;animation:fxl 1.1s ease-out forwards;white-space:nowrap}
+@keyframes fxl{from{transform:translateY(12px) scale(.8);opacity:0}25%{opacity:1;transform:none}to{transform:translateY(-46px);opacity:0}}
+.fx svg{position:absolute;width:60%;height:130%;animation:bolt .5s steps(2) forwards}
+@keyframes bolt{0%,60%{opacity:1}30%,100%{opacity:0}}
+.mob{display:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:.85rem;align-items:center}
+.filters select,.topbar input[type=text]{background:#1c2029;color:var(--parch);border:1px solid #596175;border-radius:8px;padding:4px 8px;font-family:inherit;font-size:.9rem}
+.chip{border-radius:16px;padding:.3em .8em;font-size:.82rem;box-shadow:none}
+.chip.on{outline:2px solid #fff}
+#insp.dinsp{position:fixed;right:12px;bottom:12px;width:240px;min-height:0;background:#171a21f2;border:1px solid #444b5b;border-radius:12px;padding:10px;z-index:20;pointer-events:none}
+#insp.dinsp:empty{display:none}
+#insp.dinsp .tazo{--s:120px}
+#coach{position:absolute;right:12px;bottom:12px;width:240px;z-index:60;background:#f6ecd0;color:#2b1d0c;border:3px solid #6b4a14;border-radius:14px;padding:12px;font-size:.9rem;line-height:1.4;box-shadow:0 6px 20px #000a;display:flex;flex-direction:column;gap:8px}
+#coach:empty{display:none}
+#coach .row{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+#coach .tt{font:700 .72rem system-ui;color:#8a5a1c;letter-spacing:.06em}
+#coach.nudge{animation:shake .3s}
+.tutHL{outline:3px solid #ffd84a!important;outline-offset:3px;animation:pulse 1s infinite;color:#ffd84a}
+.tazo.tutHL,.slot.tutHL,.pile.tutHL{border-radius:50%}
+@media (max-width:820px){
+ :root{--s:min(calc((100dvh - 330px)/2.4),13.6vw)}
+ #duel{grid-template-columns:1fr}
+ #table{justify-content:flex-start;gap:8px}
+ #hand{--s:min(19vw,120px);margin-top:auto}
+ #side{position:absolute;left:6px;right:6px;bottom:calc(min(19vw,120px) + 70px);background:#171a21e8;border:1px solid #444b5b;border-radius:10px;padding:6px 10px;pointer-events:none;z-index:30}
+ #side .turninfo{display:none}
+ #insp{min-height:0;font-size:.74rem;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;text-align:left;gap:4px 10px}
+ #insp .tazo{--s:72px}#insp:empty{display:none}
+ #hint{display:none}
+ #log{display:none} .mob{display:inline-flex} #bub{top:46px;max-width:80vw}
+ #side:not(:has(#insp:not(:empty))){display:none}
+ #insp.dinsp{left:6px;right:6px;width:auto}
+ #insp.dinsp .tazo{--s:72px}
+ #coach{left:6px;right:6px;width:auto;bottom:calc(min(19vw,120px) + 24px)}
+}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<path id="arcB" d="M 8 100 A 92 92 0 0 0 192 100"/>
+<path id="arcT" d="M 17 100 A 83 83 0 0 1 183 100"/>
+<radialGradient id="gM" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#b9452f"/><stop offset="1" stop-color="#5c1710"/></radialGradient>
+<radialGradient id="gE" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#2a8f8a"/><stop offset="1" stop-color="#0c3640"/></radialGradient>
+<radialGradient id="gB" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#33457f"/><stop offset="1" stop-color="#10162e"/></radialGradient>
+<radialGradient id="gO" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#f3cf63"/><stop offset="1" stop-color="#7a4f0e"/></radialGradient>
+<radialGradient id="gP" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1ecdb"/></radialGradient>
+</defs>
+</svg>
+<div id="app"></div>
+<script>
+"use strict";
+/* ================= utilidades ================= */
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let G=null,PAUSED=false,UID=0;
+async function sleep(ms){const g=G;await new Promise(r=>setTimeout(r,ms));while(PAUSED&&G===g)await new Promise(r=>setTimeout(r,100));if(G!==g)throw new Error('abort')}
+window.addEventListener('unhandledrejection',e=>e.preventDefault());
+const DIRECT_PER_TURN=1; // golpes directos permitidos por turno (balance)
+
+/* ================= cartas ================= */
+const K='#111';
+const p=(d,c=K)=>`<path d="${d}" stroke="${c}"/>`;
+const ci=(x,y,r,c=K)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${c}"/>`;
+const el=(x,y,rx,ry,c=K)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" stroke="${c}"/>`;
+const DOOD={
+limo:c=>p('M20 76 Q14 46 35 36 Q50 22 66 36 Q88 46 80 76 Q50 84 20 76Z',c)+ci(40,54,4)+ci(60,54,4)+p('M42 66 Q50 72 58 66')+p('M30 80 Q28 88 34 85',c),
+duende:c=>ci(50,36,13,c)+p('M38 34 L20 26 L39 43 M62 34 L80 26 L61 43',c)+ci(45,34,2)+ci(55,34,2)+p('M43 41 Q50 47 57 41')+p('M50 49 L50 72 M50 57 L36 66 M50 57 L66 62 M50 72 L42 88 M50 72 L58 88')+p('M66 62 L76 48 M63 58 L70 64'),
+murcielago:c=>el(50,52,8,11,c)+p('M42 48 Q28 28 10 40 Q20 44 17 55 Q26 50 30 59 Q36 53 42 58',c)+p('M58 48 Q72 28 90 40 Q80 44 83 55 Q74 50 70 59 Q64 53 58 58',c)+p('M45 42 L43 33 L49 41 M55 42 L57 33 L51 41')+ci(47,49,1.5)+ci(53,49,1.5)+p('M47 57 L48 61 M53 57 L52 61'),
+arana:c=>ci(50,58,13,c)+ci(50,38,7)+p('M38 52 L22 42 L14 52 M37 57 L20 54 L12 66 M38 63 L22 68 L16 80 M41 68 L31 78 L29 88')+p('M62 52 L78 42 L86 52 M63 57 L80 54 L88 66 M62 63 L78 68 L84 80 M59 68 L69 78 L71 88')+ci(47,37,1.5,c)+ci(53,37,1.5,c),
+serpiente:c=>p('M20 82 Q42 72 30 60 Q18 46 40 42 Q64 38 52 55 Q44 70 64 68 Q86 62 78 40 Q76 30 68 28',c)+el(63,25,9,6,c)+ci(61,23,1.5)+p('M54 25 L45 23 M45 23 L40 19 M45 23 L40 27','#e8281e'),
+lobo:c=>p('M25 52 Q45 44 70 50 L72 64 Q45 68 27 64Z',c)+p('M70 50 L80 36 L84 44 L94 48 L84 56 L72 58')+p('M80 36 L78 27 L86 35')+p('M32 64 L30 84 M42 65 L42 84 M60 65 L60 84 M68 64 L70 84')+p('M25 52 Q12 46 10 33',c)+ci(84,46,1.5)+p('M86 54 L88 57 L90 53'),
+esqueleto:c=>ci(50,28,12)+ci(45,27,3)+ci(55,27,3)+p('M44 38 L44 45 L56 45 L56 38 M48 40 L48 45 M52 40 L52 45')+p('M50 45 L50 70 M40 52 L60 52 M41 58 L59 58 M43 64 L57 64 M40 52 L30 66 M60 52 L72 62 M50 70 L42 90 M50 70 L58 90')+p('M72 66 L82 38 M70 56 L78 60',c),
+fantasma:c=>p('M30 82 L30 46 Q30 22 50 22 Q70 22 70 46 L70 82 L62 74 L56 82 L50 74 L44 82 L38 74 Z',c)+el(43,42,3,5)+el(57,42,3,5)+ci(50,58,4),
+hada:c=>ci(50,30,8)+p('M50 38 L50 46 M46 68 L44 82 M54 68 L56 82')+p('M50 46 L39 68 L61 68Z',c)+p('M47 44 Q26 22 22 44 Q26 58 46 52',c)+p('M53 44 Q74 22 78 44 Q74 58 54 52',c)+ci(47,29,1)+ci(53,29,1)+p('M52 50 L70 40 M70 33 L70 47 M63 40 L77 40','#e0a800'),
+mago:c=>p('M34 34 L50 8 L66 34Z',c)+p('M27 34 L73 34',c)+ci(50,43,8)+p('M43 48 L50 66 L57 48')+p('M41 52 L32 88 L68 88 L59 52')+p('M76 32 L76 88')+ci(76,26,5,c)+ci(47,42,1)+ci(53,42,1),
+ogro:c=>p('M28 88 L26 56 Q28 41 50 41 Q72 41 74 56 L72 88',c)+p('M38 41 Q36 20 50 20 Q64 20 62 41',c)+ci(45,30,2)+ci(55,30,2)+p('M43 37 L57 37 M45 37 L44 31 M55 37 L56 31')+p('M26 56 L14 72 M74 56 L84 46')+p('M84 46 L92 22 L80 24Z')+ci(50,68,2),
+ciclope:c=>ci(50,30,15,c)+ci(50,28,6)+ci(50,28,1.5)+p('M44 40 L56 40')+p('M44 16 L40 6 M56 16 L60 6')+p('M36 46 L32 78 L68 78 L64 46',c)+p('M35 52 L18 62 M65 52 L82 62 M42 78 L42 92 M58 78 L58 92'),
+caballero:c=>p('M38 38 L38 24 Q50 12 62 24 L62 38Z')+p('M40 28 L60 28 M50 28 L50 38')+p('M50 14 Q58 3 68 9',c)+p('M40 40 L40 66 L60 66 L60 40Z M44 66 L44 88 M56 66 L56 88')+p('M18 44 L36 44 L36 58 Q27 70 18 58Z M27 48 L27 60',c)+p('M60 46 L74 50 M74 58 L74 16 M68 46 L80 46'),
+ent:c=>p('M42 90 L44 50 M58 90 L56 50 M42 90 L33 92 M58 90 L67 92 M43 62 L28 56 L22 62 M57 62 L72 56 L78 62','#8a5a1c')+p('M30 50 Q13 40 28 28 Q28 12 46 16 Q58 5 68 18 Q87 22 76 38 Q85 50 68 50 Z',c)+ci(46,64,2)+ci(54,64,2)+p('M46 74 Q50 78 54 74'),
+golem:c=>p('M40 14 H60 V30 H40Z')+p('M30 32 H70 V64 H30Z',c)+p('M30 36 H16 V62 H26 M70 36 H84 V62 H74 M36 64 V88 H46 V64 M54 64 V88 H64 V64')+p('M44 21 H48 M52 21 H56',c)+p('M48 38 L54 46 L48 54',c),
+dragon:c=>p('M30 70 Q28 50 46 47 Q64 45 66 60 Q66 76 50 79 Q38 81 30 70Z',c)+p('M60 48 Q66 30 76 26 L90 24 L88 33 L76 37',c)+ci(79,29,1.5)+p('M76 26 L71 15')+p('M44 46 L30 16 L49 28 L58 12 L60 45')+p('M30 70 Q14 75 10 60 L5 65 M10 60 L15 55',c)+p('M40 79 L38 90 M56 78 L58 90')+p('M91 28 L99 25 M91 30 L98 33','#e8281e')
+};
+const ACC=[null,
+c=>ci(14,18,5,c)+ci(24,10,3,c)+ci(84,84,4,c),
+c=>p('M14 26 Q7 15 16 5 Q16 12 22 12 Q27 21 20 27Z',c)+p('M82 92 Q77 84 83 77 Q84 82 88 83 Q91 89 86 93Z',c),
+c=>p('M16 6 V26 M6 16 H26 M9 9 L23 23 M23 9 L9 23',c),
+c=>p('M16 16 Q22 10 24 18 Q24 28 12 26 Q4 20 10 10 Q18 2 28 8',c),
+c=>p('M19 3 L10 16 L18 16 L11 29',c)+p('M88 70 L82 80 L88 80 L83 90',c),
+c=>p('M5 27 L12 15 L20 27Z M18 27 L24 20 L29 27Z',c),
+c=>p('M7 25 Q9 8 27 7 Q25 24 7 25Z M7 25 L20 12',c),
+c=>p('M22 5 Q8 9 11 23 Q20 30 27 21 Q15 21 22 5Z',c),
+c=>p('M5 16 Q16 4 27 16 Q16 28 5 16Z',c)+ci(16,16,3.5,c),
+c=>p('M16 4 L26 14 L16 28 L6 14Z M6 14 H26',c)+p('M86 76 L92 82 L86 92 L80 82Z',c)
+];
+const VAR=[{s:'',a:0,d:0},{s:'del Pantano',a:-1,d:1,col:'#6b8e23'},{s:'de Fuego',a:1,d:-1,col:'#e8281e'},{s:'de Hielo',a:0,d:1,col:'#1fa6e0'},{s:'de las Sombras',a:1,d:0,col:'#7a2fb5'},{s:'del Trueno',a:2,d:-1,col:'#e0a800'},{s:'de Piedra',a:-1,d:2,col:'#7d7d7d'},{s:'del Bosque',a:0,d:0,col:'#1e9e3a'},{s:'de la Luna',a:1,d:1,col:'#3b55d9'},{s:'del Abismo',a:2,d:0,col:'#b0126f'},{s:'de Cristal',a:0,d:2,col:'#ff5fb0'}];
+const ARCH=[['limo','Limo',1,2,'#2bb673'],['duende','Duende',2,1,'#2e9e2e'],['murcielago','Murciélago',2,1,'#8a4bd0'],['arana','Araña',2,2,'#c0392b'],['serpiente','Serpiente',3,1,'#3aa655'],['lobo','Lobo',3,2,'#6e7b8b'],['esqueleto','Esqueleto',3,2,'#2a6fdb'],['fantasma','Fantasma',2,3,'#5aa9e6'],['hada','Hada',1,3,'#ff6fb5'],['mago','Mago',4,1,'#3b55d9'],['ogro','Ogro',3,3,'#7aa32b'],['ciclope','Cíclope',4,2,'#d98a2b'],['caballero','Caballero',3,5,'#c0392b'],['ent','Ent',2,4,'#1e9e3a'],['golem','Gólem',3,4,'#a0763a'],['dragon','Dragón',4,3,'#e8281e']];
+const c15=n=>Math.max(1,Math.min(5,n)), cl=n=>Math.max(0,Math.min(7,n));
+const CARDS={},ALL=[];
+ARCH.forEach(([k,n,a,d,col])=>VAR.forEach((v,vi)=>{const id=k+'_'+vi;CARDS[id]={id,kind:'m',arch:k,vi,name:n+(v.s?' '+v.s:''),atk:c15(a+v.a),def:c15(d+v.d),col:v.col||col};ALL.push(id)}));
+function statsFor(c,lvl){let a=c.atk,d=c.def;if(lvl>=2){if(a<5)a++;else if(d<5)d++}if(lvl>=3){if(d<5)d++;else if(a<5)a++}return{atk:a,def:d}}
+
+/* ---- habilidades y costo ---- */
+const AB={limo:['Viscoso','Si lo destruyen en combate, vuelve a tu mano.'],duende:['Ratero','Si da un golpe directo, robás 1 carta.'],murcielago:['Vuelo','Puede dar golpe directo si todos los monstruos rivales están dados vuelta.'],arana:['Telaraña','Quien la destruye en combate queda congelado un turno.'],serpiente:['Veneno','Quien la destruye en combate pierde 2 ⚔.'],lobo:['Cazador','+1 ⚔ al atacar a un monstruo dado vuelta.'],esqueleto:['Rearmarse','Al ser destruido en combate, 50% de volver a tu mano.'],fantasma:['Intangible','No puede ser atacado por monstruos con 4 ⚔ o más.'],hada:['Polvo de hada','Al entrar, +1 🛡 a tus otros monstruos.'],mago:['Conjuro','Al entrar, robás 1 carta.'],ogro:['Bruto','Gana +1 ⚔ cada vez que destruye un monstruo en combate.'],ciclope:['Ojo certero','Estando en ataque, gana los empates de combate.'],caballero:['Guardia','Dado vuelta, obliga al rival a atacarlo a él primero.'],ent:['Corteza','Inmune a las cartas de efecto rivales con objetivo.'],golem:['Pisotón','Al entrar, da vuelta a un monstruo rival al azar.'],dragon:['Aliento','Al entrar, −1 🛡 a todos los monstruos rivales.']};
+const arch=m=>CARDS[m.id].arch;
+const needsCost=id=>{const c=CARDS[id];return c.kind==='m'&&c.atk+c.def>=7};
+const freeze=m=>{m.frozen=m.owner===G.turn?2:1};
+function atkTargets(side,a){let en=mons(1-side);const g=en.filter(x=>arch(x.m)==='caballero'&&x.m.pos==='def');if(g.length)en=g;return en.filter(x=>!(arch(x.m)==='fantasma'&&a.atk>=4))}
+function canDirect(side,a){const en=mons(1-side);return G.s[side].direct<DIRECT_PER_TURN&&!(G.fog>G.turnNum)&&(!en.length||(arch(a)==='murcielago'&&en.every(x=>x.m.pos==='def')))}
+function outcome(a,d){const ea=a.atk+(arch(a)==='lobo'&&d.pos==='def'?1:0),dv=d.pos==='atk'?d.atk:d.def;let ka=false,kd=false;
+ if(ea>dv)kd=true;else if(ea<dv)ka=true;else{const aC=arch(a)==='ciclope',dC=arch(d)==='ciclope'&&d.pos==='atk';if(aC&&!dC)kd=true;else if(dC&&!aC)ka=true;else if(d.pos==='atk')ka=kd=true}
+ return{ka,kd,ea,dv}}
+/* ---- efectos ---- */
+const mons=(side,f=()=>true)=>G.s[side].field.map((m,i)=>m&&f(m)?{side,slot:i,m}:null).filter(Boolean);
+const M=t=>G.s[t.side].field[t.slot];
+const buff=(da,dd)=>async(s,t)=>{const m=M(t);m.atk=cl(m.atk+da);m.def=cl(m.def+dd)};
+const tog=m=>{m.pos=m.pos==='atk'?'def':'atk'};
+const EFF=[
+{name:'Piedra de Afilar',desc:'+1 ⚔ a un monstruo tuyo.',tg:'own',run:buff(1,0),ai:'batk',n:1,sym:'⚔'},
+{name:'Furia de Zora',desc:'+2 ⚔ a un monstruo tuyo.',tg:'own',run:buff(2,0),ai:'batk',n:2,sym:'⚔'},
+{name:'Escudo de Roble',desc:'+1 🛡 a un monstruo tuyo.',tg:'own',run:buff(0,1),ai:'bdef',n:1,sym:'🛡'},
+{name:'Muralla Viva',desc:'+2 🛡 a un monstruo tuyo.',tg:'own',run:buff(0,2),ai:'bdef',n:2,sym:'🛡'},
+{name:'Candado',desc:'El rival no roba carta en su próximo turno.',tg:'none',ok:s=>!G.s[1-s].noDraw,run:async s=>{G.s[1-s].noDraw=true},ai:'always',sym:'🔒'},
+{name:'Mal de Ojo',desc:'−1 ⚔ a un monstruo rival.',tg:'enemy',run:buff(-1,0),ai:'deb',sym:'☠'},
+{name:'Maldición Gris',desc:'−2 ⚔ a un monstruo rival.',tg:'enemy',run:buff(-2,0),ai:'deb',sym:'☠'},
+{name:'Óxido',desc:'−1 🛡 a un monstruo rival.',tg:'enemy',run:buff(0,-1),ai:'deb',sym:'☠'},
+{name:'Grieta',desc:'−2 🛡 a un monstruo rival.',tg:'enemy',run:buff(0,-2),ai:'deb',sym:'☠'},
+{name:'Cambalache',desc:'Entregá una carta de tu mano y recibí una al azar de la mano rival.',tg:'none',ok:s=>G.s[s].hand.length>=2&&G.s[1-s].hand.length>=1,run:async s=>{const me=G.s[s],op=G.s[1-s];let gi;
+ if(s===0){G.mode='give';G.busy=false;say('Cambalache: tocá la carta de tu mano que entregás.');render();gi=await new Promise(r=>G.giveRes=r);G.busy=true;G.mode='play'}
+ else gi=best(me.hand.map((c,i)=>({c,i})),x=>-val(x.c)).i;
+ const ti=rnd(op.hand.length),a=me.hand[gi],b=op.hand[ti];a.owner=1-s;b.owner=s;me.hand[gi]=b;op.hand[ti]=a;sfx('flip');
+ say(s===0?`Entregás ${CARDS[a.id].name} y recibís ${CARDS[b.id].name}.`:`${G.rival.name} te da ${CARDS[a.id].name} y se lleva ${CARDS[b.id].name}.`);render();await sleep(900)},ai:'trade',sym:'⇄'},
+{name:'Rayo',desc:'Destruye un monstruo rival con 3 ⚔ o menos.',tg:'enemy',f:m=>m.atk<=3,run:async(s,t)=>{await kill(t.side,t.slot)},ai:'kill',sym:'⚡'},
+{name:'Juicio de Zora',desc:'Destruye un monstruo rival.',tg:'enemy',run:async(s,t)=>{await kill(t.side,t.slot)},ai:'kill',sym:'⚡'},
+{name:'Baraja Rápida',desc:'Robá 2 cartas.',tg:'none',ok:s=>G.s[s].deck.length>0,run:async s=>{drawCard(G.s[s]);drawCard(G.s[s])},ai:'always',sym:'✚'},
+{name:'Poción Roja',desc:'Recuperá 1 corazón.',tg:'none',ok:s=>G.s[s].hearts<3,run:async s=>{G.s[s].hearts++},ai:'always',sym:'♥'},
+{name:'Resurrección',desc:'Devolvé a tu mano el último monstruo de tu cementerio.',tg:'none',ok:s=>G.s[s].grave.some(c=>c.kind==='m'),run:async s=>{const g=G.s[s].grave;for(let i=g.length-1;i>=0;i--)if(g[i].kind==='m'){G.s[s].hand.push(g.splice(i,1)[0]);break}},ai:'always',sym:'✚'},
+{name:'Vendaval',desc:'Devolvé un monstruo rival a la mano de su dueño.',tg:'enemy',run:async(s,t)=>{const m=M(t);G.s[t.side].field[t.slot]=null;resetInst(m);G.s[t.side].hand.push(m)},ai:'bounce',sym:'༄'},
+{name:'Giro Forzado',desc:'Da vuelta un monstruo rival.',tg:'enemy',run:async(s,t)=>tog(M(t)),ai:'giro',sym:'↻'},
+{name:'Trueque',desc:'Intercambia ⚔ y 🛡 de cualquier monstruo.',tg:'any',run:async(s,t)=>{const m=M(t);[m.atk,m.def]=[m.def,m.atk]},ai:'swap',sym:'⇄'},
+{name:'Escarcha',desc:'Un monstruo rival no puede actuar en su próximo turno.',tg:'enemy',f:m=>!m.frozen,run:async(s,t)=>{freeze(M(t))},ai:'freeze',sym:'❄'},
+{name:'Segundo Aliento',desc:'Un monstruo tuyo que ya actuó puede actuar otra vez.',tg:'own',f:m=>m.acted,run:async(s,t)=>{M(t).acted=false},ai:'again',sym:'✦'},
+{name:'Mano Larga',desc:'El rival descarta una carta al azar.',tg:'none',ok:s=>G.s[1-s].hand.length>0,run:async s=>{const o=G.s[1-s];o.grave.push(o.hand.splice(rnd(o.hand.length),1)[0])},ai:'always',sym:'✋'},
+{name:'Barrera',desc:'Un monstruo tuyo sobrevive a su próxima destrucción.',tg:'own',f:m=>!m.barrier,run:async(s,t)=>{M(t).barrier=true},ai:'barrier',sym:'◈'},
+{name:'Terremoto',desc:'Todos los monstruos del campo se dan vuelta.',tg:'none',ok:()=>mons(0).length+mons(1).length>0,run:async()=>{[0,1].forEach(s=>mons(s).forEach(x=>tog(x.m)))},ai:'quake',sym:'〰'},
+{name:'Himno de la Aldea',desc:'+1 ⚔ a todos tus monstruos.',tg:'none',ok:s=>mons(s).length>0,run:async s=>{mons(s).forEach(x=>x.m.atk=cl(x.m.atk+1))},ai:'himno',sym:'♪'}
+];
+EFF.forEach((e,i)=>{const id='e'+(i+1);CARDS[id]={id,kind:'e',...e};ALL.push(id)});
+function targetsOf(id,side){const e=CARDS[id];if(e.tg==='none')return[];const f=e.f||(()=>true);
+ return (e.tg==='own'?mons(side,f):e.tg==='enemy'?mons(1-side,f):[...mons(0,f),...mons(1,f)]).filter(x=>x.side===side||!IMM.has(arch(x.m)))}
+
+/* ---- originales y rarezas ---- */
+const IMM=new Set(['ent','o5']);
+const ORIG=[['o1','Guardián de Zora','caballero',4,5,'#c9a227'],['o2','Fénix de Zora','dragon',5,3,'#ff5a1f'],['o3','El Sabio Zora','mago',3,3,'#6a3fd8'],['o4','Bestia Lunar','lobo',5,4,'#3b55d9'],['o5','Corazón del Bosque','ent',3,5,'#1e9e3a']]
+ .map(([id,name,dood,atk,def,col])=>{CARDS[id]={id,kind:'m',arch:id,dood,vi:0,name,atk,def,col,orig:true};return id});
+Object.assign(AB,{o1:['Égida','Al entrar, tus otros monstruos ganan Barrera.'],o2:['Renacer','Cada vez que lo destruyen, vuelve a tu mano.'],o3:['Sabiduría','Al entrar, robás 2 cartas.'],o4:['Frenesí','Puede atacar dos veces por turno.'],o5:['Raíz eterna','Inmune a efectos rivales. Al entrar, +1 ⚔ y +1 🛡 a tus otros monstruos.']});
+const ERAR={e1:'C',e3:'C',e6:'C',e8:'C',e13:'C',e17:'C',e12:'E',e15:'E',e20:'E',e23:'E',e24:'E'};
+function rarity(id){const c=CARDS[id];if(c.orig)return'O';if(c.kind==='e')return ERAR[id]||'R';const t=c.atk+c.def;return t<=5?'C':t===6?'R':'E'}
+const RARN={C:'Común',R:'Rara',E:'Épica',O:'Original'},RARC={C:'#b08d57',R:'#9fc5e8',E:'#c27cf0',O:'#ffd84a'};
+const POOL={C:[],R:[],E:[]};ALL.forEach(id=>POOL[rarity(id)].push(id));
+const esc=t=>String(t).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[ch]);
+const pickOne=a=>a[rnd(a.length)];
+/* ---- mazos ---- */
+const expand=l=>l.flatMap(([id,n])=>Array(n).fill(id));
+const STARTER=[['lobo_0',2],['lobo_7',1],['duende_0',2],['duende_2',1],['ogro_0',2],['ogro_1',1],['ciclope_0',1],['caballero_0',1],['arana_0',2],['arana_3',1],['hada_0',1],['hada_8',1],['fantasma_0',2],['mago_0',1],['esqueleto_0',2],['serpiente_0',1],['e1',2],['e3',1],['e6',1],['e11',1],['e13',1],['e17',1],['e14',1]];
+const DEFQ={hit:['¡Tomá!'],hurt:['¡Ay!'],kill:['¡Afuera!'],lost:['Bah, tengo otras.'],low:['Esto se pone feo…'],summon:['Mirá lo que tengo.']};
+const RIVALS=[
+{id:'tobias',name:'Tobías',title:'el panadero',place:'Panadería',pos:[16,72],face:'limo_0',diff:1,err:.35,lvl:1,
+ desc:'Juega con bichos chicos entre horneada y horneada. Ideal para aprender.',
+ pre:['¡Ey, vecino! ¿Una partidita mientras leva la masa?','Mi abuelo jugaba con el mismísimo Zora. Bueno… eso dice él.'],
+ win:['¡Uh, me ganaste! Se me quema el pan.','Che, dicen que entre tantas copias todavía quedan cartas de verdad, de las que Zora encantó con sus propias manos.','Nina, la del muelle, anda hablando de luces raras debajo del agua. Andá a verla.'],
+ lose:'¡Volvé cuando quieras, que siempre hay medialunas!',
+ q:{hit:['¡Tomá, recién horneado!'],hurt:['¡Ay, mi harina!'],kill:['¡Se te quemó!'],lost:['Bueno, era de masa madre…'],low:['Uy, me estás amasando…'],summon:['¡Salida del horno!']},
+ deck:[['limo_0',3],['limo_1',2],['limo_2',1],['duende_0',3],['duende_7',2],['murcielago_0',3],['murcielago_4',1],['arana_0',3],['arana_1',1],['serpiente_0',2],['lobo_0',1],['hada_0',2],['e1',2],['e3',1],['e10',1],['e13',1],['e14',1]]},
+{id:'nina',name:'Nina',title:'la pescadora',place:'Muelle',pos:[11,34],face:'serpiente_3',diff:1,err:.25,lvl:1,
+ desc:'Paciente como buena pescadora: congela, espera y muerde.',
+ pre:['¿Viniste por las luces? Las vi tres noches seguidas, debajo del muelle.','Ganame y te cuento lo que saqué del agua.'],
+ win:['Buen lance. Lo que saqué fue una caja vieja con el sello de Zora… vacía.','Adentro decía: “Al fuego, al libro, a la tumba, a la luna y al bosque”.','Doña Elda sabe leer esas cosas raras. Probá con ella.'],
+ lose:'Se te escapó el pez. Volvé con más carnada.',
+ q:{hit:['¡Picó!'],hurt:['Se me cortó la línea…'],kill:['¡Al balde!'],lost:['Ese era chiquito, lo devuelvo.'],low:['Hay mar de fondo…'],summon:['Mirá lo que saqué.']},
+ deck:[['serpiente_0',3],['serpiente_3',2],['serpiente_1',1],['limo_1',3],['limo_3',2],['murcielago_0',2],['arana_3',2],['fantasma_0',2],['lobo_3',1],['hada_3',1],['duende_3',2],['esqueleto_3',1],['e19',2],['e3',1],['e17',1],['e13',1],['e16',1],['e6',1],['e14',1]]},
+{id:'elda',name:'Doña Elda',title:'la herbolaria',place:'Herboristería',pos:[30,46],face:'ent_0',diff:2,err:.12,lvl:1,
+ desc:'Mazo defensivo: árboles y hadas que aguantan, y lobos del bosque que muerden.',
+ pre:['“Al bosque”, ¿eh? Esas palabras ya las escuché, querido.','Pero primero vamos a ver si tus cartas tienen raíz.'],
+ win:['Tenés buena mano. Te lo digo: Zora no hizo las copias para jugar.','Las hizo para esconder entre ellas sus cinco cartas originales. Cinco lugares, cinco guardianes.','“Al fuego” es la herrería de Bruno. Andá, que el hierro no espera.'],
+ lose:'Volvé cuando tus cartas echen raíces.',
+ q:{hit:['Paciencia y raíz, querido.'],hurt:['¡Mis plantitas!'],kill:['A compostar.'],lost:['Ya va a rebrotar.'],low:['Me estás podando fuerte…'],summon:['Esto tardó años en crecer.']},
+ deck:[['ent_0',3],['ent_7',2],['ent_10',1],['golem_0',1],['caballero_0',1],['hada_0',2],['hada_7',1],['hada_8',1],['fantasma_0',2],['lobo_7',3],['lobo_0',2],['ogro_1',1],['ogro_7',1],['arana_7',1],['e3',1],['e4',1],['e6',1],['e7',1],['e17',1],['e19',1],['e22',1],['e14',1]]},
+{id:'bruno',name:'Bruno',title:'el herrero',place:'Herrería',pos:[46,74],face:'golem_6',diff:2,err:.12,lvl:1,orig:'o1',
+ desc:'Golpea como su martillo: gólems de piedra y monstruos bien afilados.',
+ pre:['¿Una caja con mi fuego? Mi viejo forjó algo para Zora, hace añares.','Si querés saber qué, vas a tener que doblarme el acero.'],
+ win:['¡Ja! Me ganaste limpio.','En el yunque de mi viejo había una carta clavada desde siempre. Pensé que era una copia más…','…pero mirá cómo brilla en tus manos. Es tuya.'],
+ lose:'Te falta temple. Volvé cuando estés más forjado.',
+ q:{hit:['¡Martillazo!'],hurt:['Eso me abolló.'],kill:['¡Al horno!'],lost:['Se me enfrió el acero.'],low:['Me estás sacando chispas…'],summon:['Recién salido de la fragua.']},
+ deck:[['golem_0',2],['golem_6',1],['caballero_0',2],['ogro_0',3],['ogro_6',1],['ciclope_0',2],['ciclope_6',1],['duende_6',2],['lobo_6',1],['esqueleto_6',2],['arana_6',1],['e1',3],['e2',2],['e4',1],['e3',2],['e22',1],['e13',1],['e8',1],['e14',1]]},
+{id:'amalia',name:'Sor Amalia',title:'la bibliotecaria',place:'Biblioteca',pos:[51,28],face:'mago_8',diff:2,err:.08,lvl:1,orig:'o3',
+ desc:'Llena de trucos: roba, traba y te cambia las cartas de la mano.',
+ pre:['Silencio, por favor. Esto es una biblioteca.','“Al libro”… Sí, hay un tomo de Zora que nadie pudo abrir. Quizás un duelo lo despierte.'],
+ win:['El libro se abrió solo cuando ganaste. Adentro había esta carta.','Zora escribió: “Las originales eligen a quien juega con la aldea, no contra ella”.','“A la tumba”… Morgan cuida el cementerio. No le gusta hablar del tema.'],
+ lose:'Le recomiendo releer las reglas. En voz baja.',
+ q:{hit:['Shhh. Punto para mí.'],hurt:['¡Qué falta de respeto!'],kill:['Devuelto a la estantería.'],lost:['Lo voy a archivar.'],low:['Esto no estaba en el índice…'],summon:['Capítulo nuevo.']},
+ deck:[['mago_0',3],['mago_8',1],['mago_3',1],['hada_0',2],['hada_10',1],['fantasma_0',2],['fantasma_8',1],['murcielago_8',2],['duende_0',2],['limo_10',1],['e13',2],['e5',2],['e10',2],['e21',2],['e15',1],['e18',1],['e19',1],['e11',1],['e20',1],['e6',1]]},
+{id:'morgan',name:'Morgan',title:'el sepulturero',place:'Cementerio',pos:[68,62],face:'esqueleto_4',diff:3,err:0,lvl:2,orig:'o2',
+ desc:'Agresivo y sin piedad. Sus cartas ya son de nivel 2.',
+ pre:['Yo cavé la tumba de Zora. Sé más de lo que digo.','Si querés que hable, ganame.'],
+ win:['…Está bien. La tumba de Zora estaba vacía.','Solo había esta carta, ardiendo sin quemarse. Tomala, a mí me da escalofríos.','Hay alguien más buscando las originales: una forastera que compra cartas por toda la aldea. El alcalde le vendió media colección.'],
+ lose:'Otra tumba para la colección.',
+ q:{hit:['Uno más para el pozo.'],hurt:['Mmm.'],kill:['Descansá en paz.'],lost:['Ya va a volver. Siempre vuelven.'],low:['Huele a tierra recién removida…'],summon:['Despertá.']},
+ deck:[['esqueleto_0',2],['esqueleto_4',2],['esqueleto_9',1],['fantasma_4',2],['fantasma_9',1],['ciclope_0',2],['ciclope_4',1],['dragon_0',2],['dragon_2',1],['dragon_9',1],['murcielago_9',2],['serpiente_4',2],['mago_4',1],['golem_4',1],['ogro_9',1],['e2',1],['e7',1],['e9',1],['e11',1],['e12',1],['e16',1],['e21',1],['e5',1]]},
+{id:'alcalde',name:'Ramírez',title:'el alcalde',place:'Plaza',pos:[72,22],face:'lobo_8',diff:3,err:.04,lvl:2,orig:'o4',
+ desc:'Mazo lunar con cartas de nivel 2. Hace discursos mientras juega.',
+ pre:['¿La forastera? Se llama Vera. Pagó muy bien por cartas viejas, ¿qué tiene de malo?','Bueno, bueno. Un duelo y hablamos, como manda la tradición.'],
+ win:['Está bien, está bien. Esta carta colgaba en la plaza desde antes de que yo naciera; solo brilla con luna llena.','Vera se instaló en la vieja torre de Zora. Dice que le falta una sola.','Cuidado: juega con cartas de nivel 3.'],
+ lose:'¡Un aplauso para el alcalde, que sigue invicto!',
+ q:{hit:['¡Votos son votos!'],hurt:['Esto es una campaña sucia.'],kill:['Moción aprobada.'],lost:['Lo vamos a investigar.'],low:['Pido un cuarto intermedio…'],summon:['Les presento a mi candidato.']},
+ deck:[['lobo_8',3],['lobo_2',2],['hada_8',2],['murcielago_8',2],['esqueleto_8',1],['ciclope_8',1],['caballero_8',1],['ogro_8',2],['dragon_8',1],['serpiente_8',2],['golem_8',1],['e24',2],['e2',1],['e7',1],['e9',1],['e12',1],['e16',1],['e19',1],['e22',1],['e14',1],['e23',1],['e5',1]]},
+{id:'vera',name:'Vera',title:'la coleccionista',place:'Torre de Zora',pos:[90,50],face:'dragon_9',diff:3,err:0,lvl:3,orig:'o5',
+ desc:'Fue aprendiz de Zora. Cartas de nivel 3 y cero errores.',
+ pre:['Así que vos sos quien junta las originales. Yo fui aprendiz de Zora, ¿sabías?','Me dejó la última, la del bosque, pero nunca me obedeció.','Dámelas y termino lo que él empezó.'],
+ win:['…Perdí. Y la carta del bosque brilla para vos, no para mí.','Zora siempre decía que su magia no era suya: era de la aldea que se juntaba a jugar.','Quedátela. Las cinco juntas vuelven a estar vivas. Cuidalas.'],
+ lose:'Volvé cuando entiendas qué son de verdad estas cartas.',
+ q:{hit:['Predecible.'],hurt:['Interesante…'],kill:['Eso me pertenecía igual.'],lost:['Una menos no cambia nada.'],low:['¿Cómo…?'],summon:['Mirá lo que Zora me enseñó.']},
+ deck:[['dragon_0',1],['dragon_9',1],['dragon_10',1],['caballero_10',1],['golem_10',1],['ciclope_5',2],['mago_5',2],['fantasma_9',2],['esqueleto_9',2],['ogro_9',2],['lobo_9',2],['hada_10',1],['arana_9',1],['e12',2],['e11',1],['e2',1],['e9',1],['e20',1],['e21',1],['e22',1],['e15',1],['e24',1],['e10',1]]}
+];
+const SHOPPOS=[31,84];
+
+/* ---- guardado ---- */
+const KEY='zoras_cards_v1';
+function fresh(){const deck=expand(STARTER),col={};deck.forEach(id=>{(col[id]=col[id]||{n:0,lvl:1}).n++});return{col,decks:[{name:'Mazo inicial',cards:deck}],active:0,wins:{},met:{},coins:150,music:true,sfx:true}}
+function loadSave(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.col&&typeof s.col==='object'){
+ for(const id in s.col)if(!CARDS[id])delete s.col[id];
+ if(!s.decks&&Array.isArray(s.deck))s.decks=[{name:'Mazo inicial',cards:s.deck}];delete s.deck;
+ s.decks=(Array.isArray(s.decks)?s.decks:[]).map(d=>({name:String(d.name||'Mazo').slice(0,24),cards:(d.cards||[]).filter(id=>CARDS[id]&&s.col[id]).slice(0,30)}));
+ if(!s.decks.length)s.decks=[{name:'Mazo inicial',cards:[]}];
+ if(!(s.active>=0&&s.active<s.decks.length))s.active=0;
+ if(s.decks[s.active].cards.length!==30){const k=s.decks.findIndex(d=>d.cards.length===30);if(k>=0)s.active=k}
+ s.wins=s.wins||{};s.met=s.met||{};if(typeof s.coins!=='number')s.coins=150;if(s.music==null)s.music=true;if(s.sfx==null)s.sfx=true;return s}}catch(e){}return fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(SAVE))}catch(e){}}
+let SAVE=loadSave();
+const activeDeck=()=>SAVE.decks[SAVE.active].cards;
+
+/* ================= dibujo de tazos ================= */
+const glyph=(type,fs)=>type==='sw'?`<path d="M0 -10 L3 3 H-3Z" fill="${fs}" stroke="#222" stroke-width="1.2"/><path d="M-5 3 H5" stroke="#8a5a1c" stroke-width="2.6"/><path d="M0 4 V9" stroke="#222" stroke-width="2.6"/>`:`<path d="M-6 -8 H6 V1 Q6 6 0 9 Q-6 6 -6 1Z" fill="${fs}" stroke="#222" stroke-width="1.2"/><path d="M0 -5 V5" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>`;
+const tint=(type,tone)=>tone>0?'#58c56b':tone<0?'#e0645c':(type==='sw'?'#dfe6ee':'#4c7fd0');
+function icons(type,n,top,tone){ // sobre el arco del tazo
+ if(n<=0)return `<text x="100" y="${top?46:166}" text-anchor="middle" font-size="16" font-weight="700" fill="#b33" font-family="system-ui">0</text>`;
+ const R=61,st=Math.min(15,100/n),fs=tint(type,tone);let s='';
+ for(let i=0;i<n;i++){const off=(i-(n-1)/2)*st,ang=top?-90+off:90-off,r=ang*Math.PI/180;
+  s+=`<g transform="translate(${(100+R*Math.cos(r)).toFixed(1)},${(100+R*Math.sin(r)).toFixed(1)}) rotate(${(top?ang+90:ang-90).toFixed(1)})">${glyph(type,fs)}</g>`}
+ return s}
+function iconsRow(type,n,y,tone){if(n<=0)return `<text x="100" y="${y+6}" text-anchor="middle" font-size="16" font-weight="700" fill="#b33" font-family="system-ui">0</text>`;
+ const sp=Math.min(15,84/n),x0=100-sp*(n-1)/2;let s='';for(let i=0;i<n;i++)s+=`<g transform="translate(${x0+sp*i},${y})">${glyph(type,tint(type,tone))}</g>`;return s}
+const ringBase=(g,nm,top)=>`<circle cx="100" cy="100" r="98" fill="url(#${g})" stroke="#150d05" stroke-width="3"/><circle cx="100" cy="100" r="95" fill="none" stroke="#e8c670" stroke-width="1.6"/><circle cx="100" cy="100" r="78.5" fill="none" stroke="#e8c670" stroke-width="1.6"/>`+
+ `<text class="tn"><textPath href="#arcB" startOffset="50%" text-anchor="middle">${nm}</textPath></text><text class="tt"><textPath href="#arcT" startOffset="50%" text-anchor="middle">${top}</textPath></text>`;
+function cardSVG(c,o={}){
+ const lvl=o.lvl||1;let inner,top;
+ if(c.kind==='m'){const st=statsFor(c,lvl),atk=o.atk??st.atk,def=o.def??st.def;
+  inner=`<g transform="translate(60,61) scale(.8)" class="dood">${DOOD[c.dood||c.arch](c.col)}${ACC[c.vi]?ACC[c.vi](c.col):''}</g>`+icons('sw',atk,true,Math.sign(atk-st.atk))+icons('sh',def,false,Math.sign(def-st.def));
+  top=c.orig?'✦ ORIGINAL ✦':'★'.repeat(lvl)+'☆'.repeat(3-lvl)}
+ else{inner=`<text x="100" y="56" text-anchor="middle" font-size="24" fill="#0c3640" font-family="system-ui">${c.sym}</text><foreignObject x="37" y="60" width="126" height="96"><div xmlns="http://www.w3.org/1999/xhtml" class="efx">${c.desc}</div></foreignObject>`;top='EFECTO'}
+ return `<svg viewBox="0 0 200 200">${ringBase(c.orig?'gO':c.kind==='m'?'gM':'gE',c.name,top)}<circle cx="100" cy="100" r="75" fill="url(#gP)" stroke="#150d05" stroke-width="2.5"/>${inner}${needsCost(c.id)?`<circle cx="13.5" cy="100" r="9" fill="#150d05" stroke="#e8c670" stroke-width="1.5"/><text x="13.5" y="105" text-anchor="middle" font-size="13" fill="#ff8a80" font-family="system-ui">☠</text>`:''}<path d="M186.5 91 L193.5 100 L186.5 109 L179.5 100Z" fill="${RARC[rarity(c.id)]}" stroke="#150d05" stroke-width="1.6"/></svg>`}
+function backSVG(o={}){
+ const d=o.def!=null;
+ return `<svg viewBox="0 0 200 200">${ringBase('gB',o.name||'Zora’s Cards',d?'DEFENSA':'✦ ✦ ✦')}<circle cx="100" cy="100" r="75" fill="#141b36" stroke="#150d05" stroke-width="2.5"/><circle cx="100" cy="100" r="58" fill="none" stroke="#e8c670" stroke-width="1.5" stroke-dasharray="3 6"/>`+
+ `<text x="100" y="${d?96:130}" text-anchor="middle" font-size="${d?52:88}" font-family="Georgia,serif" fill="none" stroke="#e8c670" stroke-width="2" opacity="${d?.45:1}">Z</text>`+
+ (d?`<g transform="translate(100,122) scale(1.7) translate(-100,0)">${iconsRow('sh',o.def,0,o.tone||0)}</g>`:'')+`</svg>`}
+function tazo(id,o={}){const c=CARDS[id];
+ return `<div class="tazo ${o.cls||''} ${c.orig&&!o.back?'orig':''}" data-cid="${id}" data-lvl="${o.lvl||1}"${o.atk!=null?` data-atk="${o.atk}" data-def="${o.def}"`:''} ${o.attr||''}>${o.back?backSVG(o.back):cardSVG(c,o)}${o.extra||''}</div>`}
+
+/* ================= audio ================= */
+const AU={ctx:null,mg:null,sg:null,next:0,step:0};
+function audioInit(){if(AU.ctx){if(AU.ctx.state==='suspended')AU.ctx.resume();return}
+ try{const C=window.AudioContext||window.webkitAudioContext;AU.ctx=new C();AU.mg=AU.ctx.createGain();AU.sg=AU.ctx.createGain();AU.mg.connect(AU.ctx.destination);AU.sg.connect(AU.ctx.destination);applyVol();AU.next=AU.ctx.currentTime+.1;setInterval(musicTick,110)}catch(e){AU.ctx=null}}
+function applyVol(){if(!AU.ctx)return;AU.mg.gain.value=SAVE.music?.5:0;AU.sg.gain.value=SAVE.sfx?.7:0}
+document.addEventListener('pointerdown',audioInit,true);
+function note(dest,f,t,d,type,v){const o=AU.ctx.createOscillator(),g=AU.ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.05);return o}
+function noise(t,d,v,fq){const n=AU.ctx.sampleRate*d|0,b=AU.ctx.createBuffer(1,n,AU.ctx.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=Math.random()*2-1;const s=AU.ctx.createBufferSource();s.buffer=b;const f=AU.ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=fq;const g=AU.ctx.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(AU.sg);s.start(t)}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+const CH=[[50,53,57],[48,52,55],[43,47,50],[45,48,52],[50,53,57],[53,57,60],[48,52,55],[50,53,57]];
+const ARP=[0,1,2,1,0,2,1,2],MEL=[74,76,77,79,81,84,72,69];
+function musicTick(){if(!AU.ctx||AU.ctx.state!=='running')return;const E=.3;if(AU.next<AU.ctx.currentTime)AU.next=AU.ctx.currentTime+.05;
+ while(AU.next<AU.ctx.currentTime+.35){const st=AU.step%8,bar=(AU.step/8|0)%8,ch=CH[bar],t=AU.next;
+  if(st===0||st===4)note(AU.mg,mf(ch[0]-12),t,.55,'triangle',.16);
+  note(AU.mg,mf(ch[ARP[st]]+12),t,.38,'triangle',.07);
+  if((st===0||st===3||st===6)&&Math.random()<.55)note(AU.mg,mf(MEL[rnd(MEL.length)]),t,.7,'sine',.06);
+  AU.next+=E;AU.step++}}
+function sfx(k){if(!AU.ctx||!SAVE.sfx)return;const t=AU.ctx.currentTime,S=AU.sg;
+ ({click:()=>note(S,660,t,.06,'square',.05),
+ draw:()=>noise(t,.16,.25,2600),
+ place:()=>{note(S,150,t,.18,'sine',.4);noise(t,.06,.2,900)},
+ flip:()=>{note(S,520,t,.07,'triangle',.2);note(S,390,t+.08,.09,'triangle',.2)},
+ hit:()=>{noise(t,.18,.5,700);note(S,90,t,.2,'sawtooth',.25)},
+ die:()=>{const o=note(S,420,t,.4,'sawtooth',.15);o.frequency.exponentialRampToValueAtTime(60,t+.38)},
+ effect:()=>[523,659,784,1047].forEach((f,i)=>note(S,f,t+i*.06,.25,'sine',.14)),
+ heart:()=>{const o=note(S,220,t,.5,'square',.2);o.frequency.exponentialRampToValueAtTime(55,t+.45);noise(t,.25,.4,300)},
+ win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>note(S,f,t+i*.14,.35,'triangle',.22)),
+ coin:()=>[1319,1760].forEach((f,i)=>note(S,f,t+i*.08,.2,'square',.06)),
+ event:()=>[220,277,330,440].forEach((f,i)=>note(S,f,t+i*.09,.7,'triangle',.12)),
+ pack:()=>{noise(t,.35,.35,1800);note(S,880,t+.25,.25,'sine',.12)},
+ lose:()=>[392,349,311,262].forEach((f,i)=>note(S,f,t+i*.22,.45,'triangle',.2))
+ })[k]?.()}
+
+/* ================= pantallas ================= */
+let SCREEN='menu',DSRET='menu';
+const ogCount=()=>ORIG.filter(id=>SAVE.col[id]).length;
+function menu(){G=null;PAUSED=false;SCREEN='menu';const og=ogCount();
+ app.innerHTML=`<div class="screen"><div style="flex:1"></div><h1>Zora’s Cards</h1>
+ <div class="row3" style="--s:120px">${tazo('dragon_2')}${og?tazo(ORIG.filter(id=>SAVE.col[id]).pop()):tazo('caballero_8',{lvl:3})}${tazo('e12')}</div>
+ <p class="lore">El gran mago Zora invocaba criaturas con cartas encantadas para proteger su aldea. Cuando murió, quedaron miles de copias sin magia… y las originales desaparecieron. Hoy los aldeanos las coleccionan y se baten a duelo con reglas propias. Dicen que quien junte suficientes copias terminará encontrando las verdaderas.</p>
+ <div class="col"><button data-act="play" style="font-size:1.3rem;min-width:220px">Jugar</button><button data-act="tutStart" class="ghost">Tutorial</button><button data-act="deck" class="ghost">Mi mazo y álbum</button><button data-act="shop" class="ghost">Kiosco de sobres</button><button data-act="help" class="ghost">Cómo se juega</button></div>
+ <small style="color:#aab0bf"><span class="coin"></span>${SAVE.coins} monedas · <span style="color:#ffd84a">✦ Originales ${og}/5</span></small>
+ <div style="flex:1"></div><div class="credit">Un juego de Frandie Games · prototipo</div></div>`}
+
+/* ---- mapa de la aldea ---- */
+const beaten=i=>(SAVE.wins[RIVALS[i].id]||0)>0;
+const unlocked=i=>i===0||beaten(i-1)||beaten(i);
+function mapSVG(){const P=RIVALS.map(r=>[r.pos[0]*5,r.pos[1]*3]),S=[SHOPPOS[0]*5,SHOPPOS[1]*3];
+ const tree=([x,y])=>`<path d="M${x} ${y} v9" stroke="#8a5a1c"/><path d="M${x-8} ${y} q-2 -10 8 -14 q10 4 8 14 z" stroke="#2e9e2e"/>`;
+ const R='M-2 28 Q40 58 26 118 Q12 186 44 236 Q60 268 52 302';
+ return `<svg viewBox="0 0 500 300" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+ <defs><radialGradient id="pgm" cx="50%" cy="50%" r="72%"><stop offset=".55" stop-color="#efe3c2"/><stop offset="1" stop-color="#c9b07a"/></radialGradient></defs>
+ <rect x="2" y="2" width="496" height="296" rx="16" fill="url(#pgm)" stroke="#6b4a14" stroke-width="3"/>
+ <path d="${R}" stroke="#3a8fd9" stroke-width="12" opacity=".3"/><path d="${R}" stroke="#1f6fb5"/>
+ <path d="M14 70 q5 -4 10 0 M10 160 q5 -4 10 0 M32 214 q5 -4 10 0" stroke="#1f6fb5" stroke-width="1.5"/>
+ <path d="M38 98 h22 M44 98 v8 M54 98 v8" stroke="#8a5a1c"/>
+ <path d="M${P.map(p=>p.join(' ')).join(' L')}" stroke="#8a6a3a" stroke-width="3" stroke-dasharray="7 6"/>
+ <path d="M${P[0].join(' ')} L${S.join(' ')} L${P[3].join(' ')}" stroke="#8a6a3a" stroke-width="2" stroke-dasharray="3 6"/>
+ ${[[112,28],[130,44],[196,150],[300,130],[236,18],[24,276],[408,146],[420,258],[470,268],[150,40],[318,30]].map(tree).join('')}
+ <g stroke="#555"><path d="M438 22 V110 M462 22 V110 M434 24 L450 6 L466 24 M444 46 h12 M444 70 h12 M446 92 h8"/></g>
+ <g stroke="#7d7d7d"><path d="M384 214 v14 M379 219 h10 M402 204 v14 M397 209 h10 M372 234 v12 M368 238 h8"/></g>
+ <g stroke="#1f6fb5"><ellipse cx="402" cy="72" rx="14" ry="6"/><path d="M402 66 V54 M395 60 q7 -9 14 0"/></g>
+ <g stroke="#c0392b"><path d="M268 236 h18 v14 h-18 z M266 236 l11 -9 l11 9" /></g>
+ <text x="250" y="292" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#6b4a14" stroke="none">Aldea de Zora</text>
+ </svg>`}
+function mapScreen(){G=null;PAUSED=false;SCREEN='map';const og=ogCount(),nxt=RIVALS.findIndex((r,i)=>unlocked(i)&&!beaten(i));
+ app.innerHTML=`<div class="screen" style="gap:10px"><div class="topbar"><button class="ghost sm" data-act="menu">← Menú</button><h2>La aldea</h2><span><span class="coin"></span>${SAVE.coins}</span><span style="color:#ffd84a">✦ Originales ${og}/5</span><button class="sm" data-act="deck">Mi mazo</button></div>
+ <div class="map">${mapSVG()}${RIVALS.map((r,i)=>{const u=unlocked(i),b=beaten(i);return `<div class="node ${u?'':'locked'} ${i===nxt?'next':''}" style="left:${r.pos[0]}%;top:${r.pos[1]}%" data-act="node" data-i="${i}"><div style="position:relative">${tazo(r.face,{lvl:r.lvl})}${b?'<span class="stt">✓</span>':u?'':'<span class="stt">🔒</span>'}${r.orig&&!SAVE.col[r.orig]&&u?'<span class="og">✦</span>':''}</div><b>${u?r.name:'???'}</b><small>${r.place}</small></div>`}).join('')}
+ <div class="node" style="left:${SHOPPOS[0]}%;top:${SHOPPOS[1]}%" data-act="shop"><div class="ico">🛒</div><b>Kiosco</b><small>sobres</small></div></div>
+ <small style="color:#8d93a3">${nxt<0?'¡Completaste la campaña! Podés volver a desafiar a cualquiera.':`Siguiente: ${RIVALS[nxt].name} en ${RIVALS[nxt].place}. Los lugares con ✦ esconden una carta original.`}</small></div>`}
+function nodeInfo(i){const r=RIVALS[i];sfx('click');
+ if(!unlocked(i)){overlay(`<b>🔒 Todavía no.</b><p class="lore">Ganale a ${RIVALS[i-1].name} para llegar a ${r.place}.</p><button data-act="closeOv">Cerrar</button>`);return}
+ overlay(`<div style="--s:130px">${tazo(r.face,{lvl:r.lvl})}</div><h2>${r.name}, ${r.title}</h2><small>${r.place} · <span class="diff">${'★'.repeat(r.diff)}${'☆'.repeat(3-r.diff)}</span>${r.lvl>1?` · cartas de nivel ${r.lvl}`:''}</small><p class="lore">${r.desc}</p>${r.orig&&!SAVE.col[r.orig]?'<small style="color:#ffd84a">✦ Guarda una carta original de Zora</small>':''}<small>Victorias: ${SAVE.wins[r.id]||0}</small><div class="row3"><button data-act="challenge" data-i="${i}">Desafiar</button><button class="ghost" data-act="closeOv">Cerrar</button></div>`)}
+async function challenge(i){const r=RIVALS[i];closeOv();
+ if(activeDeck().length!==30){overlay(`<b>Tu mazo en uso no tiene 30 cartas.</b><div class="row3"><button data-act="deck">Ir a Mi mazo</button><button class="ghost" data-act="closeOv">Cerrar</button></div>`);return}
+ if(!SAVE.met[r.id]){SAVE.met[r.id]=1;save();await talk(r,r.pre)}
+ rpsScreen(i)}
+
+/* ---- diálogos ---- */
+let TALK=null,CONT=null;
+function talk(r,lines){return new Promise(res=>{TALK={r,lines,i:0,res};talkShow()})}
+function talkShow(){const {r,lines,i}=TALK;overlay(`<div class="talk">${tazo(r.face,{lvl:r.lvl})}<div><div class="nm">${r.name}</div><p>${lines[i]}</p></div></div><button data-act="talkNext">${i<lines.length-1?'Siguiente ▸':'Continuar'}</button>`)}
+function talkNext(){if(!TALK)return;sfx('click');TALK.i++;if(TALK.i<TALK.lines.length)talkShow();else{const f=TALK.res;TALK=null;closeOv();f()}}
+function origReveal(id){return new Promise(res=>{CONT=res;const c=CARDS[id];sfx('win');
+ overlay(`<h2>✦ ¡Carta original de Zora! ✦</h2><div style="--s:min(230px,60vw)">${tazo(id)}</div><b>${c.name}</b><p class="lore"><b>${AB[c.arch][0]}:</b> ${AB[c.arch][1]}<br>Ya está en tu colección: sumala a tu mazo desde “Mi mazo”.</p><small style="color:#ffd84a">Originales ${ogCount()}/5</small><button data-act="cont">Continuar</button>`)})}
+
+/* ---- tienda ---- */
+const PACKS=[{id:'p1',name:'Sobre de la Aldea',price:100,desc:'5 cartas · 1 rara o mejor asegurada',slots:[[72,24],[72,24],[72,24],[72,24],[0,80]]},
+ {id:'p2',name:'Sobre Dorado',price:260,desc:'5 cartas · 2 raras o mejores y más chance de épicas',slots:[[50,40],[50,40],[50,40],[0,60],[0,60]]}];
+let PACK=null;
+function shopScreen(){G=null;PAUSED=false;SCREEN='shop';
+ app.innerHTML=`<div class="screen"><div class="topbar"><button class="ghost sm" data-act="map">← Aldea</button><h2>Kiosco de Don Ruperto</h2><span><span class="coin"></span>${SAVE.coins}</span><button class="sm" data-act="deck">Mi mazo</button></div>
+ <p class="lore">“Sobres recién llegados, pibe. Originales no traen, eso te lo firmo… pero épicas, capaz.”</p>
+ <div class="row3">${PACKS.map((p,k)=>`<div class="col"><div class="pack ${p.id}"><div class="z">Z</div><b>${p.name}</b><small>${p.desc}</small></div><button data-act="buy" data-k="${k}" ${SAVE.coins<p.price?'disabled':''}><span class="coin"></span>${p.price}</button></div>`).join('')}</div>
+ <small>Rarezas: <span class="rar rC">Común</span> <span class="rar rR">Rara</span> <span class="rar rE">Épica</span></small>
+ <small style="color:#8d93a3;max-width:520px;text-align:center">Ganás monedas en cada duelo: más contra rivales difíciles, y un bonus la primera vez que le ganás a alguien.</small></div>`}
+function buy(k){const p=PACKS[k];if(SAVE.coins<p.price)return;SAVE.coins-=p.price;
+ const ids=p.slots.map(([c,r])=>{const x=Math.random()*100,R=x<c?'C':x<c+r?'R':'E';return pickOne(POOL[R])});
+ PACK=ids.map(id=>{const isNew=!SAVE.col[id];if(isNew)SAVE.col[id]={n:1,lvl:1};else SAVE.col[id].n++;return{id,isNew,open:false}});save();sfx('pack');shopScreen();packShow()}
+function packShow(){const all=PACK.every(x=>x.open);
+ overlay(`<h2>${all?'¡Listo!':'Tocá las cartas para darlas vuelta'}</h2><div class="row3" style="--s:min(130px,26vw)">${PACK.map((x,k)=>`<div class="gc">${x.open?tazo(x.id,{cls:x.anim?'pop':''}):`<div class="tazo flipc" data-act="flipPack" data-k="${k}">${backSVG()}</div>`}${x.open?`<span class="rar r${rarity(x.id)}">${RARN[rarity(x.id)]}</span><span>${x.isNew?'¡Nueva!':'+1 copia'}</span>`:'<span>&nbsp;</span><span>&nbsp;</span>'}</div>`).join('')}</div><div class="row3">${all?`<button data-act="closeOv">Seguir comprando</button><button class="ghost" data-act="deck">Mi mazo</button>`:'<button class="ghost" data-act="revealAll">Revelar todo</button>'}</div>`,true);PACK.forEach(x=>x.anim=false)}
+
+const HELP=`<ul class="rules"><li>Mazo de 30. Arrancás con 3 cartas y robás 1 al empezar cada turno. Máximo 5 en mano: si te pasás, descartás.</li><li>Por turno: <b>1 monstruo</b> y todas las cartas de <b>efecto</b> que quieras.</li><li>Cada monstruo puede <b>atacar</b> o <b>darse vuelta</b> una vez por turno. Boca arriba cuenta sus ⚔; dado vuelta cuenta sus 🛡 y no puede atacar.</li><li>⚔ contra ⚔: muere el más débil (empate: mueren los dos). ⚔ contra 🛡: si el ataque es mayor muere el defensor; si es menor muere el atacante.</li><li>Si el rival no tiene monstruos, tu ataque es un <b>golpe directo</b>: −1 ♥ (uno por turno). Sin corazones, perdés.</li><li>Cada criatura tiene una <b>habilidad</b> (pasá el mouse o tocá la carta). Los monstruos con ☠ piden <b>sacrificar</b> uno tuyo: ocupan su lugar.</li><li>Cada tanto ocurre un <b>evento</b> (Tormenta, Niebla, Luna llena…) que afecta a los dos jugadores.</li><li>El que empieza no ataca en su primer turno. Si te quedás sin mazo, perdés 1 ♥ por turno.</li><li>Al ganar sumás <b>monedas</b> y elegís 1 carta de 5 del mazo rival. Con monedas comprás <b>sobres</b> en el kiosco. Lo que conseguís va a tu colección: lo sumás a tus mazos desde “Mi mazo”.</li><li>Con una copia de sobra podés <b>subir de nivel</b> un monstruo (máx. 3). La gema del borde marca la rareza: <span class="rar rC">Común</span> <span class="rar rR">Rara</span> <span class="rar rE">Épica</span> <span class="rar rO">Original</span>.</li><li>¿Querés repasar? Desde el menú podés volver a hacer el <b>Tutorial</b> cuando quieras.</li><li>Cinco aldeanos guardan, sin saberlo, las <b>cartas originales de Zora</b> (✦ en el mapa). Ganales por primera vez para recuperarlas.</li></ul>`;
+function overlay(html,wide){const d=document.createElement('div');d.className='ov';d.id='ov';d.innerHTML=`<div class="box ${wide?'wide':''}">${html}</div>`;$('#ov')?.remove();app.appendChild(d)}
+const closeOv=()=>$('#ov')?.remove();
+
+/* ---- piedra papel tijera ---- */
+const RPS=['✊','✋','✌️'];
+function rpsScreen(i){const r=RIVALS[i];G=null;SCREEN='rps';
+ app.innerHTML=`<div class="screen"><div style="flex:1"></div><div style="--s:110px">${tazo(r.face,{lvl:r.lvl})}</div><h2>${r.name} te desafía</h2><p class="lore"><q>${r.pre[r.pre.length-1]}</q><br><br>Piedra, papel o tijera para ver quién arranca.</p><div class="row3" id="rpsb">${RPS.map((e,k)=>`<button class="rps" data-act="rpsPick" data-k="${k}" data-i="${i}">${e}</button>`).join('')}</div><div id="rpsr" class="col"></div><button class="ghost" data-act="map">← Aldea</button><div style="flex:1"></div></div>`}
+async function rpsPick(k,i){const a=rnd(3),r=RIVALS[i];sfx('flip');
+ $('#rpsb').style.display='none';
+ const res=(k-a+3)%3;
+ $('#rpsr').innerHTML=`<div class="rpsShow"><span>${RPS[k]}</span><small style="font-size:1rem">vs</small><span>${RPS[a]}</span></div><b>${res===0?'¡Empate! Otra vez…':res===1?'¡Arrancás vos!':`Arranca ${r.name}.`}</b>`;
+ await new Promise(z=>setTimeout(z,1300));if(SCREEN!=='rps')return;
+ if(res===0){rpsScreen(i);return}
+ startDuel(r,res===1?0:1)}
+
+/* ================= duelo ================= */
+function mkInst(id,lvl,owner){const c=CARDS[id],o={uid:++UID,id,lvl,owner,kind:c.kind};if(c.kind==='m')resetInst(o);return o}
+function resetInst(i){if(i.kind!=='m')return;const s=statsFor(CARDS[i.id],i.lvl);Object.assign(i,{atk:s.atk,def:s.def,pos:'atk',acted:false,frozen:false,barrier:false})}
+function drawCard(s){if(s.deck.length)s.hand.push(s.deck.pop())}
+function startDuel(rival,first,tut){
+ const mk=(o,ids,lv)=>({hearts:3,deck:shuffle(ids.map(id=>mkInst(id,lv(id),o))),hand:[],field:[null,null,null],grave:[],summoned:false,direct:0});
+ SCREEN='duel';
+ G={rival,turn:first,turnNum:0,busy:true,sel:null,mode:'play',over:false,msg:'',pending:null,log:[],fog:0,lastEv:0,tutMode:!!tut,tut:tut?{k:0}:null,
+  s:[mk(0,tut?expand(STARTER):activeDeck(),id=>tut?1:SAVE.col[id]?.lvl||1),mk(1,expand(rival.deck),id=>CARDS[id].kind==='m'?rival.lvl:1)]};
+ if(tut)tutSetup();else for(let k=0;k<3;k++){drawCard(G.s[0]);drawCard(G.s[1])}
+ app.innerHTML=`<div id="duel"><div id="table"></div><div id="side"><div id="insp"></div><div class="turninfo" id="tinfo"></div><div id="log"></div></div></div><div id="splash"></div><div id="bub"></div><div id="evb"></div><div id="coach"></div>`;
+ render();if(tut){SAVE.met[rival.id]=1;save();tutRender()}beginTurn()}
+function say(t,re){G.msg=t;const e=$('#msg');if(e)e.textContent=t;if(re&&G.log.length)G.log[G.log.length-1]=t;else G.log.push(t);if(G.log.length>90)G.log.shift();const L=$('#log');if(L){L.innerHTML=logHTML();L.scrollTop=1e6}}
+const logHTML=()=>G.log.map(t=>`<div class="${t.startsWith('—')?'sep':t.startsWith('✦')?'ev':''}">${t}</div>`).join('');
+let BT=0;function quip(k,p=.6){if(!G||Math.random()>p)return;const L=G.rival.q?.[k]||DEFQ[k],b=$('#bub');if(!L||!b)return;b.textContent=`${G.rival.name}: “${pickOne(L)}”`;b.classList.add('on');clearTimeout(BT);BT=setTimeout(()=>b.classList.remove('on'),2600)}
+function fxAt(el,kind,label){if(!el)return;const r=el.getBoundingClientRect();if(!r.width)return;const C={buff:'#58c56b',debuff:'#e0645c',bolt:'#ffd23f',frost:'#7fd4ff',ward:'#ffd76a',wind:'#c7d2e0',heal:'#ff5d73'}[kind]||'#fff';
+ const d=document.createElement('div');d.className='fx';d.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;--c:${C}`;
+ d.innerHTML=(kind==='bolt'?'<svg viewBox="0 0 40 100"><path d="M24 0 L8 52 H20 L12 100 L34 40 H22 L32 0Z" fill="#ffe66b" stroke="#fff" stroke-width="2"/></svg>':'')+`<div class="rg"></div>${label?`<div class="lb">${label}</div>`:''}`;
+ document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
+const EFX={e1:['buff','+1 ⚔'],e2:['buff','+2 ⚔'],e3:['buff','+1 🛡'],e4:['buff','+2 🛡'],e5:['frost','🔒',1],e6:['debuff','−1 ⚔'],e7:['debuff','−2 ⚔'],e8:['debuff','−1 🛡'],e9:['debuff','−2 🛡'],e11:['bolt',''],e12:['bolt',''],e13:['buff','+2 cartas',2],e14:['heal','+1 ♥',3],e15:['buff','↺',4],e16:['wind','༄'],e17:['wind','↻'],e18:['wind','⇄'],e19:['frost','❄'],e20:['buff','✦'],e21:['debuff','−1 carta',5],e22:['ward','◈'],e23:['wind','〰',6],e24:['buff','+1 ⚔',7]};
+function fxWhere(side,[k,l,w]){const o=1-side,E={1:[$('#dk'+o)],2:[$('#dk'+side)],3:[$('#h'+side)],4:[$('#gv'+side)],5:[$('#h'+o)],6:allM().map(x=>slotEl(x.side,x.slot)),7:mons(side).map(x=>slotEl(x.side,x.slot))}[w]||[];E.forEach(el=>fxAt(el,k,l))}
+/* ---- eventos ---- */
+const allM=()=>[...mons(0),...mons(1)],lunar=m=>arch(m)==='lobo'||arch(m)==='o4'||CARDS[m.id].vi===8;
+const sfxAt=x=>slotEl(x.side,x.slot);
+const EVENTS=[
+{n:'Luna llena',i:'🌕',d:'Los Lobos y los monstruos “de la Luna” ganan +1 ⚔ y +1 🛡.',ok:()=>allM().some(x=>lunar(x.m)),run:()=>allM().filter(x=>lunar(x.m)).forEach(x=>{x.m.atk=cl(x.m.atk+1);x.m.def=cl(x.m.def+1);fxAt(sfxAt(x),'buff','+1/+1')})},
+{n:'Tormenta',i:'⛈',d:'Todos los monstruos del campo se dan vuelta.',ok:()=>allM().length>0,run:()=>allM().forEach(x=>{tog(x.m);fxAt(sfxAt(x),'wind','↻')})},
+{n:'Ráfaga de viento',i:'🌬',d:'Un monstruo al azar vuelve a la mano de su dueño.',ok:()=>allM().length>0,run:()=>{const x=pickOne(allM());fxAt(sfxAt(x),'wind','༄');G.s[x.side].field[x.slot]=null;resetInst(x.m);G.s[x.side].hand.push(x.m);return `${CARDS[x.m.id].name} vuelve a la mano.`}},
+{n:'Feria de la aldea',i:'🎪',d:'Los dos jugadores roban 1 carta.',ok:()=>true,run:()=>{drawCard(G.s[0]);drawCard(G.s[1])}},
+{n:'Niebla',i:'🌫',d:'Nadie puede dar golpes directos durante esta ronda.',ok:()=>true,run:()=>{G.fog=G.turnNum+2}},
+{n:'Lluvia de estrellas',i:'🌠',d:'Un monstruo al azar de cada jugador gana +1 ⚔.',ok:()=>allM().length>0,run:()=>[0,1].forEach(s=>{const a=mons(s);if(a.length){const x=pickOne(a);x.m.atk=cl(x.m.atk+1);fxAt(sfxAt(x),'buff','+1 ⚔')}})},
+{n:'Helada',i:'❄',d:'Un monstruo al azar de cada jugador queda congelado por un turno.',ok:()=>allM().length>0,run:()=>[0,1].forEach(s=>{const a=mons(s);if(a.length){const x=pickOne(a);x.m.frozen=Math.max(x.m.frozen||0,1);fxAt(sfxAt(x),'frost','❄')}})},
+{n:'Eco de Zora',i:'✦',d:'El jugador con menos corazones recupera 1 ♥.',ok:()=>G.s[0].hearts!==G.s[1].hearts,run:()=>{const s=G.s[0].hearts<G.s[1].hearts?0:1;G.s[s].hearts++;fxAt($('#h'+s),'heal','+1 ♥')}}];
+async function maybeEvent(){if(G.tut||G.turnNum<3||G.turnNum%2===0||G.turnNum-G.lastEv<4||Math.random()>.4)return;
+ const pool=EVENTS.filter(e=>e.ok());if(!pool.length)return;const e=pickOne(pool);G.lastEv=G.turnNum;
+ sfx('event');const B=$('#evb');if(B)B.innerHTML=`<div class="eb"><div class="i">${e.i}</div><b>${e.n}</b><span>${e.d}</span></div>`;
+ say(`✦ Evento — ${e.n}: ${e.d}`);await sleep(1600);const extra=e.run();render();if(extra)say(extra);await sleep(900);if(B)B.innerHTML='';render()}
+const canAttack=(side,m)=>m.pos==='atk'&&!m.acted&&!m.frozen&&G.turnNum>1;
+const canFlip=m=>!m.acted&&!m.frozen;
+function hl(){const H={slots:new Set(),direct:false};if(!G||G.busy||G.turn!==0||G.mode!=='play'||!G.sel)return H;
+ if(G.sel.t==='hand'){const c=G.s[0].hand[G.sel.i];if(!c)return H;
+  if(c.kind==='m'){if(!G.s[0].summoned){const cost=needsCost(c.id);G.s[0].field.forEach((m,i)=>{if(cost?m:!m)H.slots.add('0_'+i)})}}
+  else targetsOf(c.id,0).forEach(t=>H.slots.add(t.side+'_'+t.slot))}
+ else{const m=G.s[0].field[G.sel.i];if(m&&canAttack(0,m)){atkTargets(0,m).forEach(t=>H.slots.add('1_'+t.slot));H.direct=canDirect(0,m)}}
+ return H}
+function instHTML(m){const c=CARDS[m.id],st=statsFor(c,m.lvl);
+ const ex=(m.frozen?'<span class="badge l">❄</span>':'')+(m.barrier?'<span class="badge">◈</span>':'');
+ return tazo(m.id,{lvl:m.lvl,atk:m.atk,def:m.def,cls:(m.acted&&G.turn===m.owner?'acted':''),extra:ex,back:m.pos==='def'?{def:m.def,name:c.name,tone:Math.sign(m.def-st.def)}:null})}
+function hearts(side,H){const n=G.s[side].hearts;return `<span class="hearts ${side===1&&H.direct?'hl':''}" id="h${side}" ${side===1&&H.direct?'data-act="direct"':''}>${[0,1,2].map(i=>`<i class="${i<n?'':'off'}">♥</i>`).join('')}</span>`}
+function render(){if(!G)return;const T=$('#table');if(!T)return;const H=hl(),me=G.s[0],op=G.s[1];
+ const slot=(side,i)=>{const m=G.s[side].field[i],k=side+'_'+i;return `<div class="slot ${H.slots.has(k)?'hl'+(side===1?' en':''):''} ${G.sel&&G.sel.t==='field'&&side===0&&G.sel.i===i?'sel':''}" id="s${k}" data-act="slot" data-side="${side}" data-slot="${i}">${m?instHTML(m):''}</div>`};
+ const deck=(s,k)=>`<div class="pile" id="dk${k}">${s.deck.length?`<div class="tazo">${backSVG()}</div>`:''}<span class="lbl">Mazo ${s.deck.length}</span></div>`;
+ const grave=(s,k)=>{const g=s.grave[s.grave.length-1];return `<div class="pile grave" id="gv${k}">${g?tazo(g.id,{lvl:g.lvl}):'<span class="skull">☠</span>'}<span class="lbl">Cementerio ${s.grave.length}</span></div>`};
+ // acciones
+ let hint='',btn='';const my=G.turn===0&&!G.busy&&!G.over;
+ if(my){if(G.mode==='discard')hint='Tenés más de 5 cartas: tocá una para descartarla.';else if(G.mode==='give')hint='Tocá la carta que entregás.';
+  else if(G.sel?.t==='hand'){const c=me.hand[G.sel.i];if(c.kind==='m')hint=me.summoned?'Ya jugaste un monstruo este turno.':needsCost(c.id)?(mons(0).length?'☠ Elegí un monstruo tuyo para sacrificar.':'☠ Necesita sacrificar un monstruo tuyo.'):me.field.includes(null)?'Elegí un lugar libre.':'No hay lugar en el campo.';
+   else{const e=CARDS[c.id];if(e.tg==='none'){if(e.ok(0))btn+=`<button data-act="use">Usar carta</button>`;else hint='No se puede usar ahora.'}else hint=targetsOf(c.id,0).length?'Elegí el objetivo.':'No hay objetivos válidos.'}}
+  else if(G.sel?.t==='field'){const m=me.field[G.sel.i];
+   if(m.frozen)hint='Está congelado este turno.';else if(m.acted)hint='Este monstruo ya actuó.';
+   else{btn+=`<button data-act="flip" class="sm">Dar vuelta ↻</button>`;
+    if(m.pos==='atk'){if(G.turnNum<=1)hint='En el primer turno no se puede atacar.';else{if(H.direct)btn+=`<button data-act="direct">¡Golpe directo!</button>`;hint=H.slots.size?'Elegí a quién atacar.':H.direct?'':mons(1).length?'No puede atacar a esos monstruos.':G.fog>G.turnNum?'Niebla: no hay golpes directos esta ronda.':'Ya diste un golpe directo este turno.'}}
+    else hint='Dado vuelta no puede atacar.'}}
+  else hint='Tocá una carta de tu mano o un monstruo tuyo.'}
+ T.innerHTML=`<div class="hud"><div class="who"><span class="face">${tazo(G.rival.face,{lvl:G.rival.lvl})}</span>${G.rival.name} ${hearts(1,H)}</div><div class="rhand">${op.hand.map(()=>'<span class="mini"></span>').join('')}</div><button class="ghost sm mob" data-act="log">📜</button><button class="ghost sm" id="pauseBtn" data-act="pause">❚❚ Pausa</button></div>
+ <div class="board"><div class="brow">${deck(op,1)}${[0,1,2].map(i=>slot(1,i)).join('')}${grave(op,1)}</div>
+ <div class="mid"><div id="msg">${G.msg}</div>${G.fog>G.turnNum?'<span class="evchip">🌫 Niebla</span>':''}</div>
+ <div class="brow">${grave(me,0)}${[0,1,2].map(i=>slot(0,i)).join('')}${deck(me,0)}</div></div>
+ <div class="hud"><div class="who">Vos ${hearts(0,H)}</div><div id="actions"><span id="hint">${hint}</span>${btn}<button data-act="end" ${my&&G.mode==='play'?'':'disabled'}>Terminar turno</button></div></div>
+ <div id="hand" class="${my&&(G.mode==='discard'||G.mode==='give')?'discard':''}">${me.hand.map((c,i)=>tazo(c.id,{lvl:c.lvl,cls:G.sel?.t==='hand'&&G.sel.i===i?'sel':'',attr:`data-act="hand" data-i="${i}"`})).join('')}</div>`;
+ const LG=$('#log');if(LG&&LG.childElementCount!==G.log.length){LG.innerHTML=logHTML();LG.scrollTop=1e6}
+ const ti=$('#tinfo');if(ti)ti.textContent=`Turno ${G.turnNum} · ${G.turn===0?'jugás vos':'juega '+G.rival.name}`;
+ if(G.mode==='pos'&&!$('#ov'))overlay(`<b>¿Cómo lo colocás?</b><div class="row3"><button data-act="pos" data-p="atk">⚔ Ataque</button><button data-act="pos" data-p="def">🛡 Defensa (dado vuelta)</button></div><button class="ghost sm" data-act="posCancel">Cancelar</button>`);tutCheck()}
+function inspect(id,lvl,atk,def){const I=$('#insp');if(!I)return;const c=CARDS[id];lvl=+lvl||1;
+ let h=tazo(id,{lvl,...(atk!=null?{atk:+atk,def:+def}:{})})+`<b>${c.name}</b><span class="rar r${rarity(id)}">${RARN[rarity(id)]}</span>`;
+ if(c.kind==='m'){const s=[1,2,3].map(l=>statsFor(c,l));h+=`<span class="st">⚔ ${atk??s[lvl-1].atk} · 🛡 ${def??s[lvl-1].def} · Nv ${lvl}</span><span class="d"><b style="font-size:.9rem">${AB[c.arch][0]}:</b> ${AB[c.arch][1]}</span>${needsCost(id)?'<span class="d" style="color:#ff8a80">☠ Costo: sacrificar 1 monstruo tuyo.</span>':''}<span class="d">${s.map((x,i)=>`Nv${i+1}: ${x.atk}/${x.def}`).join(' → ')}</span>`}
+ else h+=`<span class="d">${c.desc}</span>`;
+ I.innerHTML=h}
+async function splash(id,lvl){const S=$('#splash');if(!S)return;S.innerHTML=tazo(id,{lvl});await sleep(850);S.innerHTML=''}
+const slotEl=(side,i)=>$(`#s${side}_${i}`);
+
+async function beginTurn(){const s=G.s[G.turn];G.turnNum++;s.summoned=false;s.direct=0;s.field.forEach(m=>{if(m){m.acted=false;m.twice=false}});G.sel=null;G.busy=true;G.mode='play';
+ say(G.turn===0?'— Tu turno —':`— Turno de ${G.rival.name} —`);render();await sleep(650);
+ if(s.noDraw){s.noDraw=false;sfx('flip');say((G.turn===0?'Candado: no robás':'Candado: '+G.rival.name+' no roba')+' carta este turno.');render();await sleep(700)}
+ else if(s.deck.length){drawCard(s);sfx('draw');if(G.turn===0)say('Robás una carta.')}
+ else{s.hearts--;sfx('heart');say((G.turn===0?'Te quedaste':G.rival.name+' se quedó')+' sin mazo: −1 ♥');render();if(await checkEnd())return}
+ render();await sleep(400);
+ await maybeEvent();
+ if(G.turn===0){G.busy=false;checkDiscard();render()}else aiTurn()}
+function checkDiscard(){if(G.mode!=='pos'&&G.mode!=='give')G.mode=G.s[0].hand.length>5?'discard':'play'}
+async function endTurn(){if(G.over)return;G.s[G.turn].field.forEach(m=>{if(m&&m.frozen)m.frozen--});G.turn=1-G.turn;beginTurn()}
+async function checkEnd(){if(G.over)return true;const l=G.s[0].hearts<=0?0:G.s[1].hearts<=0?1:-1;if(l<0)return false;
+ G.over=true;G.busy=true;render();await sleep(900);result(l===1);return true}
+async function summon(side,hi,slot,pos){const s=G.s[side],old=s.field[slot],m=s.hand.splice(hi,1)[0];
+ if(old){say(`${side===0?'Sacrificás':G.rival.name+' sacrifica'} a ${CARDS[old.id].name}.`);slotEl(side,slot)?.firstElementChild?.classList.add('die');sfx('die');await sleep(420);s.field[slot]=null;resetInst(old);if(arch(old)==='o2')s.hand.push(old);else s.grave.push(old)}
+ m.pos=pos;m.acted=false;m.twice=false;s.field[slot]=m;s.summoned=true;sfx('place');
+ say(`${side===0?'Colocás':G.rival.name+' coloca'} ${CARDS[m.id].name} en ${pos==='atk'?'ataque':'defensa'}.`);render();slotEl(side,slot)?.firstElementChild?.classList.add('pop');await sleep(450);
+ if(side===1&&needsCost(m.id))quip('summon',.8);
+ const k=arch(m),en=mons(1-side),mates=mons(side).filter(x=>x.m!==m),fx=[];let t='';
+ if(k==='hada'&&mates.length){mates.forEach(x=>{x.m.def=cl(x.m.def+1);fx.push([x,'buff','+1 🛡'])});t='Polvo de hada: +1 🛡 a sus compañeros.'}
+ else if(k==='mago'&&s.deck.length){drawCard(s);t='Conjuro: '+(side===0?'robás':'roba')+' 1 carta.'}
+ else if(k==='golem'&&en.length){const x=pickOne(en);tog(x.m);fx.push([x,'wind','↻']);t=`Pisotón: da vuelta a ${CARDS[x.m.id].name}.`}
+ else if(k==='dragon'&&en.length){en.forEach(x=>{x.m.def=cl(x.m.def-1);fx.push([x,'debuff','−1 🛡'])});t='Aliento de dragón: −1 🛡 a los monstruos rivales.'}
+ else if(k==='o1'&&mates.length){mates.forEach(x=>{x.m.barrier=true;fx.push([x,'ward','◈'])});t='Égida: los demás monstruos ganan Barrera.'}
+ else if(k==='o3'&&s.deck.length){drawCard(s);drawCard(s);t='Sabiduría: '+(side===0?'robás':'roba')+' 2 cartas.'}
+ else if(k==='o5'&&mates.length){mates.forEach(x=>{x.m.atk=cl(x.m.atk+1);x.m.def=cl(x.m.def+1);fx.push([x,'buff','+1/+1'])});t='Raíz eterna: +1 ⚔ y +1 🛡 a los demás monstruos.'}
+ if(t){sfx('effect');say(t);render();fx.forEach(([x,kd,l])=>fxAt(slotEl(x.side,x.slot),kd,l));await sleep(750)}}
+async function flip(side,slot){const m=G.s[side].field[slot];tog(m);m.acted=true;sfx('flip');say(`${CARDS[m.id].name} pasa a ${m.pos==='atk'?'ataque':'defensa'}.`);render();slotEl(side,slot)?.firstElementChild?.classList.add('pop');await sleep(420)}
+async function lunge(a,b){if(!a||!b)return;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect(),dx=rb.left+rb.width/2-ra.left-ra.width/2,dy=rb.top+rb.height/2-ra.top-ra.height/2;
+ a.style.zIndex=20;a.style.transition='transform .22s ease-in';a.style.transform=`translate(${dx*.75}px,${dy*.75}px) scale(1.08)`;await sleep(230);b.classList.add('shake');sfx('hit');await sleep(200);a.style.transition='transform .2s';a.style.transform='';await sleep(200);b.classList.remove('shake')}
+async function kill(side,slot,combat){const s=G.s[side],m=s.field[slot];if(!m)return false;
+ if(m.barrier){m.barrier=false;sfx('effect');say(`¡La Barrera salva a ${CARDS[m.id].name}!`);render();await sleep(450);return false}
+ slotEl(side,slot)?.firstElementChild?.classList.add('die');sfx('die');await sleep(380);s.field[slot]=null;resetInst(m);
+ if(arch(m)==='o2'||combat&&(arch(m)==='limo'||(arch(m)==='esqueleto'&&Math.random()<.5))){s.hand.push(m);return'hand'}
+ s.grave.push(m);return true}
+async function attack(side,slot,ts){const A=G.s[side],D=G.s[1-side],a=A.field[slot];a.acted=true;if(arch(a)==='o4'&&!a.twice){a.twice=true;a.acted=false}const an=CARDS[a.id].name;
+ if(ts<0){await lunge(slotEl(side,slot),$('#h'+(1-side)));D.hearts--;A.direct++;sfx('heart');fxAt($('#h'+(1-side)),'debuff','−1 ♥');let t=`¡Golpe directo de ${an}! −1 ♥`;
+  if(arch(a)==='duende'&&A.deck.length){drawCard(A);t+=' Ratero: '+(side===0?'robás':'roba')+' 1 carta.'}
+  say(t);if(D.hearts>0){if(side===1)quip('hit');else quip(D.hearts===1?'low':'hurt',D.hearts===1?1:.6)}render();await sleep(550);await checkEnd();return}
+ const d=D.field[ts],dn=CARDS[d.id].name,{ka,kd,ea,dv}=outcome(a,d),ic=d.pos==='atk'?'⚔':'🛡';
+ await lunge(slotEl(side,slot),slotEl(1-side,ts));
+ let t=kd&&ka?`${an} y ${dn} se destruyen entre sí (${ea} ⚔ vs ${dv} ⚔).`:kd?`${an} (${ea} ⚔) destruye a ${dn} (${dv} ${ic}).`:ka?`${an} (${ea} ⚔) se estrella contra ${dn} (${dv} ${ic}).`:`${an} no logra romper la defensa de ${dn} (${ea} vs ${dv}).`;
+ say(t);const t0=t;
+ const dR=kd?await kill(1-side,ts,true):false,aR=ka?await kill(side,slot,true):false;
+ const trig=(dead,res,surv,alive)=>{if(!res)return;const n=CARDS[dead.id].name,sn=CARDS[surv.id].name;
+  if(res==='hand')t+=` ${n} vuelve a la mano.`;
+  if(!alive)return;
+  if(arch(dead)==='arana'){freeze(surv);t+=` Telaraña: ${sn} queda congelado.`}
+  if(arch(dead)==='serpiente'){surv.atk=cl(surv.atk-2);t+=` Veneno: ${sn} pierde 2 ⚔.`}
+  if(arch(surv)==='ogro'){surv.atk=cl(surv.atk+1);t+=` Bruto: ${sn} gana +1 ⚔.`}};
+ trig(d,dR,a,!aR);trig(a,aR,d,!dR);
+ if(t!==t0)say(t,true);
+ if(side===1&&dR)quip('kill');else if(side===0&&aR&&!dR)quip('kill');else if(side===0&&dR)quip('lost');
+ render();await sleep(300)}
+async function playEffect(side,hi,t){const s=G.s[side],card=s.hand.splice(hi,1)[0],e=CARDS[card.id],F=EFX[card.id];s.grave.push(card);
+ say(`${side===0?'Usás':G.rival.name+' usa'} ${e.name}${t?' sobre '+CARDS[M(t).id].name:''}.`);sfx('effect');render();await splash(card.id,1);
+ if(t&&F&&F[0]==='bolt'){fxAt(slotEl(t.side,t.slot),'bolt','');sfx('hit');await sleep(380)}
+ await e.run(side,t);render();
+ if(F&&F[0]!=='bolt'){if(t)fxAt(slotEl(t.side,t.slot),F[0],F[1]);else fxWhere(side,F)}
+ await sleep(300);await checkEnd()}
+
+/* ---- IA ---- */
+const val=c=>c.kind==='m'?c.atk+c.def:4;
+const rel=x=>x.m.pos==='atk'?x.m.atk:x.m.def;
+const best=(a,f)=>a.reduce((b,x)=>!b||f(x)>f(b)?x:b,null);
+function aiPickEffect(){const me=G.s[1],own=mons(1),en=mons(0);
+ const ready=own.filter(x=>x.m.pos==='atk'&&!x.m.acted&&!x.m.frozen),bo=best(ready,x=>x.m.atk),myMax=bo?bo.m.atk:0;
+ const opMax=Math.max(0,...en.filter(x=>x.m.pos==='atk').map(x=>x.m.atk));
+ for(let i=0;i<me.hand.length;i++){const c=me.hand[i];if(c.kind!=='e')continue;const e=CARDS[c.id],T=targetsOf(c.id,1);
+  if(e.tg==='none'){if(!e.ok(1))continue}else if(!T.length)continue;
+  const go=t=>({i,t});
+  switch(e.ai){
+   case'batk':if(bo&&G.turnNum>1&&en.some(x=>rel(x)>=myMax&&rel(x)<myMax+e.n))return go(bo);break;
+   case'bdef':{const d=best(own.filter(x=>x.m.pos==='def'&&x.m.def<=opMax),x=>x.m.def);if(d)return go(d);break}
+   case'deb':{const t=best(en.filter(x=>rel(x)>=myMax),rel);if(t&&own.length)return go(t);break}
+   case'kill':{const t=best(T,x=>val(x.m));if(t&&val(t.m)>=5)return go(t);break}
+   case'always':if((c.id==='e15'||c.id==='e13')&&me.hand.length>=5)break;return go(null);
+   case'trade':{const o=me.hand.filter(x=>x!==c);if(o.length&&Math.min(...o.map(val))<=3)return go(null);break}
+   case'bounce':{const t=best(en,x=>val(x.m));if(t&&rel(t)>=myMax)return go(t);break}
+   case'giro':{const t=T.find(x=>x.m.pos==='def'?(x.m.atk<myMax&&x.m.def>=myMax):(x.m.atk>=myMax&&x.m.def<myMax));if(t&&myMax)return go(t);break}
+   case'swap':{const t=en.find(x=>rel(x)>=myMax&&(x.m.pos==='atk'?x.m.def:x.m.atk)<myMax);if(t&&myMax)return go(t);break}
+   case'freeze':{const t=best(T.filter(x=>x.m.pos==='atk'&&x.m.atk>=myMax),x=>x.m.atk);if(t)return go(t);break}
+   case'again':{const t=T.find(x=>x.m.pos==='atk'&&!x.m.frozen&&(en.some(y=>rel(y)<x.m.atk)||(!en.length&&me.direct<DIRECT_PER_TURN)));if(t&&G.turnNum>1)return go(t);break}
+   case'barrier':{const t=best(T,x=>val(x.m));if(t&&en.length)return go(t);break}
+   case'quake':if(myMax&&en.some(x=>x.m.pos==='def'&&x.m.atk<myMax&&x.m.def>=myMax)&&ready.length===own.length)return go(null);break;
+   case'himno':if(own.length>=2&&en.length)return go(null);break}}
+ return null}
+async function aiEffects(){let g=0;while(g++<8){const pl=aiPickEffect();if(!pl)break;await playEffect(1,pl.i,pl.t);if(G.over)return;await sleep(250)}}
+function aiPos(m){const en=mons(0),opMax=Math.max(0,...en.filter(x=>x.m.pos==='atk').map(x=>x.m.atk));
+ if(G.turnNum===1)return m.def>m.atk?'def':'atk';
+ if(!en.length||atkTargets(1,m).some(x=>{const o=outcome(m,x.m);return o.kd&&!o.ka}))return'atk';
+ return (opMax>=m.atk&&m.def>=opMax)||m.def>m.atk?'def':'atk'}
+async function aiAttacks(oops){const me=G.s[1];if(G.turnNum<=1)return;let again=true,g=0;
+ while(again&&g++<12){again=false;
+  for(const a of mons(1,m=>canAttack(1,m)).sort((x,y)=>x.m.atk-y.m.atk)){
+   if(!mons(0).length){if(canDirect(1,a.m)){await attack(1,a.slot,-1);if(G.over)return;again=true;break}continue}
+   if(oops())continue;
+   const k=best(atkTargets(1,a.m).filter(x=>{const o=outcome(a.m,x.m);return o.kd&&!o.ka}),x=>val(x.m));
+   if(k){await attack(1,a.slot,k.slot);again=true;break}
+   if(canDirect(1,a.m)){await attack(1,a.slot,-1);if(G.over)return;again=true;break}}}}
+async function aiTurn(){const me=G.s[1],R=G.rival,oops=()=>Math.random()<(G.tutMode&&G.turnNum<=4?0:R.err);
+ await sleep(500);
+ const disc=async()=>{while(me.hand.length>5){const x=best(me.hand.map((c,i)=>({c,i})),x=>-val(x.c));me.grave.push(me.hand.splice(x.i,1)[0]);say(`${R.name} descarta una carta.`);sfx('draw');render();await sleep(450)}};
+ await disc();
+ const free=me.field.indexOf(null),ms=me.hand.map((c,i)=>({c,i})).filter(x=>x.c.kind==='m');
+ const cheap=ms.filter(x=>!needsCost(x.c.id)),bc=best(ms.filter(x=>needsCost(x.c.id)),x=>val(x.c)),weak=best(mons(1),x=>-val(x.m));
+ const cc=free>=0&&cheap.length?(oops()?cheap[rnd(cheap.length)]:best(cheap,x=>val(x.c))):null;
+ let late=null;
+ if(bc&&weak&&val(bc.c)>=val(weak.m)+2&&(!cc||val(bc.c)>val(cc.c)+1))late=bc.c;
+ else if(cc)await summon(1,cc.i,free,aiPos(cc.c));
+ await aiEffects();if(G.over)return;
+ await aiAttacks(oops);if(G.over)return;
+ if(late){const w=best(mons(1),x=>(x.m.acted?100:0)-val(x.m)),hi=me.hand.indexOf(late);
+  if(w&&hi>=0){await summon(1,hi,w.slot,aiPos(late));await aiAttacks(oops);if(G.over)return}}
+ await aiEffects();if(G.over)return;
+ for(const x of mons(1,m=>canFlip(m))){const m=x.m,en=mons(0),opMax=Math.max(0,...en.map(y=>y.m.atk));
+  if(m.pos==='atk'){if(en.length&&opMax>=m.atk&&m.def>=opMax&&!oops())await flip(1,x.slot)}
+  else if(!en.length||(m.atk>opMax&&m.atk>=m.def))await flip(1,x.slot)}
+ await disc();await sleep(450);endTurn()}
+
+/* ---- tutorial ---- */
+const hidx=id=>G.s[0].hand.findIndex(c=>c.id===id),fslot=id=>G.s[0].field.findIndex(m=>m&&m.id===id);
+const selH=id=>G.sel?.t==='hand'&&G.s[0].hand[G.sel.i]?.id===id;
+function tutSetup(){const take=(s,id)=>s.deck.splice(s.deck.findIndex(c=>c.id===id),1)[0],P=G.s[0],R=G.s[1];
+ P.hand=['ogro_0','duende_0','e3'].map(id=>take(P,id));const e1=take(P,'e1'),lb=take(P,'lobo_0');P.deck.push(e1,lb);
+ R.hand=['limo_1','limo_0','duende_0'].map(id=>take(R,id));R.deck.push(take(R,'limo_0'))}
+const TUT=[
+{t:()=>'<b>Tobías:</b> “¡Ey, vecino! Te enseño a jugar mientras leva la masa.”<br>En un duelo normal, quién arranca se sortea con piedra, papel o tijera. Hoy arrancás vos.',next:1},
+{t:()=>'Este es el campo. A la derecha está tu <b>mazo</b>, a la izquierda tu <b>cementerio</b> y en el centro los <b>3 lugares</b> para monstruos. Arriba está la mitad de Tobías.',next:1,hl:()=>['#dk0','#gv0','#s0_0','#s0_1','#s0_2']},
+{t:()=>'Cada uno tiene <b>3 ♥</b>. El primero que se queda sin corazones, pierde.',next:1,hl:()=>['#h0','#h1']},
+{t:()=>'Al empezar cada turno robás 1 carta. Tocá el <b>Ogro</b> en tu mano.',allow:(a,d)=>a==='hand'&&+d.i===hidx('ogro_0'),done:()=>selH('ogro_0'),hl:()=>[`#hand [data-i="${hidx('ogro_0')}"]`]},
+{t:()=>'Las <b>espadas</b> de arriba son su ataque y los <b>escudos</b> de abajo, su defensa. Tocá un lugar libre de tu campo.',allow:(a,d)=>a==='slot'&&d.side==='0'&&!G.s[0].field[+d.slot],done:()=>G.mode==='pos',hl:()=>['.slot.hl']},
+{t:()=>'Elegí <b>Ataque</b>: boca arriba, cuenta su ⚔.',allow:(a,d)=>a==='pos'&&d.p==='atk',done:()=>fslot('ogro_0')>=0&&!G.busy,hl:()=>['[data-act=pos][data-p=atk]']},
+{t:()=>'Solo podés jugar <b>1 monstruo por turno</b>, y quien arranca no puede atacar en su primer turno. Tocá <b>Terminar turno</b>.',allow:a=>a==='end',done:()=>G.turn===1,hl:()=>['[data-act=end]']},
+{t:()=>'Turno de Tobías… mirá lo que hace.',done:()=>G.turn===0&&!G.busy},
+{t:()=>`Tobías colocó un monstruo${mons(1).some(x=>x.m.pos==='def')?' <b>dado vuelta</b>: así cuenta su 🛡 en vez de su ⚔':''}. Vos robaste una <b>Piedra de Afilar</b>, una carta de efecto. Tocala.`,allow:(a,d)=>a==='hand'&&+d.i===hidx('e1'),done:()=>selH('e1'),hl:()=>[`#hand [data-i="${hidx('e1')}"]`]},
+{t:()=>'Ahora tocá tu <b>Ogro</b> para darle +1 ⚔. Las cartas de efecto se usan todas las que quieras por turno.',allow:(a,d)=>a==='slot'&&d.side==='0'&&+d.slot===fslot('ogro_0'),done:()=>!G.busy&&(G.s[0].field[fslot('ogro_0')]?.atk||0)>=4,hl:()=>[`#s0_${fslot('ogro_0')}`]},
+{t:()=>'Tocá tu Ogro otra vez para elegirlo como atacante.',allow:(a,d)=>a==='slot'&&d.side==='0'&&+d.slot===fslot('ogro_0'),done:()=>G.sel?.t==='field'&&G.sel.i===fslot('ogro_0'),hl:()=>[`#s0_${fslot('ogro_0')}`]},
+{t:()=>'Tocá el monstruo de Tobías para atacarlo. Tu ⚔ se compara con su ⚔ si está boca arriba, o con su 🛡 si está dado vuelta: el más débil se destruye.',allow:(a,d)=>a==='slot'&&d.side==='1',done:()=>{const o=G.s[0].field[fslot('ogro_0')];return !G.busy&&(!o||o.acted)},hl:()=>['.slot.hl.en']},
+{t:()=>`¡Bien! Cada criatura tiene una <b>habilidad</b>: pasá el mouse (o tocá) una carta para leerla.${G.log.slice(-3).some(t=>t.includes('vuelve a la mano'))?' Por eso el Limo volvió a la mano de Tobías: es <i>Viscoso</i>.':''}`,next:1},
+{t:()=>'Todavía podés jugar un monstruo este turno. Tocá el <b>Lobo</b>, elegí un lugar y ponelo en <b>Defensa</b>: dado vuelta cuenta su 🛡, pero no puede atacar.',
+ allow:(a,d)=>(a==='hand'&&+d.i===hidx('lobo_0'))||(a==='slot'&&d.side==='0'&&selH('lobo_0')&&!G.s[0].field[+d.slot])||(a==='pos'&&d.p==='def'),
+ done:()=>fslot('lobo_0')>=0&&!G.busy,hl:()=>G.mode==='pos'?['[data-act=pos][data-p=def]']:selH('lobo_0')?['.slot.hl']:[`#hand [data-i="${hidx('lobo_0')}"]`]},
+{t:()=>'Cada monstruo puede <b>atacar o darse vuelta</b> una vez por turno (botón “Dar vuelta”). Terminá el turno.',allow:a=>a==='end',done:()=>G.turn===1,hl:()=>['[data-act=end]']},
+{t:()=>'Últimos consejos: si alguien se queda sin monstruos, el rival le da un <b>golpe directo</b> (−1 ♥). Los monstruos con ☠ piden <b>sacrificar</b> uno tuyo. Y cada tanto ocurre un <b>evento</b> que afecta a los dos.<br><b>¡El resto es tuyo: ganale a Tobías!</b>',next:'¡A jugar!'}];
+const TUTG=new Set(['hand','slot','pos','posCancel','use','flip','direct','end']);
+function tutRender(){const C=$('#coach');if(!C||!G?.tut)return;const st=TUT[G.tut.k];
+ C.innerHTML=`<div class="tt">TUTORIAL ${G.tut.k+1}/${TUT.length}</div><div>${st.t()}</div><div class="row">${st.next?`<button class="sm" data-act="tutNext">${st.next===1?'Siguiente ▸':st.next}</button>`:''}<button class="sm ghost" data-act="tutSkip" style="color:#6b4a14;border-color:#8a6a3a">Saltear tutorial</button></div>`;tutHL()}
+function tutHL(){document.querySelectorAll('.tutHL').forEach(e=>e.classList.remove('tutHL'));const st=G?.tut&&TUT[G.tut.k];if(!st||!st.hl)return;st.hl().forEach(q=>document.querySelectorAll(q).forEach(e=>e.classList.add('tutHL')))}
+function tutCheck(){if(!G?.tut)return;let g=0;while(g++<6){const st=TUT[G.tut.k];if(!st||!st.done||!st.done())break;G.tut.k++;if(G.tut.k>=TUT.length){tutEnd();return}tutRender()}tutHL()}
+function tutEnd(){SAVE.tutDone=1;save();if(G)G.tut=null;const C=$('#coach');if(C)C.innerHTML='';tutHL()}
+function tutNudge(){const C=$('#coach');if(C){C.classList.remove('nudge');void C.offsetWidth;C.classList.add('nudge')}sfx('click')}
+
+/* ---- resultado ---- */
+let EPI=false;
+async function result(win){const r=G.rival,i=RIVALS.indexOf(r),first=win&&!SAVE.wins[r.id];sfx(win?'win':'lose');
+ if(!win){SAVE.coins+=10;save();
+  overlay(`<h2>Derrota</h2><div class="talk">${tazo(r.face,{lvl:r.lvl})}<div><div class="nm">${r.name}</div><p>${r.lose}</p></div></div><small><span class="coin"></span>+10 monedas por el esfuerzo</small><div class="row3"><button data-act="rps" data-i="${i}">Revancha</button><button class="ghost" data-act="map">Aldea</button></div>`);return}
+ const coins=30+20*r.diff+(first?100:0);SAVE.coins+=coins;SAVE.wins[r.id]=(SAVE.wins[r.id]||0)+1;save();
+ if(first){await talk(r,r.win);if(r.orig&&!SAVE.col[r.orig]){SAVE.col[r.orig]={n:1,lvl:1};save();await origReveal(r.orig)}}
+ EPI=first&&i===RIVALS.length-1;sfx('coin');
+ const picks=shuffle([...new Set(expand(r.deck))]).slice(0,5);
+ overlay(`<h2>¡Victoria!</h2><small><span class="coin"></span>+${coins} monedas${first?' (con bonus de primera victoria)':''}</small>${first?'':`<q class="lore">${r.name}: “${pickOne(r.q.lost)}”</q>`}<b>Elegí 1 carta del mazo de ${r.name}:</b><div class="row3" style="--s:min(118px,26vw)">${picks.map(id=>`<div class="gc">${tazo(id,{attr:`data-act="reward" data-id="${id}" style="cursor:pointer"`})}<span class="rar r${rarity(id)}">${RARN[rarity(id)]}</span><span>${SAVE.col[id]?'Ya la tenés → +1 copia':'¡Nueva!'}</span></div>`).join('')}</div>`,true)}
+function reward(id){const c=CARDS[id],o=SAVE.col[id];let t;
+ if(!o){SAVE.col[id]={n:1,lvl:1};t=`${c.name} queda guardada en tu colección. No entra al mazo hasta que la agregues desde “Mi mazo”.`}
+ else{o.n++;t=`Tenés otra copia de ${c.name}.`+(c.kind==='m'&&o.lvl<3?' Con una copia de sobra podés subirla de nivel desde “Mi mazo”.':'')}
+ save();sfx('effect');
+ overlay(`<div style="--s:170px">${tazo(id,{lvl:SAVE.col[id].lvl})}</div><b>${t}</b><div class="row3">${EPI?'<button data-act="epi">Continuar</button>':'<button data-act="map">Aldea</button><button class="ghost" data-act="deck">Mi mazo</button>'}</div>`)}
+function epilogue(){EPI=false;sfx('win');
+ overlay(`<h2>Epílogo</h2><div class="row3" style="--s:min(96px,17vw)">${ORIG.map(id=>tazo(id)).join('')}</div><p class="lore">Las cinco cartas originales de Zora vuelven a estar juntas. Esa noche, por primera vez en años, toda la aldea se juntó en la plaza a jugar.<br><br>Dicen que si mirás bien, las copias también brillan un poquito.</p><small>Gracias por jugar · Frandie Games</small><div class="row3"><button data-act="map">Aldea</button><button class="ghost" data-act="menu">Menú</button></div>`,true)}
+
+/* ---- mazos / álbum ---- */
+let DS=null,ALBUM=false;const FILT={type:'all',rar:'all',arch:'all',sort:'album',only:false};
+function dsCommit(){if(DS)SAVE.decks[DS.di].cards=[...DS.cards];save()}
+const useMax=(id)=>Math.max(0,...SAVE.decks.map((d,k)=>(k===DS.di?DS.cards:d.cards).filter(x=>x===id).length));
+function deckScreen(){G=null;SCREEN='deck';if(!DS)DS={di:SAVE.active,cards:[...activeDeck()]};const sc=$('.screen')?.scrollTop||0;
+ const cnt=id=>DS.cards.filter(x=>x===id).length,F=FILT,d=SAVE.decks[DS.di];
+ let ids=[...ALL,...ORIG].filter(id=>ALBUM||SAVE.col[id]).filter(id=>{const c=CARDS[id];
+  if(F.type==='m'&&(c.kind!=='m'||c.orig))return false;if(F.type==='e'&&c.kind!=='e')return false;if(F.type==='o'&&!c.orig)return false;
+  if(F.rar!=='all'&&rarity(id)!==F.rar)return false;if(F.arch!=='all'&&(c.kind!=='m'||(c.dood||c.arch)!==F.arch))return false;if(F.only&&!cnt(id))return false;return true});
+ const sv=id=>{const c=CARDS[id];return c.kind==='m'?statsFor(c,SAVE.col[id]?.lvl||1):{atk:-1,def:-1}},RO={C:0,R:1,E:2,O:3};
+ if(F.sort==='atk')ids.sort((a,b)=>sv(b).atk-sv(a).atk);else if(F.sort==='def')ids.sort((a,b)=>sv(b).def-sv(a).def);
+ else if(F.sort==='rar')ids.sort((a,b)=>RO[rarity(b)]-RO[rarity(a)]);else if(F.sort==='name')ids.sort((a,b)=>CARDS[a].name.localeCompare(CARDS[b].name,'es'));
+ const own=Object.keys(SAVE.col).filter(id=>!CARDS[id].orig).length;
+ const sel=(k,opts)=>`<select data-chg="filt" data-k="${k}">${opts.map(([v,t])=>`<option value="${v}" ${F[k]===v?'selected':''}>${t}</option>`).join('')}</select>`;
+ const cell=id=>{const o=SAVE.col[id],c=CARDS[id],r=rarity(id);
+  if(!o&&c.orig)return `<div class="gc un"><div class="tazo">${backSVG({name:'???'})}</div><span class="rar rO">Original</span><span>sin descubrir</span></div>`;
+  return `<div class="gc ${o?'':'un'}">${tazo(id,{lvl:o?.lvl||1})}<span class="rar r${r}">${RARN[r]}</span>${o?`<div class="pm"><button data-act="dm" data-id="${id}" ${cnt(id)?'':'disabled'}>−</button><span>${cnt(id)} / ${o.n}</span><button data-act="dp" data-id="${id}" ${cnt(id)<o.n&&DS.cards.length<30?'':'disabled'}>+</button></div>${c.kind==='m'&&!c.orig&&o.lvl<3&&o.n>=2?`<button class="sm" data-act="fuse" data-id="${id}" ${o.n-1>=useMax(id)?'':'disabled'} title="Gasta 1 copia que no esté usada en ningún mazo">Subir a Nv ${o.lvl+1} (−1 copia)</button>`:''}`:'<span>sin conseguir</span>'}</div>`};
+ app.innerHTML=`<div class="screen"><div class="bar" style="flex-direction:column;gap:8px">
+ <div class="topbar"><button class="ghost sm" data-act="deckBack">← Volver</button>${SAVE.decks.map((x,k)=>`<button class="chip ${k===DS.di?'on':'ghost'}" data-act="dsel" data-k="${k}">${k===SAVE.active?'★ ':''}${esc(x.name)} (${(k===DS.di?DS.cards:x.cards).length}/30)</button>`).join('')}${SAVE.decks.length<5?'<button class="chip ghost" data-act="dnew">+ Nuevo mazo</button>':''}</div>
+ <div class="topbar"><input type="text" maxlength="24" value="${esc(d.name)}" data-chg="dname" aria-label="Nombre del mazo"><h2 style="font-size:1.2rem">${DS.cards.length}/30</h2>${DS.di===SAVE.active?'<span class="rar rO">★ En uso</span>':`<button class="sm" data-act="duse" ${DS.cards.length===30?'':'disabled'}>Usar en duelos</button>`}<button class="ghost sm" data-act="ddup" ${SAVE.decks.length<5?'':'disabled'}>Duplicar</button>${DS.di!==SAVE.active?`<button class="ghost sm" data-act="ddel">${DS.del?'¿Seguro? Borrar':'Borrar'}</button>`:''}<span id="dmsg" style="color:#e0645c;font-size:.85rem"></span></div>
+ <div class="filters">${sel('type',[['all','Todas'],['m','Monstruos'],['e','Efectos'],['o','Originales']])}${sel('rar',[['all','Toda rareza'],['C','Común'],['R','Rara'],['E','Épica'],['O','Original']])}${sel('arch',[['all','Toda criatura'],...ARCH.map(a=>[a[0],a[1]])])}${sel('sort',[['album','Orden del álbum'],['atk','Más ⚔'],['def','Más 🛡'],['rar','Rareza'],['name','Nombre']])}<label><input type="checkbox" data-chg="only" ${F.only?'checked':''}> Solo en el mazo</label><button class="sm ${ALBUM?'ghost':''}" data-act="album" data-v="0">Colección (${own})</button><button class="sm ${ALBUM?'':'ghost'}" data-act="album" data-v="1">Álbum (200 + ✦)</button></div></div>
+ <div class="grid">${ids.length?ids.map(cell).join(''):'<p class="lore">No hay cartas con esos filtros.</p>'}</div></div><div id="insp" class="dinsp"></div>`;
+ const S=$('.screen');if(S)S.scrollTop=sc}
+function deckBack(){dsCommit();if(activeDeck().length!==30){$('#dmsg').textContent='El mazo en uso (★) tiene que tener 30 cartas.';return}DS=null;({menu,shop:shopScreen,map:mapScreen})[DSRET]()}
+
+/* ---- pausa ---- */
+function pause(){if(!G||G.over)return;PAUSED=true;
+ overlay(`<h2>Pausa</h2><button data-act="resume" style="min-width:220px">Reanudar</button><button class="ghost" data-act="tMusic">Música: ${SAVE.music?'sí':'no'}</button><button class="ghost" data-act="tSfx">Sonidos: ${SAVE.sfx?'sí':'no'}</button><button class="ghost" data-act="help">Cómo se juega</button><button class="ghost" data-act="map">Abandonar y volver a la aldea</button><button class="ghost" data-act="menu">Menú principal</button>`)}
+
+/* ================= entrada ================= */
+function run(fn){G.sel=null;G.busy=true;fn().then(()=>{if(!G||G.over)return;G.busy=false;checkDiscard();render()})}
+const go=f=>()=>{closeOv();PAUSED=false;f()};
+const ACT={
+ menu:go(menu),map:go(mapScreen),
+ play:()=>{if(SAVE.tutDone){mapScreen();return}overlay(`<h2>¿Primera vez?</h2><p class="lore">Tobías, el panadero, te enseña a jugar en un duelo guiado. Podés saltearlo ahora o en cualquier momento del duelo.</p><div class="row3"><button data-act="tutStart">Hacer el tutorial</button><button class="ghost" data-act="tutNo">Saltear</button></div>`)},
+ tutStart:()=>{closeOv();PAUSED=false;G=null;startDuel(RIVALS[0],0,true)},
+ tutNo:()=>{SAVE.tutDone=1;save();closeOv();mapScreen()},
+ tutNext:()=>{if(!G?.tut)return;const st=TUT[G.tut.k];if(!st.next)return;sfx('click');G.tut.k++;if(G.tut.k>=TUT.length)tutEnd();else{tutRender();tutCheck()}},
+ tutSkip:()=>{sfx('click');tutEnd()},rivals:go(mapScreen),shop:go(shopScreen),
+ deck:()=>{if(SCREEN!=='deck')DSRET=({menu:'menu',shop:'shop'})[SCREEN]||'map';closeOv();PAUSED=false;DS=null;deckScreen()},
+ help:()=>overlay(`<h2>Cómo se juega</h2>${HELP}<button data-act="${G&&PAUSED?'pause':'closeOv'}">Entendido</button>`,true),
+ closeOv,node:d=>nodeInfo(+d.i),challenge:d=>challenge(+d.i),
+ rps:d=>{closeOv();rpsScreen(+d.i)},rpsPick:d=>rpsPick(+d.k,+d.i),
+ talkNext,cont:()=>{const f=CONT;CONT=null;closeOv();f&&f()},
+ pause,resume:()=>{PAUSED=false;closeOv()},
+ tMusic:()=>{SAVE.music=!SAVE.music;save();applyVol();pause()},tSfx:()=>{SAVE.sfx=!SAVE.sfx;save();applyVol();pause()},
+ reward:d=>reward(d.id),epi:epilogue,
+ buy:d=>buy(+d.k),flipPack:d=>{const x=PACK[+d.k];x.open=x.anim=true;sfx(rarity(x.id)==='E'?'effect':'flip');packShow()},revealAll:()=>{PACK.forEach(x=>{if(!x.open)x.open=x.anim=true});sfx('effect');packShow()},
+ log:()=>{if(G)overlay(`<h2>Historial</h2><div style="max-height:60vh;overflow:auto;text-align:left;font-size:.86rem;line-height:1.4;width:100%">${logHTML()}</div><button data-act="closeOv">Cerrar</button>`)},
+ album:d=>{ALBUM=d.v==='1';deckScreen()},deckBack,
+ dsel:d=>{dsCommit();const k=+d.k;DS={di:k,cards:[...SAVE.decks[k].cards]};deckScreen()},
+ dnew:()=>{if(SAVE.decks.length>=5)return;dsCommit();SAVE.decks.push({name:'Mazo '+(SAVE.decks.length+1),cards:[]});DS={di:SAVE.decks.length-1,cards:[]};save();deckScreen()},
+ ddup:()=>{if(SAVE.decks.length>=5)return;dsCommit();SAVE.decks.push({name:(SAVE.decks[DS.di].name+' (copia)').slice(0,24),cards:[...DS.cards]});DS={di:SAVE.decks.length-1,cards:[...DS.cards]};save();deckScreen()},
+ ddel:()=>{if(DS.di===SAVE.active)return;if(!DS.del){DS.del=true;deckScreen();return}SAVE.decks.splice(DS.di,1);if(SAVE.active>DS.di)SAVE.active--;DS={di:SAVE.active,cards:[...activeDeck()]};save();deckScreen()},
+ duse:()=>{if(DS.cards.length!==30)return;dsCommit();SAVE.active=DS.di;save();sfx('effect');deckScreen()},
+ fuse:d=>{const o=SAVE.col[d.id];if(!o||o.n<2||o.lvl>=3||CARDS[d.id].orig||o.n-1<useMax(d.id))return;o.n--;o.lvl++;dsCommit();sfx('effect');deckScreen()},
+ dp:d=>{const o=SAVE.col[d.id];if(!o||DS.cards.length>=30||DS.cards.filter(x=>x===d.id).length>=o.n)return;DS.cards.push(d.id);DS.del=false;dsCommit();deckScreen()},
+ dm:d=>{const k=DS.cards.indexOf(d.id);if(k<0)return;DS.cards.splice(k,1);DS.del=false;dsCommit();deckScreen()},
+ hand:d=>{if(!G||G.busy||G.turn!==0)return;const i=+d.i,me=G.s[0];
+  if(G.mode==='give'){G.mode='play';G.busy=true;G.giveRes(i);return}
+  if(G.mode==='discard'){me.grave.push(me.hand.splice(i,1)[0]);sfx('draw');say('Descartás una carta.');checkDiscard();render();return}
+  if(G.mode!=='play')return;sfx('click');G.sel=G.sel?.t==='hand'&&G.sel.i===i?null:{t:'hand',i};render()},
+ slot:d=>{if(!G||G.busy||G.turn!==0||G.mode!=='play')return;const side=+d.side,slot=+d.slot,k=side+'_'+slot,H=hl();
+  if(G.sel&&H.slots.has(k)){
+   if(G.sel.t==='hand'){const c=G.s[0].hand[G.sel.i];
+    if(c.kind==='m'){G.pending={i:G.sel.i,slot};G.mode='pos';render();return}
+    {const i=G.sel.i;run(()=>playEffect(0,i,{side,slot}));return}}
+   {const i=G.sel.i;run(()=>attack(0,i,slot));return}}
+  if(side===0&&G.s[0].field[slot]){sfx('click');G.sel=G.sel?.t==='field'&&G.sel.i===slot?null:{t:'field',i:slot};render()}},
+ pos:d=>{closeOv();const pd=G.pending;G.pending=null;G.mode='play';run(()=>summon(0,pd.i,pd.slot,d.p))},
+ posCancel:()=>{closeOv();G.pending=null;G.mode='play';G.sel=null;render()},
+ use:()=>{if(G.busy||G.sel?.t!=='hand')return;const i=G.sel.i;run(()=>playEffect(0,i,null))},
+ flip:()=>{if(G.busy||G.sel?.t!=='field')return;const i=G.sel.i;run(()=>flip(0,i))},
+ direct:()=>{if(G.busy||G.sel?.t!=='field'||!hl().direct)return;const i=G.sel.i;run(()=>attack(0,i,-1))},
+ end:()=>{if(!G||G.busy||G.turn!==0||G.mode!=='play')return;sfx('click');G.sel=null;G.busy=true;render();endTurn()}
+};
+app.addEventListener('change',e=>{const t=e.target.closest('[data-chg]');if(!t||!DS)return;const k=t.dataset.chg;
+ if(k==='filt')FILT[t.dataset.k]=t.value;else if(k==='only')FILT.only=t.checked;else if(k==='dname'){SAVE.decks[DS.di].name=t.value.trim().slice(0,24)||'Mazo';save()}
+ deckScreen()});
+app.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const a=t.dataset.act;if(G?.tut&&TUTG.has(a)&&!TUT[G.tut.k].allow?.(a,t.dataset)){tutNudge();return}const f=ACT[a];if(f)f(t.dataset)});
+app.addEventListener('pointerover',e=>{const t=e.target.closest('[data-cid]');if(t&&!t.closest('#insp'))inspect(t.dataset.cid,t.dataset.lvl,t.dataset.atk,t.dataset.def)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&G&&!G.over){if(PAUSED)ACT.resume();else if(G.mode!=='pos')pause()}});
+menu();
+</script>
+<!-- frandie-lobby-btn -->
+<script>
+(function(){
+  var host=document.createElement('div');
+  host.style.cssText='position:fixed;top:4px;left:4px;z-index:2147483647;';
+  var r=host.attachShadow({mode:'open'});
+  r.innerHTML='<style>a{display:inline-flex;align-items:center;gap:5px;font:600 11px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;background:rgba(15,15,25,.62);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 10px;text-decoration:none;opacity:.5;transition:opacity .2s;backdrop-filter:blur(4px);-webkit-tap-highlight-color:transparent}a:hover,a:focus{opacity:1}</style><a href="../" id="b" title="Volver al inicio">&#8592; Inicio</a>';
+  var L='';try{L=localStorage.getItem('frandie_lang')||''}catch(e){}
+  if(L!=='es'&&L!=='en')L=((navigator.language||'es').toLowerCase().indexOf('es')===0)?'es':'en';
+  if(L==='en'){var b=r.getElementById('b');b.title='Back to home';b.innerHTML='&#8592; Home'}
+  if(location.protocol==='file:')r.getElementById('b').href='../index.html';
+  function add(){document.body.appendChild(host);}
+  if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
+  document.addEventListener('pointerlockchange',function(){host.style.display=document.pointerLockElement?'none':'';});
+})();
+</script>
+<!-- /frandie-lobby-btn -->
+</body>
+</html>

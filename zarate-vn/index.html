@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta name="description" content="Una primera cita adolescente por lugares icónicos de Zárate. Tus respuestas en los diálogos suman afinidad y definen el final."><link rel="canonical" href="https://frandieaigames.com/zarate-vn/"><meta property="og:type" content="website"><meta property="og:site_name" content="Frandie AI Games"><meta property="og:title" content="Zárate VN: Ramiro y Natalia · Frandie AI Games"><meta property="og:description" content="Una primera cita adolescente por lugares icónicos de Zárate. Tus respuestas en los diálogos suman afinidad y definen el final."><meta property="og:url" content="https://frandieaigames.com/zarate-vn/"><meta property="og:image" content="https://frandieaigames.com/assets/thumbs/zarate-vn.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Zárate VN: Ramiro y Natalia · Frandie AI Games"><meta name="twitter:description" content="Una primera cita adolescente por lugares icónicos de Zárate. Tus respuestas en los diálogos suman afinidad y definen el final."><meta name="twitter:image" content="https://frandieaigames.com/assets/thumbs/zarate-vn.jpg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zárate VN: Ramiro y Natalia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0d0b10;font-family:Nunito,system-ui,sans-serif;color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#game{position:relative;width:100vw;height:100vh;max-width:177.78vh;max-height:56.25vw;margin:auto;top:50%;transform:translateY(-50%);overflow:hidden;background:#000;container-type:size}
+.layer{position:absolute;inset:0}
+#bg svg,#bg img{width:100%;height:100%;object-fit:cover;display:block}
+#bgShade{background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,0) 45%),radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.35));pointer-events:none}
+#sprite{position:absolute;bottom:0;left:50%;height:94%;aspect-ratio:500/900;transform:translateX(-50%);transition:opacity .45s,filter .35s;opacity:0;pointer-events:none}
+#sprite.on{opacity:1}
+#sprite.hop{animation:hop .45s}
+#sprite.recoil{animation:recoil .55s}
+@keyframes hop{0%,100%{transform:translateX(-50%)}40%{transform:translateX(-50%) translateY(-3%)}}
+@keyframes recoil{0%,100%{transform:translateX(-50%)}35%{transform:translateX(-47.5%) scale(.98)}}
+.breath{width:100%;height:100%;transform-origin:50% 100%;animation:breathe 4.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scaleY(1.008) translateY(-.25%)}}
+.breath svg{width:100%;height:100%;overflow:visible}
+#sprite .eo{animation:bo 5.3s infinite}
+.ec{opacity:0}
+#sprite .ec{opacity:0;animation:bc 5.3s infinite}
+@keyframes bo{0%,93%,97%,100%{opacity:1}94%,96%{opacity:0}}
+@keyframes bc{0%,93%,97%,100%{opacity:0}94%,96%{opacity:1}}
+#sprite .fxa{animation:fxa 1.6s ease-in-out infinite}
+@keyframes fxa{50%{transform:translateY(-6px);opacity:.7}}
+#sprite .twk{transform-box:fill-box;transform-origin:center;animation:twk 1.4s ease-in-out infinite}
+@keyframes twk{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.1) rotate(20deg);opacity:1}}
+#box{position:absolute;left:4%;right:4%;bottom:4%;min-height:24%;background:rgba(18,14,28,.84);border:2px solid rgba(255,214,150,.35);border-radius:14px;padding:3.2cqh 3cqw 2.6cqh;backdrop-filter:blur(6px);cursor:pointer;display:none}
+#name{position:absolute;top:-2.2em;left:2cqw;padding:.25em 1em;border-radius:10px 10px 0 0;font-weight:800;font-size:2.6cqh;display:none}
+#name.nat{background:#c85a7a}#name.ram{background:#3f7fb0}
+#text{font-size:3.1cqh;line-height:1.45;min-height:3em}
+#text.narr{font-style:italic;color:#e9dfcf}
+#next{position:absolute;right:2cqw;bottom:1.4cqh;font-size:2.2cqh;opacity:.7;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.15}}
+#choices{position:absolute;left:0;right:0;top:10%;display:none;flex-direction:column;align-items:center;gap:1.8cqh}
+#choices.arming{pointer-events:none}
+#choices .q{font-family:Caveat;font-size:4.6cqh;text-shadow:0 2px 8px #000;margin-bottom:.4cqh}
+#choices button{width:min(72%,920px);font:600 2.8cqh Nunito,sans-serif;color:#fff;background:rgba(25,20,40,.9);border:2px solid rgba(255,214,150,.4);border-radius:12px;padding:1.6cqh 2cqw;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;text-align:left;outline:none;display:flex;gap:1.2cqw}
+#choices button .k{opacity:.45;font-weight:800}
+@media (hover:hover){#choices button:hover{background:rgba(200,90,122,.9);border-color:#ffd696;transform:scale(1.02)}}
+#choices button:focus-visible,#choices button.sel{background:rgba(200,90,122,.9);border-color:#ffd696;transform:scale(1.02)}
+#card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0d0b10;opacity:0;pointer-events:none;transition:opacity .7s}
+#card.on{opacity:1}
+#card h2{font-family:Caveat;font-size:9cqh;color:#ffd696}
+#card p{font-size:2.8cqh;opacity:.75;letter-spacing:.2em;text-transform:uppercase}
+#hud{position:absolute;top:2cqh;right:2cqw;display:flex;gap:1cqw;z-index:10}
+#hud button,.btn{font:700 2.2cqh Nunito,sans-serif;color:#fff;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.6cqh 1.4cqw;cursor:pointer}
+#hud button.off{opacity:.45;text-decoration:line-through}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqh;text-align:center;padding:4cqh 6cqw;z-index:8}
+#title{background:#0d0b10;overflow:hidden}
+#title>*:not(#tbg):not(#tnat){position:relative;z-index:2}
+#tbg{position:absolute;inset:0;z-index:0}
+.ts{position:absolute;inset:-6%;background-size:cover;background-position:center;opacity:0;transition:opacity 2.2s ease}
+.ts{transform:scale(1.06)}.ts.on{opacity:1}
+.ts.zin{animation:kbIn 9.4s ease-in-out forwards}.ts.zout{animation:kbOut 9.4s ease-in-out forwards}
+@keyframes kbIn{0%{transform:scale(1)}100%{transform:scale(1.12)}}
+@keyframes kbOut{0%{transform:scale(1.12)}100%{transform:scale(1)}}
+.tshade{position:absolute;inset:0;background:radial-gradient(ellipse at 40% 50%,rgba(10,8,20,.35),rgba(10,8,20,.9)),linear-gradient(180deg,rgba(10,8,20,.2),rgba(10,8,20,.7))}
+#tparts span{position:absolute;bottom:-5%;border-radius:50%;background:radial-gradient(circle,#ffe2a0,rgba(255,214,150,0) 70%);animation:rise linear infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}15%{opacity:.8}85%{opacity:.6}100%{transform:translateY(-110cqh) translateX(4cqw);opacity:0}}
+#tnat{position:absolute;right:3%;bottom:-6%;height:92%;aspect-ratio:500/900;z-index:1;animation:tnatIn 1.4s ease}
+#tnat svg{width:100%;height:100%;overflow:visible}
+#tnat .eo{animation:bo 5.3s infinite}#tnat .ec{animation:bc 5.3s infinite}
+@keyframes tnatIn{from{opacity:0;transform:translateX(8%)}to{opacity:1;transform:none}}
+#title h1{animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 30px rgba(255,214,150,.55),0 4px 20px rgba(0,0,0,.6);transform:translateY(-.6cqh)}}
+.tag{font-family:Caveat,cursive;font-size:3.6cqh;opacity:.8;margin-top:-1cqh;min-height:1.2em;transition:opacity .6s}
+#title h1{font-family:Caveat;font-size:15cqh;line-height:.9;color:#ffd696;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+#title h3{font-size:3.4cqh;font-weight:600;letter-spacing:.15em}
+.big{font:800 3cqh Nunito,sans-serif;color:#1a1020;background:#ffd696;border:0;border-radius:999px;padding:1.4cqh 4cqw;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+@media (hover:hover){.big:hover{background:#fff}}
+label.chk{font-size:2.3cqh;opacity:.85;cursor:pointer}
+#end{background:rgba(10,8,20,.86);display:none}
+#end h2{font-family:Caveat;font-size:9cqh;color:#ffd696}
+#end .res{font-size:2.8cqh;max-width:80%;line-height:1.5}
+#end ul{list-style:none;font-size:2.3cqh;opacity:.85;line-height:1.6}
+#hud{display:none}
+#hud button.act{background:#c85a7a;border-color:#ffd696}
+#toast{position:absolute;top:2cqh;left:50%;transform:translate(-50%,-150%);background:rgba(25,20,40,.92);border:1px solid #ffd696;border-radius:999px;padding:.8cqh 2cqw;font-weight:800;font-size:2.3cqh;z-index:7;pointer-events:none;opacity:0}
+#toast.on{animation:toast 2.6s ease}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-150%)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-150%)}}
+.tends{font-size:2.6cqh;opacity:.85;letter-spacing:.1em}
+.row2{display:flex;gap:1.5cqw;align-items:center;justify-content:center}
+.cred{opacity:.5;font-size:1.9cqh;margin-top:1cqh}
+#pause{background:rgba(8,6,14,.7);backdrop-filter:blur(5px);display:none;z-index:8}
+.pwin{width:min(88%,1150px);height:84%;background:rgba(22,17,34,.96);border:2px solid rgba(255,214,150,.35);border-radius:16px;display:flex;flex-direction:column;padding:2.4cqh 2.4cqw;gap:2cqh;text-align:left}
+#ptabs{display:flex;gap:1cqw;flex-wrap:wrap}
+#ptabs button,.chip{font:700 2.3cqh Nunito,sans-serif;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:.9cqh 1.4cqw;cursor:pointer}
+#ptabs button.act,.chip.act{background:#c85a7a;border-color:#ffd696}
+#pbody{flex:1;min-height:0;display:flex;flex-direction:column;font-size:2.5cqh}
+.hist{overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:1.1cqh;padding-right:1cqw;line-height:1.4}
+.hn{font-style:italic;color:#d9cdb9}.tn{color:#f08aa8}.tr{color:#7fb8e6}
+.hc{color:#ffd696;font-weight:700;padding:.6cqh 1cqw;background:rgba(255,214,150,.08);border-left:3px solid #ffd696;border-radius:4px}
+.route{display:flex;align-items:center;justify-content:center;margin:1cqh 0 3cqh}
+.stop{display:flex;flex-direction:column;align-items:center;gap:.8cqh;width:13%;text-align:center;font-size:1.9cqh;opacity:.5}
+.stop .dot{width:5cqh;height:5cqh;border-radius:50%;display:grid;place-items:center;font-weight:800;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3)}
+.stop.done{opacity:.85}.stop.done .dot{background:#5a8f5a}
+.stop.now{opacity:1}.stop.now .dot{background:#c85a7a;border-color:#ffd696;box-shadow:0 0 14px #c85a7a}
+.lnk{flex:1;height:2px;background:rgba(255,255,255,.2);margin-bottom:4cqh}
+.stats{display:flex;gap:1.5cqw;justify-content:center}
+.stats div{background:rgba(255,255,255,.06);border-radius:12px;padding:1.4cqh 2cqw;text-align:center;min-width:16%}
+.stats b{display:block;font-size:4cqh;color:#ffd696}.stats small{opacity:.7}
+.mood{margin:2.4cqh auto;display:flex;gap:1.2cqw;align-items:center;background:rgba(255,255,255,.05);padding:1.4cqh 2cqw;border-radius:12px}
+.mood span{font-size:4cqh}
+.ends{display:flex;gap:1cqw;justify-content:center}
+.ends div{padding:1cqh 1.4cqw;border-radius:10px;background:rgba(255,255,255,.05);opacity:.5;font-size:2.1cqh}
+.ends div.on{opacity:1;border:1px solid #ffd696}
+.facts{overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:1.2cqh 1.2cqw;align-content:start}
+.facts .sub{grid-column:1/-1}
+.f{background:rgba(255,255,255,.05);border-radius:10px;padding:1.2cqh 1.2cqw;opacity:.45;font-size:2.2cqh}
+.f.on{opacity:1;border-left:3px solid #f08aa8}
+.sub{opacity:.65;font-size:2.1cqh}
+.opts{display:flex;flex-direction:column;gap:2.2cqh}
+.opts label{display:flex;align-items:center;gap:1.5cqw}
+.opts input[type=range]{flex:0 0 40%;accent-color:#c85a7a}
+.opts .chip{margin-left:.6cqw}
+#photoOv{display:none;background:rgba(5,4,10,.82);z-index:11;cursor:pointer}
+.polaroid{background:#f7f3ea;padding:2.2cqh 2.2cqh 0;width:min(62%,95cqh);box-shadow:0 20px 60px rgba(0,0,0,.6);transform:rotate(-3deg);animation:drop .7s cubic-bezier(.2,1.4,.4,1)}
+.pimg{aspect-ratio:4/3;overflow:hidden;background:#000;animation:develop 3.2s ease-out}
+.pimg svg{width:100%;height:100%;display:block}
+.pcap{font-family:Caveat,cursive;color:#3a2a20;font-size:4.6cqh;text-align:center;padding:1.4cqh 0 2cqh}
+#photoOv small{opacity:.6;font-size:2.2cqh}
+@keyframes develop{0%{filter:brightness(3.2) sepia(1) contrast(.4)}60%{filter:brightness(1.3) sepia(.4)}100%{filter:none}}
+@keyframes drop{0%{transform:translateY(-40%) rotate(-12deg);opacity:0}100%{transform:rotate(-3deg);opacity:1}}
+.langrow{display:flex;gap:.6cqw;margin-top:.6cqh}.langrow .chip{font-size:2cqh;padding:.6cqh 1.2cqw}
+</style>
+</head>
+<body>
+<div id="game">
+  <div id="bg" class="layer"></div>
+  <div id="bgShade" class="layer"></div>
+  <div id="sprite"><div class="breath"></div></div>
+  <div id="hud"><button id="btnAuto" title="Auto (A)" data-i>▶ Auto</button><button id="btnSkip" title="Saltar hasta la próxima elección (S / Ctrl)" data-it data-i>⏩ Saltar</button><button id="btnPause" title="Pausa (Esc)" data-it data-i>⏸ Pausa</button></div>
+  <div id="toast"></div>
+  <div id="photoOv" class="screen"><div class="polaroid"><div class="pimg" id="pimg"></div><div class="pcap" data-i>36/36 · Puente Zárate–Brazo Largo</div></div><small id="photoHint">Tocá para continuar</small></div>
+  <div id="choices"></div>
+  <div id="box"><div id="name"></div><div id="text"></div><div id="next">▼</div></div>
+  <div id="card"><h2 id="cardT"></h2><p id="cardS"></p></div>
+
+  <div id="title" class="screen">
+    <div id="tbg"><div class="ts" id="ts0"></div><div class="ts" id="ts1"></div><div class="tshade"></div><div id="tparts"></div></div>
+    <div id="tnat"><div class="breath"></div></div>
+    <h1>Zárate VN</h1>
+    <h3 data-i>RAMIRO Y NATALIA</h3>
+    <p class="tag" id="tTag">Una tarde. Seis lugares. Una primera cita.</p>
+    <button class="big" id="btnCont" style="display:none">Continuar</button>
+    <button class="big" id="btnStart">Empezar</button>
+    <div id="titleEnds" class="tends"></div>
+    <button class="btn" id="btnPhoto" style="display:none" data-i>📷 Ver la foto 36</button>
+    <div class="langrow"><button class="chip langb" data-l="es">Español</button><button class="chip langb" data-l="en">English</button></div>
+  </div>
+
+  <div id="end" class="screen">
+    <h2 id="endT"></h2>
+    <div class="res" id="endR"></div>
+    <ul id="endL"></ul>
+    <div class="row2"><button class="big" id="btnAgain" data-i>Jugar de nuevo</button><button class="btn" id="btnEndTitle" data-i>Volver al título</button></div>
+    <small class="cred" data-i>Zárate VN · Un juego de Frandie Games · Juego hecho con IA</small>
+  </div>
+
+  <div id="pause" class="screen">
+    <div class="pwin">
+      <div id="ptabs"><button data-t="hist" data-i>📜 Historial</button><button data-t="prog" data-i>🗺️ Progreso</button><button data-t="nat" data-i>📓 Natalia</button><button data-t="opts" data-i>⚙️ Opciones</button></div>
+      <div id="pbody"></div>
+      <div class="row2"><button class="big" id="btnResume" data-i>Reanudar</button><button class="btn" id="btnTitle">Volver al título</button></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const V='viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"';
+const tree=(x,y,s,c1,c2)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-10" y="0" width="20" height="120" fill="#5a3d2b"/><circle cx="0" cy="-20" r="70" fill="${c1}"/><circle cx="-50" cy="10" r="50" fill="${c2}"/><circle cx="50" cy="5" r="55" fill="${c2}"/><circle cx="10" cy="-70" r="45" fill="${c2}"/></g>`;
+const lamp=(x,y,on)=>`<g><rect x="${x-3}" y="${y}" width="6" height="170" fill="#2b2b33"/><circle cx="${x}" cy="${y-6}" r="12" fill="${on?'#ffe7a0':'#d8d8d0'}"/>${on?`<circle cx="${x}" cy="${y-6}" r="40" fill="#ffd27a" opacity=".25"/>`:''}</g>`;
+const bench=(x,y)=>`<g fill="#6b4a33"><rect x="${x}" y="${y}" width="140" height="10"/><rect x="${x}" y="${y-30}" width="140" height="8"/><rect x="${x+8}" y="${y}" width="8" height="30" fill="#333"/><rect x="${x+124}" y="${y}" width="8" height="30" fill="#333"/></g>`;
+const BG={
+plaza:{name:'Plaza Mitre',svg:`<svg ${V}><defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb8e6"/><stop offset="1" stop-color="#d8ecf5"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#s1)"/>
+<g fill="#e9dcc4"><rect x="640" y="250" width="320" height="330"/><rect x="740" y="120" width="120" height="460"/><polygon points="740,120 800,40 860,120"/></g>
+<g fill="#b8a58a"><rect x="780" y="170" width="40" height="60" rx="20"/><rect x="680" y="330" width="40" height="80" rx="20"/><rect x="880" y="330" width="40" height="80" rx="20"/><rect x="770" y="460" width="60" height="120" rx="30"/></g>
+<rect x="0" y="570" width="1600" height="330" fill="#7ea35a"/>
+<polygon points="620,900 980,900 840,580 760,580" fill="#d9c9a8"/>
+<rect x="0" y="600" width="1600" height="24" fill="#cdbb98"/>
+${tree(150,500,1.5,'#3f7a3a','#4f9146')}${tree(420,530,1.1,'#477f3d','#5a9a4c')}${tree(1180,520,1.2,'#3f7a3a','#4f9146')}${tree(1460,500,1.6,'#477f3d','#5a9a4c')}
+<g><rect x="770" y="520" width="60" height="110" fill="#9aa0a6"/><rect x="750" y="620" width="100" height="20" fill="#7c8288"/><path d="M785 520 q15 -60 30 0" fill="#5d646b"/></g>
+${lamp(560,520,0)}${lamp(1040,520,0)}${bench(250,780)}${bench(1220,790)}
+</svg>`},
+peatonal:{name:'Peatonal Justa Lima',svg:`<svg ${V}><defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc4ea"/><stop offset="1" stop-color="#f2e6cf"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#s2)"/>
+<polygon points="0,0 640,330 640,620 0,900" fill="#d8b48a"/><polygon points="1600,0 960,330 960,620 1600,900" fill="#c99d76"/>
+<rect x="640" y="330" width="320" height="290" fill="#e6d3b3"/>
+<polygon points="0,900 640,620 960,620 1600,900" fill="#b9aa95"/>
+<g stroke="#a69682" stroke-width="3">${[...Array(9)].map((_,i)=>`<line x1="${640+i*40}" y1="620" x2="${-600+i*350}" y2="900"/>`).join('')}</g>
+<g><polygon points="60,420 420,520 420,580 60,520" fill="#c0392b"/><polygon points="60,520 420,580 420,760 60,800" fill="#3a2a22"/><polygon points="90,540 390,590 390,740 90,770" fill="#ffe9b8" opacity=".85"/>
+<polygon points="60,250 420,390 420,440 60,330" fill="#f3e3c3"/><text x="110" y="330" font-family="Nunito" font-weight="800" font-size="46" fill="#c0392b" transform="rotate(16 110 330)">HELADERÍA</text>
+<circle cx="180" cy="690" r="22" fill="#f5b7c5"/><circle cx="240" cy="700" r="22" fill="#fff3c4"/><circle cx="300" cy="705" r="22" fill="#a8e0b5"/></g>
+<g><polygon points="1540,420 1180,520 1180,580 1540,520" fill="#2e86c1"/><polygon points="1540,520 1180,580 1180,760 1540,800" fill="#2b2b33"/><polygon points="1510,540 1210,590 1210,740 1510,770" fill="#bfe3f5" opacity=".7"/></g>
+<g><polygon points="430,520 620,560 620,600 430,570" fill="#27ae60"/><polygon points="1170,520 980,560 980,600 1170,570" fill="#f39c12"/></g>
+<path d="M0 140 Q800 360 1600 140" stroke="#333" stroke-width="2" fill="none"/>
+${[...Array(14)].map((_,i)=>{const t=i/13,x=1600*t,y=140+ (1-Math.pow(2*t-1,2))*110;return `<circle cx="${x}" cy="${y+8}" r="9" fill="${['#ff6b6b','#ffd166','#06d6a0','#4cc9f0'][i%4]}"/>`}).join('')}
+${tree(800,560,.5,'#3f7a3a','#4f9146')}
+</svg>`},
+italia:{name:'Plaza Italia',svg:`<svg ${V}><defs><linearGradient id="s3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9db7e0"/><stop offset=".7" stop-color="#f6d6a8"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#s3)"/>
+<g fill="#c9b39a" opacity=".8"><rect x="0" y="380" width="260" height="220"/><rect x="1300" y="360" width="300" height="240"/><rect x="260" y="420" width="180" height="180" fill="#b79f86"/></g>
+<rect x="0" y="590" width="1600" height="310" fill="#86a95f"/>
+<ellipse cx="800" cy="700" rx="420" ry="70" fill="#d6c6a6"/>
+<g><ellipse cx="800" cy="670" rx="170" ry="34" fill="#8d9aa3"/><ellipse cx="800" cy="664" rx="150" ry="26" fill="#6fb1d6"/><rect x="785" y="520" width="30" height="145" fill="#a7aeb4"/><ellipse cx="800" cy="520" rx="60" ry="14" fill="#a7aeb4"/>
+<path d="M800 470 q-40 30 -55 50 M800 470 q40 30 55 50" stroke="#bfe6fa" stroke-width="6" fill="none" opacity=".8"/></g>
+<g><rect x="380" y="610" width="12" height="40" fill="#555"/><rect x="200" y="610" width="12" height="40" fill="#555"/>
+<rect x="190" y="560" width="210" height="16" fill="#1f8a4c"/><rect x="190" y="576" width="210" height="16" fill="#fff"/><rect x="190" y="592" width="210" height="16" fill="#c0392b"/></g>
+${tree(100,520,1.3,'#4c7d3a','#5f9447')}${tree(1500,520,1.4,'#4c7d3a','#5f9447')}${tree(1150,560,.9,'#56893f','#6aa14d')}
+${bench(1180,790)}${bench(300,800)}${lamp(560,540,0)}${lamp(1040,540,0)}
+</svg>`},
+mercado:{name:'Mercado de Zárate',svg:`<svg ${V}>
+<rect width="1600" height="900" fill="#8a4a32"/>
+<g fill="#7a3f2b">${[...Array(40)].map((_,i)=>`<rect x="${(i%10)*170-(Math.floor(i/10)%2)*85}" y="${Math.floor(i/10)*40+40}" width="160" height="32"/>`).join('')}</g>
+<g fill="#f6dca0" opacity=".85">${[200,620,1040].map(x=>`<path d="M${x} 360 v-140 a180 120 0 0 1 360 0 v140 z"/>`).join('')}</g>
+<g stroke="#5a2e20" stroke-width="10">${[380,800,1220].map(x=>`<line x1="${x}" y1="100" x2="${x}" y2="360"/>`).join('')}</g>
+<rect x="0" y="360" width="1600" height="40" fill="#4a2a1e"/>
+<rect x="0" y="640" width="1600" height="260" fill="#6b5a4c"/>
+${['EMPANADAS','PIZZA','CAFÉ','BURGERS'].map((t,i)=>{const x=60+i*390,c=['#c0392b','#27ae60','#2e86c1','#f39c12'][i];return `<g><rect x="${x}" y="420" width="340" height="56" rx="6" fill="#2b1d17"/><text x="${x+170}" y="460" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="32" fill="${c}" letter-spacing="3">${t}</text><rect x="${x+10}" y="476" width="320" height="70" fill="#3a2a22"/><rect x="${x+24}" y="488" width="120" height="46" rx="4" fill="#ffe9b8" opacity=".8"/><rect x="${x+160}" y="486" width="150" height="50" rx="4" fill="#1c1c22"/>${[0,1,2,3].map(j=>`<line x1="${x+172}" y1="${496+j*10}" x2="${x+240+(j%2)*50}" y2="${496+j*10}" stroke="#fff" stroke-width="3" opacity=".7"/>`).join('')}<rect x="${x}" y="546" width="340" height="96" fill="#9b6b3e"/><rect x="${x}" y="546" width="340" height="12" fill="#7a5130"/></g>`}).join('')}
+${[230,620,1010,1400].map(x=>`<g><ellipse cx="${x}" cy="760" rx="95" ry="22" fill="#a4774c"/><rect x="${x-8}" y="760" width="16" height="90" fill="#3b2b22"/>${[-1,1].map(d=>`<g><rect x="${x+d*130-24}" y="790" width="48" height="12" rx="4" fill="#c0392b"/><rect x="${x+d*130-4}" y="802" width="8" height="58" fill="#3b2b22"/></g>`).join('')}<circle cx="${x-30}" cy="748" r="12" fill="#f4efe4"/><circle cx="${x+34}" cy="748" r="12" fill="#f4efe4"/></g>`).join('')}
+<path d="M0 150 Q400 230 800 150 T1600 150" stroke="#222" stroke-width="2" fill="none"/>${[...Array(16)].map((_,k)=>`<circle cx="${50+k*100}" cy="${150+Math.abs(Math.sin(k*.8))*55}" r="7" fill="#ffd98a"/>`).join('')}
+${[300,800,1300].map(x=>`<g><line x1="${x}" y1="0" x2="${x}" y2="110" stroke="#222" stroke-width="3"/><path d="M${x-30} 110 h60 l-12 25 h-36z" fill="#2b2b2b"/><circle cx="${x}" cy="140" r="60" fill="#ffd27a" opacity=".22"/></g>`).join('')}
+</svg>`},
+costanera:{name:'Costanera',svg:`<svg ${V}><defs><linearGradient id="s5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3a78"/><stop offset=".45" stop-color="#e9776a"/><stop offset=".62" stop-color="#ffc36b"/></linearGradient><linearGradient id="r5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9805f"/><stop offset="1" stop-color="#3b3350"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#s5)"/>
+<circle cx="1050" cy="520" r="90" fill="#ffe2a0"/>
+<path d="M0 540 Q300 520 600 535 T1200 530 T1600 540 V560 H0Z" fill="#2f3d2b"/>
+<rect x="0" y="555" width="1600" height="345" fill="url(#r5)"/>
+${[...Array(12)].map((_,i)=>`<rect x="${960+Math.sin(i)*40}" y="${575+i*22}" width="${180-i*9}" height="5" fill="#ffe2a0" opacity="${.7-i*.05}"/>`).join('')}
+<g transform="translate(420,600)"><path d="M0 0 h120 l-20 22 h-90z" fill="#1d1d28"/><rect x="40" y="-28" width="40" height="28" fill="#1d1d28"/></g>
+<rect x="0" y="760" width="1600" height="140" fill="#6d6259"/>
+<g fill="#1c1b22"><rect x="0" y="700" width="1600" height="10"/><rect x="0" y="740" width="1600" height="6"/>${[...Array(17)].map((_,i)=>`<rect x="${i*100}" y="700" width="10" height="70"/>`).join('')}</g>
+${lamp(250,560,1)}${lamp(1350,560,1)}
+</svg>`},
+puente:{name:'Puente Zárate–Brazo Largo',svg:`<svg ${V}><defs><linearGradient id="s6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070a1f"/><stop offset=".6" stop-color="#1b2350"/><stop offset=".68" stop-color="#3a3060"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#s6)"/>
+${[...Array(90)].map((_,i)=>`<circle cx="${(i*197)%1600}" cy="${(i*83)%420}" r="${(i%3)*.7+.6}" fill="#fff" opacity="${.3+(i%5)*.13}"/>`).join('')}
+<rect x="0" y="600" width="1600" height="300" fill="#0c1230"/>
+<path d="M0 560 Q800 520 1600 560 V600 H0Z" fill="#0a0d1e"/>
+${[[520,180],[1080,180]].map(([x,t])=>`<g><polygon points="${x-30},560 ${x-8},${t} ${x+8},${t} ${x+30},560" fill="#2a2f4f"/><polygon points="${x-14},560 ${x-4},${t+20} ${x+4},${t+20} ${x+14},560" fill="#3a4170"/><circle cx="${x}" cy="${t}" r="5" fill="#ff4d4d"/>
+<g stroke="#8fa0d8" stroke-width="1.6" opacity=".8">${[...Array(9)].map((_,i)=>`<line x1="${x}" y1="${t+30+i*10}" x2="${x-40-i*28}" y2="535"/><line x1="${x}" y1="${t+30+i*10}" x2="${x+40+i*28}" y2="535"/>`).join('')}</g></g>`).join('')}
+<rect x="0" y="530" width="1600" height="14" fill="#2a2f4f"/>
+${[...Array(40)].map((_,i)=>`<circle cx="${i*41+10}" cy="528" r="3" fill="#ffd98a"/><rect x="${i*41+7}" y="${610+(i%4)*14}" width="6" height="${30+(i%3)*14}" fill="#ffd98a" opacity=".18"/>`).join('')}
+<rect x="0" y="780" width="1600" height="120" fill="#06080f"/>
+<g fill="#000"><rect x="0" y="760" width="1600" height="8"/>${[...Array(17)].map((_,i)=>`<rect x="${i*100}" y="760" width="8" height="40"/>`).join('')}</g>
+</svg>`}
+};
+
+/* ================= NATALIA v2 ================= */
+const EXP={
+ neutral:{eye:'open',brow:['norm','norm'],mouth:'smile0',blush:.12},
+ happy:{eye:'open',brow:['norm','norm'],mouth:'smile',blush:.3},
+ grin:{eye:'closed',brow:['norm','norm'],mouth:'grin',blush:.35},
+ laugh:{eye:'closed',brow:['up','up'],mouth:'open',blush:.45,fx:'sparkle'},
+ blush:{eye:'open',gx:7,gy:4,brow:['sad','sad'],mouth:'small',blush:.95,hatch:1},
+ tender:{eye:'soft',brow:['norm','norm'],mouth:'tsmile',blush:.55},
+ annoyed:{eye:'half',brow:['angry','angry'],mouth:'flat',blush:0},
+ pout:{eye:'open',gx:-8,brow:['angry','angry'],mouth:'pout',blush:.75,puff:1},
+ sad:{eye:'down',brow:['sad','sad'],mouth:'frown',blush:0},
+ teary:{eye:'teary',gy:3,brow:['sad','sad'],mouth:'frown',blush:.3,fx:'tear'},
+ surprised:{eye:'wide',brow:['up','up'],mouth:'o',blush:.15},
+ think:{eye:'open',gx:-7,gy:-5,brow:['norm','up'],mouth:'small',blush:.05},
+ smug:{eye:'half',gx:5,brow:['norm','up'],mouth:'smirk',blush:.1},
+ nervous:{eye:'open',gx:5,brow:['sad','sad'],mouth:'wobble',blush:.55,fx:'sweat'}
+};
+const LN='stroke="#24140c" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+function eye(cx,f,x,id){
+ const cy=268,X=v=>cx+v*f,t=x.eye,dx=x.gx||0,dy=x.gy||0;
+ const shutP=`M${X(-26)} ${cy+2} Q${X(0)} ${cy+9} ${X(28)} ${cy-2}`;
+ if(t==='closed')return `<path d="M${X(-24)} ${cy+4} Q${X(0)} ${cy-18} ${X(26)} ${cy+2}" ${LN} stroke-width="6"/><path d="M${X(24)} ${cy+1} L${X(33)} ${cy-5}" ${LN} stroke-width="4"/>`;
+ const white=`M${X(-26)} ${cy+2} Q${X(-24)} ${cy-25} ${X(0)} ${cy-26} Q${X(24)} ${cy-25} ${X(28)} ${cy-4} Q${X(22)} ${cy+22} ${X(0)} ${cy+24} Q${X(-22)} ${cy+22} ${X(-26)} ${cy+2}Z`;
+ const W=t==='wide',ir=W?13:17,iy=W?17:21,gx=cx+dx,gy=cy+2+dy;
+ let s=`<clipPath id="${id}"><path d="${white}"/></clipPath><path d="${white}" fill="#fff"/>
+ <g clip-path="url(#${id})"><ellipse cx="${gx}" cy="${gy}" rx="${ir}" ry="${iy}" fill="url(#irisG)" stroke="#2a160c" stroke-width="1.6"/>
+ <ellipse cx="${gx}" cy="${gy+1}" rx="${ir*.47}" ry="${iy*.5}" fill="#1a0d07"/>
+ <ellipse cx="${cx}" cy="${cy-24}" rx="34" ry="10" fill="#7a4a32" opacity=".22"/>
+ <circle cx="${gx-5}" cy="${gy-8}" r="${W?4.5:5.8}" fill="#fff"/><circle cx="${gx+6}" cy="${gy+8}" r="2.6" fill="#fff" opacity=".9"/></g>`;
+ const lid={half:cy-4,soft:cy-11,down:cy-8}[t];
+ if(lid!==undefined){
+  s+=`<path d="M${X(-32)} ${cy-36} L${X(38)} ${cy-36} L${X(38)} ${lid-1} Q${X(0)} ${lid+3} ${X(-32)} ${lid+3}Z" fill="#f3cdb0"/>
+  <path d="M${X(-27)} ${lid+3} Q${X(0)} ${lid-3} ${X(31)} ${lid-1}" ${LN} stroke-width="6"/><path d="M${X(29)} ${lid-1} L${X(37)} ${lid-6}" ${LN} stroke-width="4"/>`;
+ }else{
+  s+=x.male?`<path d="M${X(-26)} ${cy-2} Q${X(-20)} ${cy-27} ${X(1)} ${cy-27} Q${X(22)} ${cy-26} ${X(28)} ${cy-6}" ${LN} stroke-width="4"/>`
+   :`<path d="M${X(-27)} ${cy+2} Q${X(-23)} ${cy-29} ${X(1)} ${cy-29} Q${X(25)} ${cy-28} ${X(31)} ${cy-6}" ${LN} stroke-width="${W?5:6.5}"/><path d="M${X(29)} ${cy-8} L${X(38)} ${cy-15}" ${LN} stroke-width="4"/>`;
+ }
+ if(!x.male)s+=`<path d="M${X(6)} ${cy+23} Q${X(18)} ${cy+20} ${X(24)} ${cy+10}" stroke="#7a4a32" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+ if(t==='teary')s+=`<path d="M${X(-20)} ${cy+17} Q${X(0)} ${cy+25} ${X(22)} ${cy+13}" stroke="#a9dcff" stroke-width="4.5" fill="none" opacity=".95" stroke-linecap="round"/><circle cx="${gx+3}" cy="${gy-2}" r="2.2" fill="#fff"/>`;
+ return `<g class="eo">${s}</g><g class="ec"><path d="${shutP}" ${LN} stroke-width="6"/></g>`;
+}
+const BRW={norm:[226,214,222],angry:[232,220,210],sad:[214,218,228],up:[210,198,210]};
+function brow(cx,f,k){const X=v=>cx+v*f,[a,b,c]=BRW[k];return `<path d="M${X(-22)} ${a} Q${X(4)} ${b} ${X(28)} ${c}" stroke="#3b2418" stroke-width="5.5" fill="none" stroke-linecap="round"/>`}
+const ML='stroke="#8a3b3b" stroke-width="4" fill="none" stroke-linecap="round"';
+const MTH={
+ smile0:`<path d="M237 343 Q250 351 263 343" ${ML}/>`,
+ smile:`<path d="M227 338 Q250 360 273 338" ${ML} stroke-width="4.5"/>`,
+ tsmile:`<path d="M238 344 Q250 352 262 344" ${ML}/>`,
+ grin:`<path d="M227 336 Q250 366 273 336 Q250 343 227 336Z" fill="#8a2f3a"/><path d="M231 338 Q250 344 269 338 L268 342 Q250 347 232 342Z" fill="#fff"/>`,
+ open:`<path d="M223 333 Q250 378 277 333 Q250 341 223 333Z" fill="#7a2735"/><path d="M228 335 Q250 342 272 335 L270 340 Q250 347 230 340Z" fill="#fff"/><path d="M236 360 Q250 352 264 360 Q250 370 236 360Z" fill="#e57a86"/>`,
+ flat:`<path d="M239 346 L261 346" ${ML}/>`,
+ small:`<path d="M244 346 Q250 350 256 346" ${ML}/>`,
+ o:`<ellipse cx="250" cy="348" rx="8.5" ry="11" fill="#7a2735"/>`,
+ frown:`<path d="M237 351 Q250 340 263 351" ${ML}/>`,
+ smirk:`<path d="M236 346 Q256 352 268 336" ${ML} stroke-width="4.5"/>`,
+ pout:`<path d="M241 344 Q245 350 250 346 Q255 350 259 344" ${ML}/>`,
+ wobble:`<path d="M234 347 q4 -5 8 0 t8 0 t8 0 t8 0" ${ML} stroke-width="3.5"/>`
+};
+function natalia(e){
+ const x=EXP[e]||EXP.neutral;
+ const strip=[...Array(18)].map((_,i)=>`<line x1="120" y1="${452+i*26}" x2="380" y2="${452+i*26}"/>`).join('');
+ const fx=x.fx==='sweat'?`<path class="fxa" d="M356 206 Q368 226 356 236 Q344 226 356 206Z" fill="#d6f1ff" stroke="#7fb6d8" stroke-width="2"/>`
+  :x.fx==='tear'?`<path class="fxa" d="M181 292 Q188 306 181 312 Q174 306 181 292Z" fill="#bfe6ff" stroke="#7fb6d8" stroke-width="1.5"/>`
+  :x.fx==='sparkle'?[[372,150,1],[128,176,.75],[392,232,.6]].map(([a,b,s])=>`<g transform="translate(${a} ${b}) scale(${s})"><path class="twk" style="animation-delay:${(a%7)*.12}s" d="M0 -16 Q3 -3 16 0 Q3 3 0 16 Q-3 3 -16 0 Q-3 -3 0 -16Z" fill="#ffe7a0"/></g>`).join(''):'';
+ const hatch=x.hatch?`<g stroke="#e8606e" stroke-width="2.2" stroke-linecap="round">${[176,186,196,296,306,316].map(a=>`<path d="M${a+6} 299 l-6 11"/>`).join('')}</g>`:'';
+ return `<svg viewBox="0 0 500 900" xmlns="http://www.w3.org/2000/svg"><defs>
+ <linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e3826"/><stop offset="1" stop-color="#2b170e"/></linearGradient>
+ <radialGradient id="skinG" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#f8d7bb"/><stop offset="1" stop-color="#ebbd99"/></radialGradient>
+ <linearGradient id="irisG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2214"/><stop offset=".55" stop-color="#7a4b24"/><stop offset="1" stop-color="#c58c48"/></linearGradient>
+ <linearGradient id="jakG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#83955f"/><stop offset="1" stop-color="#56653d"/></linearGradient>
+ <clipPath id="shirtC"><path d="M150 900 L160 520 Q175 445 250 430 Q325 445 340 520 L350 900Z"/></clipPath></defs>
+ <path d="M150 200 Q140 88 250 80 Q362 88 352 205 Q372 330 390 450 Q402 540 372 604 Q350 562 340 522 Q330 584 300 612 L200 612 Q170 584 160 522 Q150 562 128 604 Q98 540 110 450 Q128 330 150 200Z" fill="url(#hairG)"/>
+ <path d="M219 340 L219 424 Q250 444 281 424 L281 340Z" fill="#e9b892"/><path d="M219 346 Q250 384 281 346 L281 372 Q250 398 219 372Z" fill="#cf9674" opacity=".55"/>
+ <path d="M150 900 L160 520 Q175 445 250 430 Q325 445 340 520 L350 900Z" fill="#f1ead9"/>
+ <g clip-path="url(#shirtC)" stroke="#33446b" stroke-width="8">${strip}</g>
+ <path d="M222 430 Q250 452 278 430" stroke="#d8cfbd" stroke-width="5" fill="none"/>
+ <path d="M90 900 Q84 560 120 480 Q150 440 214 424 L232 470 L200 560 L206 900Z" fill="url(#jakG)"/>
+ <path d="M410 900 Q416 560 380 480 Q350 440 286 424 L268 470 L300 560 L294 900Z" fill="url(#jakG)"/>
+ <path d="M214 424 L232 470 L188 504 L176 448Z M286 424 L268 470 L312 504 L324 448Z" fill="#6c7c4b"/>
+ <rect x="118" y="566" width="58" height="52" rx="6" fill="none" stroke="#4b5835" stroke-width="3"/><path d="M118 580 H176" stroke="#4b5835" stroke-width="3"/>
+ <g fill="#3e4a2c">${[600,680,760,840].map(y=>`<circle cx="292" cy="${y}" r="5"/>`).join('')}</g>
+ <path d="M120 900 Q118 700 128 600 M380 900 Q382 700 372 600" stroke="#4b5835" stroke-width="3" fill="none" opacity=".6"/>
+ <path d="M150 232 Q128 360 150 474 Q166 526 140 586 Q186 524 178 440 Q172 340 174 262Z M350 232 Q372 360 350 474 Q334 526 360 586 Q314 524 322 440 Q328 340 326 262Z" fill="url(#hairG)"/>
+ <path d="M186 452 Q260 560 332 648" stroke="#3a2a20" stroke-width="10" fill="none"/>
+ <g transform="translate(282 626) rotate(-8)"><rect width="132" height="84" rx="12" fill="#2a2a2e"/><rect width="132" height="20" rx="8" fill="#c7c7cc"/><rect x="12" y="-10" width="24" height="12" rx="3" fill="#2a2a2e"/><rect x="98" y="-8" width="20" height="10" rx="2" fill="#2a2a2e"/><circle cx="66" cy="50" r="29" fill="#141416"/><circle cx="66" cy="50" r="18" fill="#2f3b58"/><circle cx="66" cy="50" r="9" fill="#141416"/><circle cx="59" cy="43" r="5" fill="#a9bde0"/><circle cx="116" cy="34" r="4" fill="#c0392b"/></g>
+ <path d="M155 215 Q152 300 190 345 Q220 378 250 383 Q280 378 310 345 Q348 300 345 215 Q345 130 250 124 Q155 130 155 215Z" fill="url(#skinG)"/>
+ <path d="M160 214 Q250 186 340 214 L340 232 Q250 204 160 232Z" fill="#d99f7e" opacity=".35"/>
+ <ellipse cx="190" cy="305" rx="${x.puff?28:24}" ry="${x.puff?14:11}" fill="#ff8a95" opacity="${x.blush}"/><ellipse cx="310" cy="305" rx="${x.puff?28:24}" ry="${x.puff?14:11}" fill="#ff8a95" opacity="${x.blush}"/>
+ ${hatch}
+ ${eye(203,-1,x,'eyL')}${eye(297,1,x,'eyR')}
+ <path d="M252 302 Q257 313 248 316" stroke="#c48a69" stroke-width="3" fill="none" stroke-linecap="round"/>
+ ${MTH[x.mouth]}
+ <path d="M148 250 Q138 118 250 106 Q362 118 354 250 Q350 212 336 190 L328 222 Q312 184 288 168 Q286 196 266 212 Q264 184 248 168 Q234 198 210 210 Q216 184 208 168 Q188 186 178 224 Q172 200 166 188 Q154 214 148 250Z" fill="url(#hairG)"/>
+ <path d="M186 138 Q250 116 314 138" stroke="#9a6747" stroke-width="7" fill="none" opacity=".5" stroke-linecap="round"/><path d="M206 154 Q230 146 248 150" stroke="#9a6747" stroke-width="4" fill="none" opacity=".45" stroke-linecap="round"/>
+ <g transform="translate(316 176) rotate(32)"><rect width="38" height="11" rx="5.5" fill="#f2c14e"/><circle cx="7" cy="5.5" r="3" fill="#fff4cf"/></g>
+ ${brow(203,-1,x.brow[0])}${brow(297,1,x.brow[1])}
+ ${fx}
+ </svg>`;
+}
+
+function ramiro(){
+ const x={eye:'open',gx:2,gy:0,male:1};
+ return `<svg viewBox="0 0 500 900" xmlns="http://www.w3.org/2000/svg"><defs>
+ <linearGradient id="rhairG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e1f18"/><stop offset="1" stop-color="#120b08"/></linearGradient>
+ <radialGradient id="rskinG" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#f0c6a2"/><stop offset="1" stop-color="#d9a37d"/></radialGradient></defs>
+ <path d="M213 340 L213 432 Q250 450 287 432 L287 340Z" fill="#d39b77"/>
+ <path d="M60 900 Q62 520 128 472 Q180 434 250 430 Q320 434 372 472 Q438 520 440 900Z" fill="#33486e"/>
+ <path d="M146 472 Q250 398 354 472 Q330 506 250 492 Q170 506 146 472Z" fill="#283b5e"/>
+ <path d="M228 492 L222 610 M272 492 L278 610" stroke="#ece6d8" stroke-width="5"/><circle cx="222" cy="614" r="6" fill="#ece6d8"/><circle cx="278" cy="614" r="6" fill="#ece6d8"/>
+ <path d="M150 770 Q250 748 350 770 L340 900 L160 900Z" fill="#2b3e62"/>
+ <ellipse cx="153" cy="272" rx="15" ry="24" fill="#d9a37d"/><ellipse cx="347" cy="272" rx="15" ry="24" fill="#d9a37d"/>
+ <path d="M158 210 Q155 306 194 352 Q222 384 250 388 Q278 384 306 352 Q345 306 342 210 Q342 128 250 122 Q158 128 158 210Z" fill="url(#rskinG)"/>
+ ${eye(205,-1,x,'rL')}${eye(295,1,x,'rR')}
+ <path d="M252 300 Q258 314 247 318" stroke="#b97f5e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ ${MTH.grin}
+ <path d="M150 238 Q140 112 250 102 Q360 112 350 238 Q346 196 332 178 L326 208 Q310 172 290 162 L284 198 Q268 162 250 158 L240 194 Q224 164 206 166 L200 202 Q184 178 172 186 Q160 204 150 238Z" fill="url(#rhairG)"/>
+ <path d="M146 236 Q132 92 250 80 Q368 92 354 236 Q350 170 320 140 Q250 118 180 140 Q150 170 146 236Z" fill="url(#rhairG)"/>
+ <path d="M196 92 L188 66 L222 84 L236 58 L256 82 L282 60 L290 88 L318 76 L306 104Z" fill="url(#rhairG)"/>
+ <path d="M146 236 Q144 262 152 280 L160 240Z M354 236 Q356 262 348 280 L340 240Z" fill="url(#rhairG)"/>
+ <path d="M200 120 Q240 104 290 116" stroke="#4a3328" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>
+ <path d="M182 224 Q205 214 228 220 M272 220 Q295 214 318 224" stroke="#1e130e" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+ </svg>`;
+}
+const uniq=(svg,p)=>svg.replace(/id="([^"]+)"/g,`id="${p}$1"`).replace(/url\(#([^)]+)\)/g,`url(#${p}$1)`);
+function photoSVG(){
+ const nat=natalia('grin').replace('<svg viewBox','<svg x="455" y="150" width="400" height="720" viewBox');
+ const ram=ramiro().replace('<svg viewBox','<svg x="150" y="120" width="420" height="756" viewBox');
+ return uniq(`<svg viewBox="0 0 1000 750" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="flash" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>
+ <image href="img/puente.webp" x="-210" y="-15" width="1420" height="792" preserveAspectRatio="xMidYMid slice"/>
+ <g transform="rotate(4 360 500)">${ram}</g><g transform="rotate(-5 650 500)">${nat}</g>
+ <rect width="1000" height="750" fill="url(#flash)"/></svg>`,'ph');
+}
+
+/* ================= AUDIO (todo generado, sin archivos) ================= */
+const A={ctx:null,mv:.8,sv:.8,track:null,step:0,next:0,amb:null,ambT:null};
+const TR={
+ title:{bpm:70,ch:[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]],arp:[0,2,1,3,2,1,3,2],d:.75,mel:.15},
+ plaza:{bpm:84,ch:[[48,55,62,64],[47,50,55,59],[45,52,55,60],[53,57,60,64]],arp:[0,1,2,3,2,1,2,3],d:.85,mel:.2},
+ peatonal:{bpm:96,ch:[[50,57,60,64],[55,59,62,65],[48,52,55,59],[45,52,55,61]],arp:[0,2,3,2,1,2,3,2],d:.8,mel:.15,hat:1},
+ italia:{bpm:78,ch:[[53,57,60,64],[55,59,62,64],[52,55,59,62],[57,60,64,67]],arp:[0,2,1,2,3,2,1,2],d:.7,mel:.2},
+ mercado:{bpm:104,ch:[[55,59,62,67],[50,54,57,62],[52,55,59,64],[48,52,55,60]],arp:[0,2,1,3,0,2,1,3],d:.9,mel:.1,hat:1,bounce:1},
+ costanera:{bpm:64,ch:[[57,60,64,71],[53,57,60,64],[48,55,60,64],[55,60,62,67]],arp:[0,1,2,3,2,1,0,1],d:.6,mel:.3},
+ puente:{bpm:60,ch:[[51,55,58,62],[46,53,58,62],[48,51,55,58],[44,51,56,60]],arp:[0,2,3,2,1,3,2,1],d:.55,mel:.3,sine:1},
+ alta:{bpm:72,ch:[[53,57,60,64],[55,59,62,67],[52,55,59,64],[57,60,64,69],[50,53,57,62],[55,59,62,65],[48,52,55,60],[48,52,55,59]],arp:[0,1,2,3,2,3,1,2],d:.8,mel:.3},
+ media:{bpm:80,ch:[[48,55,62,64],[45,52,55,60],[53,57,60,64],[55,59,62,65]],arp:[0,2,1,3,2,1,3,2],d:.7,mel:.2},
+ baja:{bpm:58,ch:[[45,52,57,60],[52,55,59,64],[53,57,60,65],[52,56,59,64]],arp:[0,1,2,1,3,1,2,1],d:.5,mel:.15,sine:1}
+};
+const AMB={plaza:{f:'bandpass',hz:900,q:.4,v:.04,birds:1},peatonal:{f:'bandpass',hz:520,q:.9,v:.11},italia:{f:'bandpass',hz:900,q:.4,v:.035,birds:1},
+ mercado:{f:'bandpass',hz:430,q:1.1,v:.15},costanera:{f:'lowpass',hz:420,q:.7,v:.2,lfo:.12},puente:{f:'lowpass',hz:340,q:.7,v:.13,lfo:.08,crickets:1}};
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function initAudio(){
+ if(A.ctx){A.ctx.resume&&A.ctx.resume();return}
+ try{A.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+ const c=A.ctx;A.out=c.createGain();A.out.gain.value=.85;A.out.connect(c.destination);
+ A.mg=c.createGain();A.mg.gain.value=0;A.sg=c.createGain();A.sg.gain.value=A.sv*.7;A.ag=c.createGain();A.ag.gain.value=A.mv;
+ A.lp=c.createBiquadFilter();A.lp.type='lowpass';A.lp.frequency.value=2600;A.mg.connect(A.lp);A.lp.connect(A.out);
+ const dl=c.createDelay(1),fb=c.createGain(),wet=c.createGain();dl.delayTime.value=.34;fb.gain.value=.38;wet.gain.value=.22;
+ A.lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(A.out);
+ A.sg.connect(A.out);A.ag.connect(A.out);
+ const len=c.sampleRate*2;A.noise=c.createBuffer(1,len,c.sampleRate);const d=A.noise.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+ setInterval(sched,25);
+}
+function voice(dest,freq,t,dur,type,vol,att=.01){const c=A.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.05);return o}
+function noiseHit(dest,t,dur,vol,type,hz,q=1){const c=A.ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=A.noise;f.type=type;f.frequency.value=hz;f.Q.value=q;
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(dest);s.start(t,Math.random());s.stop(t+dur+.05);return f}
+function sched(){
+ const c=A.ctx,T=A.track&&TR[A.track];if(!T)return;
+ while(A.next<c.currentTime+.12){
+  const t=A.next,s=A.step,e8=60/T.bpm/2,bar=Math.floor(s/8)%T.ch.length,p=s%8,ch=T.ch[bar];
+  if(p===0)ch.forEach(n=>voice(A.mg,mf(n),t,e8*8.4,T.sine?'sine':'triangle',.045,.5));
+  if(p===0||p===4||(T.bounce&&p===6))voice(A.mg,mf(ch[0]%12+36),t,e8*(T.bounce?1.6:3.4),'sine',.16,.02);
+  if(Math.random()<T.d){const n=ch[T.arp[p]%ch.length]+12;voice(A.mg,mf(n),t,e8*2.2,'triangle',.05,.005)}
+  if(p%2===0&&Math.random()<T.mel){const pent=[0,2,4,7,9],n=ch[0]%12+72+pent[Math.floor(Math.random()*5)];voice(A.mg,mf(n),t,e8*4,'sine',.035,.04)}
+  if(T.hat&&p%2===1)noiseHit(A.mg,t,.035,.04,'highpass',7500);
+  A.next+=e8;A.step++;
+ }
+}
+function setTrack(name){
+ if(!A.ctx||A.track===name)return;const c=A.ctx,g=A.mg.gain,now=c.currentTime;
+ g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);g.linearRampToValueAtTime(0,now+.7);
+ setTimeout(()=>{A.track=name;A.step=0;A.next=c.currentTime+.05;const n=c.currentTime;g.cancelScheduledValues(n);g.setValueAtTime(0,n);g.linearRampToValueAtTime(A.mv*.55,n+1.6)},720);
+}
+function setAmb(id){
+ if(!A.ctx)return;const c=A.ctx;
+ if(A.amb){const o=A.amb;o.g.gain.linearRampToValueAtTime(0,c.currentTime+.8);setTimeout(()=>{try{o.s.stop();o.l&&o.l.stop()}catch(e){}},900);A.amb=null}
+ clearInterval(A.ambT);const C=AMB[id];if(!C)return;
+ const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=A.noise;s.loop=true;f.type=C.f;f.frequency.value=C.hz;f.Q.value=C.q;
+ g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(C.v,c.currentTime+1.5);s.connect(f);f.connect(g);g.connect(A.ag);s.start();
+ let l=null;if(C.lfo){l=c.createOscillator();const lg=c.createGain();l.frequency.value=C.lfo;lg.gain.value=C.v*.6;l.connect(lg);lg.connect(g.gain);l.start()}
+ A.amb={s,g,l};
+ if(C.birds||C.crickets)A.ambT=setInterval(()=>{if(!A.mv)return;const t=c.currentTime;
+  if(C.birds&&Math.random()<.35){const b=2200+Math.random()*1400;for(let k=0;k<2+Math.floor(Math.random()*3);k++){const o=voice(A.ag,b,t+k*.11,.08,'sine',.025,.005);o.frequency.setValueAtTime(b,t+k*.11);o.frequency.exponentialRampToValueAtTime(b*1.4,t+k*.11+.07)}}
+  if(C.crickets&&Math.random()<.5)for(let k=0;k<3;k++)voice(A.ag,4300,t+k*.06,.035,'square',.006,.003)},900);
+}
+function sfx(k,w=1){
+ if(!A.ctx||!A.sv)return;const t=A.ctx.currentTime,D=A.sg;
+ if(k==='blipN')voice(D,600+Math.random()*60,t,.035,'square',.018,.002);
+ if(k==='blipR')voice(D,300+Math.random()*30,t,.035,'square',.02,.002);
+ if(k==='select'){voice(D,520,t,.08,'triangle',.12);voice(D,780,t+.05,.1,'triangle',.1)}
+ if(k==='pos'){(w>1?[523,659,784,1047]:[659,880]).forEach((f,i)=>voice(D,f,t+i*.08,.35,'sine',.1))}
+ if(k==='neg'){const o=voice(D,w>1?200:240,t,w>1?.55:.3,'sine',.14);o.frequency.exponentialRampToValueAtTime(w>1?95:160,t+(w>1?.5:.28))}
+ if(k==='camera'){noiseHit(D,t,.04,.35,'highpass',2500);voice(D,1800,t,.015,'square',.06);noiseHit(D,t+.09,.07,.25,'bandpass',1500,.8)}
+ if(k==='whoosh'){const f=noiseHit(D,t,.75,.12,'bandpass',300,1.2);f.frequency.exponentialRampToValueAtTime(2200,t+.6)}
+ if(k==='kiss'){[1319,1568,1976,2637].forEach((f,i)=>voice(D,f,t+i*.09,.6,'sine',.06))}
+}
+
+/* ================= GUION =================
+ n: narrador · s: Natalia (e = expresión) · r: Ramiro · sfx: sonido
+ c: elección {q, w (peso), id, o:[[texto, valor, [reacciones]]]}   */
+const S=[
+{scene:'plaza',t:'Plaza Mitre',sub:'Sábado · 17:10'},
+{n:'Sábado. Plaza Mitre. Llego cinco minutos tarde, con la remera que tardé media hora en elegir.'},
+{n:'La conozco del curso de inglés hace dos meses. Por chat hablamos de todo. En persona… es otra cosa.'},
+{n:'Natalia ya está ahí, agachada, apuntando una cámara vieja hacia las raíces de un árbol.'},
+{show:1,e:'surprised'},
+{s:'¡Ramiro! Pensé que me habías clavado.',e:'surprised'},
+{c:{q:'¿Qué le decís?',w:1,id:'llegada',o:[
+ ['"Llegué tarde, perdón. Estuve media hora eligiendo remera, la verdad."',1,[{s:'¿Media hora? ¡Ja! Bueno… elegiste bien.',e:'laugh'},{s:'Gracias por no inventarme una excusa.',e:'happy'}]],
+ ['"El colectivo tardó una banda."',0,[{s:'Clásico. Bueno, ya estás acá.',e:'neutral'}]],
+ ['"Yo llegué justo. Vos llegaste temprano."',-1,[{s:'Ajá. Cinco minutos de "justo".',e:'annoyed'},{n:'Se ríe, pero no del todo.'}]]]}},
+{s:'Perdón, estaba sacándole una foto a esa raíz. ¿No parece una mano agarrando el piso?',e:'think'},
+{r:'…Ahora que lo decís, sí. Medio tenebroso.'},
+{s:'¡Tenebroso! Es hermoso. Bueno… un poco tenebroso.',e:'laugh'},
+{s:'Mi hermano dice que parezco turista en mi propia ciudad. Él opina de todo. Me trata como si tuviera diez años, me tiene re cansada.',e:'pout'},
+{s:'Esta cámara era de mi abuelo. Es analógica: rollo de treinta y seis, y no ves nada hasta revelarlo.',e:'tender'},
+{s:'¿Te parece ridículo andar con esto en pleno 2026?',e:'nervous'},
+{c:{q:'La cámara del abuelo',w:2,id:'camara',o:[
+ ['"Para nada. Me gusta que tenga historia. ¿Qué le sacás?"',2,[{s:'Cosas que nadie mira. Puertas viejas, carteles despintados, gente esperando el colectivo.',e:'happy'},{s:'Mi abuelo decía que una ciudad se conoce por los detalles.',e:'blush'}]],
+ ['"Mientras saques lindas fotos, todo bien."',0,[{s:'Lindas no sé. Raras, seguro.',e:'neutral'}]],
+ ['"Un poco. Con el celu sacás mejor y no gastás rollo."',-2,[{s:'…Puede ser.',e:'sad'},{n:'Guarda la cámara en el bolso. Siento que pisé algo importante.'}]]]}},
+{s:'¿Sabés qué me gusta de lo analógico? Que tenés que elegir. Treinta y seis fotos y listo.',e:'think'},
+{s:'Con el celu guardás todo y no mirás nada. Acá cada foto es una decisión.',e:'neutral'},
+{s:'Pregunta seria: ¿vos preferís sacarle foto a un momento… o vivirlo y que quede solo en tu cabeza?',e:'think'},
+{c:{q:'Foto o recuerdo',w:1,id:'recuerdo',o:[
+ ['"Vivirlo. Pero si el momento vale mucho, una foto no está mal, para no perderlo."',1,[{s:'Equilibrado. Me gusta.',e:'happy'},{s:'Mi abuelo decía algo parecido: "la foto es para cuando la memoria se cansa".',e:'tender'}]],
+ ['"Foto, siempre. Tengo una memoria horrible."',0,[{s:'Honesto, por lo menos.',e:'grin'}]],
+ ['"Ni lo pensé nunca. Es una foto, nada más."',-1,[{s:'Ah… bueno.',e:'neutral'},{n:'Me mira como si yo hubiera cerrado una puerta que ella estaba abriendo.'}]]]}},
+{s:'Bueno, ¿vamos? Me debés un helado por la tardanza.',e:'happy'},
+{n:'Caminamos hacia la peatonal. Ella se frena cada tanto a mirar cosas que yo nunca vi, aunque pasé mil veces por acá.'},
+
+{scene:'peatonal',t:'Peatonal Justa Lima',sub:'17:40'},
+{n:'La peatonal está llena: chicos en bici, una señora cargada de bolsas, música saliendo de algún local.'},
+{n:'Un pibe pasa haciendo willy con la bici, mirando de reojo si alguien lo mira.'},
+{show:1,e:'smug'},
+{s:'Mirá ese, haciéndose el canchero. No hay nada que me aburra más.',e:'smug'},
+{s:'Esta heladería es la mejor. Y tengo una regla: nunca pido lo mismo dos veces.',e:'happy'},
+{s:'Hoy estoy indecisa. Elegí vos por mí.',e:'think'},
+{c:{q:'¿Qué gusto le elegís?',w:1,id:'helado',o:[
+ ['"Algo que nunca probaste. ¿Maracuyá con chocolate amargo?"',1,[{s:'¿Juntos? Es una locura.',e:'surprised'},{s:'Me encanta. Ese.',e:'laugh'}]],
+ ['"Dulce de leche. Nunca falla."',0,[{s:'No falla… pero tampoco sorprende.',e:'neutral'}]],
+ ['"Pedí lo mismo que yo y listo, así no tardamos."',-1,[{s:'¿Escuchaste la parte de la regla?',e:'annoyed'}]]]}},
+{n:'En la caja, ella saca la billetera al mismo tiempo que yo.'},
+{c:{q:'¿Quién paga?',w:1,id:'pagar',o:[
+ ['"¿Hoy invito yo y la próxima vos?"',1,[{s:'¿La próxima? Mirá vos, qué seguro.',e:'blush'},{s:'Trato hecho.',e:'happy'}]],
+ ['"Pagamos cada uno lo suyo."',0,[{s:'Me parece justo.',e:'neutral'}]],
+ ['"Dejá, dejá, guardá eso. Pago yo, obvio."',-1,[{s:'Puedo pagar mi helado, eh. No soy una nena.',e:'annoyed'},{n:'Paga el suyo. Caminamos una cuadra en silencio.'}]]]}},
+{n:'De un local sale música a todo volumen. Ella hace una mueca.'},
+{s:'Che, ¿qué música escuchás vos? Y no me digas "de todo", que esa es la respuesta de los que no escuchan nada.',e:'smug'},
+{c:{q:'Tu música',w:1,id:'musica',o:[
+ ['"Ahora estoy obsesionado con Soda Stereo. Mi viejo tiene los vinilos y se los estoy robando de a uno."',1,[{s:'¿Vinilos? ¡Mirá vos!',e:'surprised'},{s:'Yo estoy con Spinetta. Mi abuelo lo ponía los domingos.',e:'happy'}]],
+ ['"Lo que salga en la playlist. No me caso con nada."',0,[{s:'Mmm. Respuesta tibia.',e:'neutral'},{s:'Yo estoy con Spinetta. Mi abuelo lo ponía los domingos.',e:'tender'}]],
+ ['"Lo mismo que vos, seguro. ¿Qué escuchás?"',-1,[{s:'Ah, ¿sí? A ver, ¿qué escucho?',e:'smug'},{r:'…¿Reggaetón?'},{s:'Spinetta. Y no hace falta que te guste lo mismo que a mí, eh.',e:'annoyed'}]]]}},
+{s:'Hay discos que me hacen llorar y no sé bien por qué.',e:'sad'},
+{r:'¿Y por qué creés que te pasa?'},
+{s:'Creo que la música guarda a la gente. Pongo ese disco y mi abuelo está ahí, en el living, golpeando la mesa con los dedos.',e:'tender'},
+{s:'Lo raro es que la canción es la misma… pero yo no soy la misma que la escuchaba a los ocho años.',e:'think'},
+{n:'Me quedo pensando en eso más de lo que esperaba.'},
+{s:'¿Y vos qué hacés cuando no estás en el colegio?',e:'happy'},
+{r:'Juego bastante a la compu. Y… pinto con acuarela. Cuadros chiquitos, nada serio.'},
+{s:'¿Acuarela? ¿En serio? ¿Qué pintás?',e:'surprised'},
+{c:{q:'Tus acuarelas',w:1,id:'juego',o:[
+ ['"Lugares de acá que me gustan. Nunca me salen igual a la realidad, pero creo que pinto cómo los siento, no cómo son."',1,[{s:'Eso es lo más lindo que dijiste hoy.',e:'blush'},{s:'Es lo mismo que intento con las fotos. Algún día quiero ver esos cuadros.',e:'tender'}]],
+ ['"Paisajes, cosas así. Nada del otro mundo."',0,[{s:'Bueno, por algo se empieza.',e:'neutral'}]],
+ ['"Soy re bueno, eh. Algún día voy a vender cuadros carísimos."',-1,[{s:'Okay, Señor Picasso.',e:'smug'},{n:'Mira de reojo al pibe de la bici, que sigue dando vueltas. No me gusta la comparación que está haciendo.'}]]]}},
+
+{scene:'italia',t:'Plaza Italia',sub:'18:15'},
+{n:'Nos sentamos en un banco de Plaza Italia. El helado se derrite más rápido de lo que lo comemos.'},
+{show:1,e:'think'},
+{s:'¿Puedo contarte algo medio serio?',e:'nervous'},
+{s:'Quiero estudiar fotografía en Buenos Aires. Pero me da terror irme. Mis viejos dicen que sí… mi hermano dice que estoy loca.',e:'sad'},
+{s:'¿Vos qué pensás? ¿Me tendría que ir?',e:'neutral'},
+{c:{q:'Su gran duda',w:2,id:'futuro',o:[
+ ['"Si es lo que querés, andá. Zárate va a seguir acá cuando vuelvas."',2,[{s:'…',e:'surprised'},{s:'Nadie me lo había dicho así de simple.',e:'blush'},{s:'Gracias, Rami.',e:'tender'}]],
+ ['"No sé… es tu decisión."',0,[{s:'Sí, ya sé que es mía. Por eso te pregunto.',e:'neutral'}]],
+ ['"¿Para qué? Acá estás bien. Allá es todo ruido, tráfico y gente apurada."',-2,[{s:'Hablás igual que mi hermano.',e:'annoyed'},{s:'Siempre ven lo malo. Allá hay escuelas, muestras, gente que hace lo mismo que yo. Hay lugar para crecer.',e:'pout'},{n:'Mira para otro lado. Creo que acabo de decir lo peor posible.'}]]]}},
+{s:'¿Y vos? ¿Qué vas a hacer cuando termines el colegio?',e:'neutral'},
+{r:'Quiero estudiar Diseño Gráfico en Campana. Voy y vuelvo en colectivo todos los días, así que no me muevo de Zárate.'},
+{s:'¿Diseño Gráfico? Te queda. Tenés pinta de hacer afiches.',e:'happy'},
+{s:'Y vas a terminar siendo experto en dormir en el colectivo.',e:'grin'},
+{r:'Igual a veces me pregunto: si hago el mismo camino todos los días, ¿cambio o me quedo igual?'},
+{s:'¿Vos creés que uno es la misma persona toda la vida?',e:'think'},
+{c:{q:'¿Uno cambia?',w:1,id:'identidad',o:[
+ ['"Creo que cambiamos todo el tiempo, pero algo queda. Como esta plaza: le cambiaron los bancos mil veces y sigue siendo Plaza Italia."',1,[{s:'…',e:'surprised'},{s:'¿Me estás haciendo filosofía con los bancos de la plaza?',e:'laugh'},{s:'Me encantó.',e:'tender'}]],
+ ['"Ni idea. Es demasiado profundo para un sábado."',0,[{s:'Tenés razón, perdón. Me pongo intensa.',e:'nervous'}]],
+ ['"Uno es como es. La gente no cambia."',-1,[{s:'Qué triste pensar así.',e:'sad'},{s:'Yo espero no ser la misma de los trece. Era insoportable.',e:'pout'}]]]}},
+{s:'¿Sabés qué me da miedo en realidad? No irme. Volver y que todo siga igual… menos yo.',e:'sad'},
+{s:'Como cuando volvés a tu escuela primaria y todo es chiquito.',e:'think'},
+{r:'A mí me da miedo lo contrario. Quedarme, y que todo cambie alrededor menos yo.'},
+{s:'…Entonces somos dos miedosos complementarios.',e:'grin'},
+{n:'Nos reímos. El helado ya es sopa.'},
+{s:'Ronda rápida, sin pensar. ¿Película favorita?',e:'happy'},
+{c:{q:'Ronda rápida · Película',w:1,id:'peli',o:[
+ ['"Amélie". La vi de casualidad y me quedé pensando en ella una semana.',1,[{s:'¡NO! ¡Es mi favorita!',e:'surprised'},{s:'Por los detalles, obvio. Sabía que había algo raro en vos.',e:'laugh'},{fact:'peli'}]],
+ ['"Volver al futuro". Sin dudar.',0,[{s:'¡Clásico! Buena elección.',e:'grin'},{s:'La mía es "Amélie". Por los detalles, obvio.',e:'happy'},{fact:'peli'}]],
+ ['"Toy Story 3". Lloro siempre en el final.',0,[{s:'Todos lloramos en ese final. Todos.',e:'laugh'},{s:'La mía es "Amélie". Por los detalles, obvio.',e:'happy'},{fact:'peli'}]]]}},
+{s:'¿Perro o gato?',e:'smug'},
+{c:{q:'Ronda rápida · Mascota',w:1,id:'mascota',o:[
+ ['"Gato. Hacen lo que quieren e igual los querés."',1,[{s:'¡Exacto! Tengo una gata, se llama Rollo.',e:'grin'},{s:'Como los rollos de fotos. Obviamente.',e:'happy'},{fact:'gata'}]],
+ ['"Perro. Tengo uno, se llama Fideo."',0,[{s:'¿FIDEO? Necesito conocer a Fideo urgente.',e:'surprised'},{s:'Igual yo soy de gatos. Tengo una, se llama Rollo.',e:'smug'},{fact:'gata'}]],
+ ['"Los dos. No me hagas elegir."',0,[{s:'Diplomático. Muy diplomático.',e:'laugh'},{s:'Yo tengo una gata, se llama Rollo. Como los rollos de fotos.',e:'happy'},{fact:'gata'}]]]}},
+{s:'Último: ¿playa o río?',e:'think'},
+{c:{q:'Ronda rápida · Playa o río',w:1,id:'rio',o:[
+ ['"Río. Somos de Zárate, ¿qué voy a decir?"',1,[{s:'Respuesta correcta.',e:'grin'},{s:'Ya vas a ver por qué, más tarde.',e:'tender'}]],
+ ['"Playa. El mar es otra cosa."',0,[{s:'Bueno, la playa tiene lo suyo…',e:'think'},{s:'Pero el río es el río. Ya vas a ver más tarde.',e:'happy'}]],
+ ['"Pileta. Sin arena y sin barro."',0,[{s:'¡Ja! Práctico.',e:'laugh'},{s:'Yo soy de río. Ya vas a ver por qué, más tarde.',e:'happy'}]]]}},
+
+{scene:'mercado',t:'Mercado de Zárate',sub:'18:50'},
+{n:'El Mercado está lleno de mesas, olor a pizza, empanadas y café. Natalia se mueve entre los puestos como si fuera su casa.'},
+{show:1,e:'happy'},
+{s:'Acá venía con mi abuelo los sábados. Pedíamos café con medialunas. Yo odiaba el café, pero lo tomaba igual para sentirme grande.',e:'happy'},
+{s:'Se murió el año pasado. Perdón, no me quiero poner triste. Es que este lugar es muy él.',e:'teary'},
+{r:'No pidas perdón. Contame de él.'},
+{s:'Era relojero. Tenía un local chiquito, lleno de tic-tacs. Decía que el tiempo no se arregla, pero los relojes sí.',e:'tender'},
+{s:'Me dejó la cámara y una caja con negativos que nunca reveló. Fotos de Zárate de hace cuarenta años.',e:'think'},
+{s:'Quiero revelarlos y sacar las mismas fotos, en los mismos lugares, ahora. Un antes y un después.',e:'neutral'},
+{c:{q:'Su proyecto',w:1,id:'proyecto',o:[
+ ['"Es una idea hermosa. Si querés, te acompaño a buscar los lugares."',1,[{s:'¿En serio harías eso?',e:'blush'},{s:'Mirá que son como doscientos negativos, eh.',e:'grin'}]],
+ ['"Suena a mucho laburo."',0,[{s:'Lo es. Pero las cosas que valen la pena suelen serlo.',e:'neutral'}]],
+ ['"¿Y para qué? Zárate está igual que siempre."',-1,[{s:'No. No está igual. Por eso mismo.',e:'annoyed'}]]]}},
+{n:'De golpe aparece Tomás, uno del curso, con dos amigos.'},
+{n:'—¿Qué hacen ustedes acá? ¿Teniendo una cita? —dice, riéndose.'},
+{s:'Qué metido este Tomás. ¿Qué le importa?',e:'pout'},
+{c:{q:'Tomás espera tu respuesta',w:1,id:'tomi',o:[
+ ['"Sí, es una cita. Nos estamos conociendo."',1,[{n:'Tomás levanta las cejas, no sabe qué contestar, y sigue de largo.'},{s:'…',e:'surprised'},{s:'"Nos estamos conociendo". Me gustó cómo sonó eso.',e:'blush'}]],
+ ['(Reírte y no decir nada)',0,[{n:'Tomás se ríe con sus amigos y sigue de largo.'},{s:'Siempre igual ese.',e:'neutral'}]],
+ ['"No, nada que ver. Somos amigos."',-1,[{n:'Tomás se encoge de hombros y se va.'},{s:'…Amigos. Claro.',e:'sad'},{n:'Me mira un segundo de más. Creo que dije algo que no pensaba.'}]]]}},
+{s:'Quedate quieto ahí, al lado de la pizarra con el menú.',e:'think'},
+{s:'¿Te puedo sacar una foto?',e:'happy'},
+{c:{q:'Posar para Natalia',w:1,id:'foto',o:[
+ ['"Dale, pero sacame mal, así queda auténtica."',1,[{s:'¡Esa es la actitud!',e:'laugh'},{sfx:'camera'},{n:'Click. Salgo con cara de tonto. Ella parece feliz con el resultado.'}]],
+ ['"Bueno, dale."',0,[{s:'Sonreí un poquito, aunque sea.',e:'neutral'},{sfx:'camera'},{n:'Click.'}]],
+ ['"Esperá que me acomodo el pelo. Desde abajo salgo mejor."',-1,[{s:'Okay, modelo.',e:'smug'},{s:'Te estás haciendo el canchero, ¿sabías?',e:'annoyed'},{sfx:'camera'},{n:'Click. Saca la foto igual, pero sin ganas.'}]]]}},
+{s:'Me quedan pocas fotos en el rollo. Las estoy cuidando.',e:'think'},
+{n:'Pide dos cafés con medialunas. Me da uno sin decir nada.'},
+{s:'Por mi abuelo. Y no, el café me sigue pareciendo horrible.',e:'tender'},
+
+{scene:'costanera',t:'Costanera',sub:'19:40'},
+{n:'Bajamos a la costanera justo cuando el sol empieza a hundirse en el Paraná.'},
+{show:1,e:'neutral'},
+{s:'Mi abuelo me traía a pescar acá. Nunca pescábamos nada. Era lo de menos.',e:'tender'},
+{s:'Siempre repetía una frase de un filósofo griego: que nadie se baña dos veces en el mismo río. Porque el río ya es otro… y vos también.',e:'think'},
+{s:'De chica no la entendía. Ahora creo que sí.',e:'sad'},
+{n:'Se apoya en la baranda y se queda callada, mirando el agua.'},
+{c:{q:'El silencio',w:2,id:'silencio',o:[
+ ['(Apoyarte a su lado y quedarte en silencio con ella)',2,[{n:'No digo nada. El río tampoco. Al rato, siento su hombro contra el mío.'},{s:'Gracias por no llenar el silencio.',e:'blush'}]],
+ ['"¿Estás bien?"',0,[{s:'Sí, sí. Solo me acordé de él.',e:'neutral'}]],
+ ['"Bueno… ¿vamos? Se está haciendo tarde."',-2,[{s:'Ah. Sí… claro.',e:'sad'},{n:'Arruiné el momento. Lo noto en cómo guarda las manos en los bolsillos.'}]]]}},
+{s:'¿Puedo preguntarte algo? ¿Qué harías si supieras que nadie te va a juzgar?',e:'think'},
+{c:{q:'Sin que nadie te juzgue',w:1,id:'sinjuicio',o:[
+ ['"Le diría a mi viejo que voy a estudiar Diseño Gráfico, aunque él quiera que haga algo \"con salida\"."',1,[{s:'Eso no es poca cosa.',e:'tender'},{s:'Y para que conste: yo no te juzgaría.',e:'happy'}]],
+ ['"Bailaría en la calle, supongo."',0,[{s:'¡Quiero verlo!',e:'laugh'},{s:'Ahora en serio. ¿No hay nada que dejes de hacer por miedo a lo que digan?',e:'think'},{r:'…Bueno, sí. Con mi viejo. Quiere que estudie algo "con salida", no Diseño Gráfico.'}]],
+ ['"Nada distinto. No me importa lo que piensen."',-1,[{s:'Todos dicen eso.',e:'smug'},{s:'Es lo que más dice la gente a la que le importa muchísimo.',e:'neutral'},{r:'…Capaz tenés razón. Me importa lo que piense mi viejo. Quiere que estudie algo "con salida", no Diseño Gráfico.'}]]]}},
+{s:'¿Y por qué le cuesta tanto aceptarlo?',e:'neutral'},
+{r:'Labura en el puerto desde los diecisiete. Para él, Diseño Gráfico es "hacer dibujitos". No laburar.'},
+{s:'¿Y para vos qué es?',e:'neutral'},
+{r:'Para mí es… contar algo que no sé decir de otra forma.'},
+{s:'Entonces es lo mismo que mis fotos.',e:'tender'},
+{s:'Te conté un montón de cosas hoy. Ahora te toca: algo que nadie sepa de vos.',e:'happy'},
+{c:{q:'Un secreto',w:1,id:'secreto',o:[
+ ['"Ensayé frente al espejo qué decirte hoy. No me salió nada de lo que practiqué."',1,[{s:'¡No!',e:'laugh'},{s:'Es lo más tierno que escuché en todo el año.',e:'blush'}]],
+ ['"Me dan miedo las palomas."',0,[{s:'¿Las palomas?',e:'laugh'},{s:'Bueno… es algo.',e:'grin'}]],
+ ['"Nah, no soy de contar cosas."',-1,[{s:'Ah, re justo. Yo te cuento mi vida y vos nada.',e:'pout'}]]]}},
+{n:'El sol ya se fue. El río se pone violeta, después gris.'},
+{s:'¿Te diste cuenta de que el atardecer dura re poco? Y por eso lo miramos.',e:'think'},
+{s:'Si durara todo el día, nadie se pararía acá.',e:'tender'},
+{r:'Capaz que con las personas pasa lo mismo.'},
+{s:'…¿Eso fue una frase linda, Ramiro?',e:'surprised'},
+{r:'Se me escapó.'},
+{s:'Se te escapó bien.',e:'grin'},
+
+{scene:'puente',t:'Puente Zárate–Brazo Largo',sub:'20:30'},
+{n:'Ya de noche, caminamos hasta un lugar desde donde se ve el puente, iluminado sobre el río.'},
+{show:1,e:'happy'},
+{s:'De chica pensaba que las torres eran dos gigantes sosteniendo el río con hilos.',e:'happy'},
+{s:'Ahora pienso otra cosa: un puente es lo único que se construye para irse y para volver al mismo tiempo.',e:'think'},
+{s:'Si me voy a estudiar, quiero acordarme de esto: que todo lugar que uno deja también es un lugar al que se puede volver.',e:'tender'},
+{s:'¿Vos creés en el destino? ¿O todo es casualidad?',e:'think'},
+{c:{q:'Destino o casualidad',w:1,id:'destino',o:[
+ ['"Creo en las casualidades… y en lo que uno hace con ellas. Que nos tocara el mismo curso fue casualidad. Venir hoy, no."',1,[{s:'…',e:'blush'},{s:'Buena respuesta.',e:'tender'}]],
+ ['"Ni idea. Pasa lo que tiene que pasar."',0,[{s:'Muy zen de tu parte.',e:'neutral'}]],
+ ['"Destino, obvio. Estaba escrito que salieras conmigo."',-1,[{s:'Uy. Ahí volvió el canchero.',e:'smug'}]]]}},
+{n:'Un auto cruza el puente. Sus luces se mueven como una estrella fugaz en cámara lenta.'},
+{s:'Fue un lindo día, ¿no?',e:'nervous'},
+{c:{q:'Última respuesta',w:2,id:'final',o:[
+ ['"Para mí fue el mejor día en mucho tiempo. Y me gustaría repetirlo."',2,[{s:'…',e:'blush'}]],
+ ['"Sí, estuvo bueno."',0,[{s:'Sí.',e:'neutral'}]],
+ ['"Sí, aunque lo del mercado fue medio embole."',-1,[{s:'Ah…',e:'sad'}]]]}},
+{ending:1}
+];
+const ENDINGS={
+ alta:{t:'Final ♥ · Luces sobre el Paraná',steps:[
+  {s:'Me queda una sola foto en el rollo. La número treinta y seis.',e:'nervous'},
+  {s:'¿Puedo sacarnos una? A los dos.',e:'blush'},
+  {sfx:'camera'},{n:'Levanta la cámara del abuelo, estira el brazo y nos apunta, con el puente de fondo. Click.'},{photo:1},
+  {sfx:'kiss'},{n:'Después la baja, se acerca, y me da un beso. Corto. Torpe. Perfecto.'},
+  {s:'Para que el rollo tenga algo que valga la pena revelar.',e:'tender'}],
+  r:'Natalia se sintió escuchada todo el día. La foto número 36 va a ser la favorita.'},
+ media:{t:'Final · Sin apuro',steps:[
+  {s:'Me caés bien, Rami. En serio.',e:'happy'},
+  {s:'¿Me acompañás el sábado que viene a buscar los lugares de los negativos? Sin apuro.',e:'think'},
+  {n:'Me pasa su cuenta de fotos. Treinta y dos seguidores. Ahora treinta y tres.'}],
+  r:'Hubo química, pero algunas respuestas no terminaron de convencerla. Hay segunda cita.'},
+ baja:{t:'Final · El último colectivo',steps:[
+  {s:'Gracias por la tarde.',e:'neutral'},
+  {s:'No sé, Rami… creo que somos muy distintos.',e:'sad'},
+  {n:'Se va caminando a la parada. Me quedo mirando el puente. Las luces siguen ahí, como si nada.'}],
+  r:'Natalia no se sintió comprendida. Prestá atención a lo que cuenta de sí misma: las pistas están ahí.'}
+};
+const MAX=S.filter(x=>x.c).reduce((a,x)=>a+Math.max(...x.c.o.map(o=>o[1])),0);
+const T_ALTA=Math.ceil(MAX*.65),T_MEDIA=Math.ceil(MAX*.28);
+
+/* ================= MOTOR ================= */
+const EN={"Plaza Mitre": "Plaza Mitre", "Sábado · 17:10": "Saturday · 5:10 PM", "Sábado. Plaza Mitre. Llego cinco minutos tarde, con la remera que tardé media hora en elegir.": "Saturday. Plaza Mitre. I'm five minutes late, wearing the T-shirt that took me half an hour to pick.", "La conozco del curso de inglés hace dos meses. Por chat hablamos de todo. En persona… es otra cosa.": "I met her two months ago in English class. Over chat we talk about everything. In person… it's something else.", "Natalia ya está ahí, agachada, apuntando una cámara vieja hacia las raíces de un árbol.": "Natalia is already there, crouching, pointing an old camera at the roots of a tree.", "¡Ramiro! Pensé que me habías clavado.": "Ramiro! I thought you'd stood me up.", "¿Qué le decís?": "What do you say?", "\"Llegué tarde, perdón. Estuve media hora eligiendo remera, la verdad.\"": "\"I'm late, sorry. Honestly, I spent half an hour picking a T-shirt.\"", "¿Media hora? ¡Ja! Bueno… elegiste bien.": "Half an hour? Ha! Well… you chose well.", "Gracias por no inventarme una excusa.": "Thanks for not making up an excuse.", "\"El colectivo tardó una banda.\"": "\"The bus took forever.\"", "Clásico. Bueno, ya estás acá.": "Classic. Well, you're here now.", "\"Yo llegué justo. Vos llegaste temprano.\"": "\"I'm right on time. You were early.\"", "Ajá. Cinco minutos de \"justo\".": "Uh-huh. Five minutes of \"right on time\".", "Se ríe, pero no del todo.": "She laughs, but not all the way.", "Perdón, estaba sacándole una foto a esa raíz. ¿No parece una mano agarrando el piso?": "Sorry, I was taking a picture of that root. Doesn't it look like a hand gripping the ground?", "…Ahora que lo decís, sí. Medio tenebroso.": "…Now that you say it, yeah. Kind of creepy.", "¡Tenebroso! Es hermoso. Bueno… un poco tenebroso.": "Creepy! It's beautiful. Okay… a little creepy.", "Mi hermano dice que parezco turista en mi propia ciudad. Él opina de todo. Me trata como si tuviera diez años, me tiene re cansada.": "My brother says I look like a tourist in my own city. He has an opinion on everything. He treats me like I'm ten, I'm so tired of it.", "Esta cámara era de mi abuelo. Es analógica: rollo de treinta y seis, y no ves nada hasta revelarlo.": "This camera was my grandpa's. It's analog: a roll of thirty-six, and you can't see anything until you develop it.", "¿Te parece ridículo andar con esto en pleno 2026?": "Do you think it's ridiculous to carry this around in 2026?", "La cámara del abuelo": "Grandpa's camera", "\"Para nada. Me gusta que tenga historia. ¿Qué le sacás?\"": "\"Not at all. I like that it has history. What do you shoot?\"", "Cosas que nadie mira. Puertas viejas, carteles despintados, gente esperando el colectivo.": "Things nobody looks at. Old doors, faded signs, people waiting for the bus.", "Mi abuelo decía que una ciudad se conoce por los detalles.": "My grandpa used to say you get to know a city through its details.", "\"Mientras saques lindas fotos, todo bien.\"": "\"As long as you take nice pictures, it's all good.\"", "Lindas no sé. Raras, seguro.": "Nice, I don't know. Weird, for sure.", "\"Un poco. Con el celu sacás mejor y no gastás rollo.\"": "\"A little. Your phone takes better pictures and you don't waste film.\"", "…Puede ser.": "…Maybe.", "Guarda la cámara en el bolso. Siento que pisé algo importante.": "She puts the camera back in her bag. I feel like I just stepped on something important.", "¿Sabés qué me gusta de lo analógico? Que tenés que elegir. Treinta y seis fotos y listo.": "You know what I like about analog? You have to choose. Thirty-six shots and that's it.", "Con el celu guardás todo y no mirás nada. Acá cada foto es una decisión.": "With your phone you save everything and look at nothing. Here, every picture is a decision.", "Pregunta seria: ¿vos preferís sacarle foto a un momento… o vivirlo y que quede solo en tu cabeza?": "Serious question: would you rather take a picture of a moment… or live it and keep it only in your head?", "Foto o recuerdo": "Photo or memory", "\"Vivirlo. Pero si el momento vale mucho, una foto no está mal, para no perderlo.\"": "\"Live it. But if the moment really matters, a picture isn't bad, so you don't lose it.\"", "Equilibrado. Me gusta.": "Balanced. I like it.", "Mi abuelo decía algo parecido: \"la foto es para cuando la memoria se cansa\".": "My grandpa said something similar: \"photos are for when memory gets tired\".", "\"Foto, siempre. Tengo una memoria horrible.\"": "\"Photo, always. My memory is terrible.\"", "Honesto, por lo menos.": "Honest, at least.", "\"Ni lo pensé nunca. Es una foto, nada más.\"": "\"Never thought about it. It's just a picture.\"", "Ah… bueno.": "Oh… okay.", "Me mira como si yo hubiera cerrado una puerta que ella estaba abriendo.": "She looks at me like I just closed a door she was opening.", "Bueno, ¿vamos? Me debés un helado por la tardanza.": "Well, shall we go? You owe me an ice cream for being late.", "Caminamos hacia la peatonal. Ella se frena cada tanto a mirar cosas que yo nunca vi, aunque pasé mil veces por acá.": "We walk toward the pedestrian street. Every now and then she stops to look at things I've never noticed, even though I've walked past here a thousand times.", "Peatonal Justa Lima": "Justa Lima Pedestrian Street", "17:40": "5:40 PM", "La peatonal está llena: chicos en bici, una señora cargada de bolsas, música saliendo de algún local.": "The street is packed: kids on bikes, a lady loaded with bags, music coming out of some shop.", "Un pibe pasa haciendo willy con la bici, mirando de reojo si alguien lo mira.": "A guy rides by doing a wheelie, glancing around to see if anyone's watching.", "Mirá ese, haciéndose el canchero. No hay nada que me aburra más.": "Look at that guy, showing off. Nothing bores me more.", "Esta heladería es la mejor. Y tengo una regla: nunca pido lo mismo dos veces.": "This ice cream shop is the best. And I have a rule: I never order the same thing twice.", "Hoy estoy indecisa. Elegí vos por mí.": "I can't decide today. You pick for me.", "¿Qué gusto le elegís?": "Which flavor do you pick?", "\"Algo que nunca probaste. ¿Maracuyá con chocolate amargo?\"": "\"Something you've never tried. Passion fruit with dark chocolate?\"", "¿Juntos? Es una locura.": "Together? That's crazy.", "Me encanta. Ese.": "I love it. That one.", "\"Dulce de leche. Nunca falla.\"": "\"Dulce de leche. Never fails.\"", "No falla… pero tampoco sorprende.": "Never fails… but never surprises either.", "\"Pedí lo mismo que yo y listo, así no tardamos.\"": "\"Just get the same as me, it's faster.\"", "¿Escuchaste la parte de la regla?": "Did you hear the part about the rule?", "En la caja, ella saca la billetera al mismo tiempo que yo.": "At the register, she takes out her wallet at the same time I do.", "¿Quién paga?": "Who pays?", "\"¿Hoy invito yo y la próxima vos?\"": "\"I'll treat you today and you get the next one?\"", "¿La próxima? Mirá vos, qué seguro.": "The next one? Look at you, so sure.", "Trato hecho.": "Deal.", "\"Pagamos cada uno lo suyo.\"": "\"We each pay for our own.\"", "Me parece justo.": "Sounds fair.", "\"Dejá, dejá, guardá eso. Pago yo, obvio.\"": "\"No, no, put that away. I'm paying, obviously.\"", "Puedo pagar mi helado, eh. No soy una nena.": "I can pay for my own ice cream, you know. I'm not a little girl.", "Paga el suyo. Caminamos una cuadra en silencio.": "She pays for hers. We walk a block in silence.", "De un local sale música a todo volumen. Ella hace una mueca.": "Loud music blasts from a shop. She makes a face.", "Che, ¿qué música escuchás vos? Y no me digas \"de todo\", que esa es la respuesta de los que no escuchan nada.": "Hey, what music do you listen to? And don't say \"a bit of everything\", that's the answer of people who don't listen to anything.", "Tu música": "Your music", "\"Ahora estoy obsesionado con Soda Stereo. Mi viejo tiene los vinilos y se los estoy robando de a uno.\"": "\"Right now I'm obsessed with Soda Stereo. My dad has the vinyls and I'm stealing them one by one.\"", "¿Vinilos? ¡Mirá vos!": "Vinyls? Look at you!", "Yo estoy con Spinetta. Mi abuelo lo ponía los domingos.": "I'm into Spinetta. My grandpa used to play him on Sundays.", "\"Lo que salga en la playlist. No me caso con nada.\"": "\"Whatever comes up on the playlist. I don't commit to anything.\"", "Mmm. Respuesta tibia.": "Hmm. Lukewarm answer.", "\"Lo mismo que vos, seguro. ¿Qué escuchás?\"": "\"Same as you, probably. What do you listen to?\"", "Ah, ¿sí? A ver, ¿qué escucho?": "Oh, really? Go on, what do I listen to?", "…¿Reggaetón?": "…Reggaeton?", "Spinetta. Y no hace falta que te guste lo mismo que a mí, eh.": "Spinetta. And you don't have to like the same things I do, you know.", "Hay discos que me hacen llorar y no sé bien por qué.": "There are albums that make me cry and I'm not really sure why.", "¿Y por qué creés que te pasa?": "And why do you think that happens?", "Creo que la música guarda a la gente. Pongo ese disco y mi abuelo está ahí, en el living, golpeando la mesa con los dedos.": "I think music keeps people. I put on that album and my grandpa is right there, in the living room, drumming his fingers on the table.", "Lo raro es que la canción es la misma… pero yo no soy la misma que la escuchaba a los ocho años.": "The weird thing is the song is the same… but I'm not the same girl who listened to it at eight.", "Me quedo pensando en eso más de lo que esperaba.": "I keep thinking about that more than I expected.", "¿Y vos qué hacés cuando no estás en el colegio?": "And what do you do when you're not at school?", "Juego bastante a la compu. Y… pinto con acuarela. Cuadros chiquitos, nada serio.": "I play a lot of computer games. And… I paint with watercolors. Small paintings, nothing serious.", "¿Acuarela? ¿En serio? ¿Qué pintás?": "Watercolors? Really? What do you paint?", "Tus acuarelas": "Your watercolors", "\"Lugares de acá que me gustan. Nunca me salen igual a la realidad, pero creo que pinto cómo los siento, no cómo son.\"": "\"Places around here that I like. They never come out like the real thing, but I think I paint how they feel, not how they are.\"", "Eso es lo más lindo que dijiste hoy.": "That's the nicest thing you've said today.", "Es lo mismo que intento con las fotos. Algún día quiero ver esos cuadros.": "That's what I try to do with my photos. Someday I want to see those paintings.", "\"Paisajes, cosas así. Nada del otro mundo.\"": "\"Landscapes, stuff like that. Nothing special.\"", "Bueno, por algo se empieza.": "Well, you have to start somewhere.", "\"Soy re bueno, eh. Algún día voy a vender cuadros carísimos.\"": "\"I'm really good, you know. Someday I'll sell super expensive paintings.\"", "Okay, Señor Picasso.": "Okay, Mr. Picasso.", "Mira de reojo al pibe de la bici, que sigue dando vueltas. No me gusta la comparación que está haciendo.": "She glances at the bike guy, still riding in circles. I don't like the comparison she's making.", "Plaza Italia": "Plaza Italia", "18:15": "6:15 PM", "Nos sentamos en un banco de Plaza Italia. El helado se derrite más rápido de lo que lo comemos.": "We sit on a bench in Plaza Italia. The ice cream melts faster than we can eat it.", "¿Puedo contarte algo medio serio?": "Can I tell you something kind of serious?", "Quiero estudiar fotografía en Buenos Aires. Pero me da terror irme. Mis viejos dicen que sí… mi hermano dice que estoy loca.": "I want to study photography in Buenos Aires. But I'm terrified of leaving. My parents say go for it… my brother says I'm crazy.", "¿Vos qué pensás? ¿Me tendría que ir?": "What do you think? Should I go?", "Su gran duda": "Her big doubt", "\"Si es lo que querés, andá. Zárate va a seguir acá cuando vuelvas.\"": "\"If that's what you want, go. Zárate will still be here when you come back.\"", "…": "…", "Nadie me lo había dicho así de simple.": "Nobody had ever put it that simply.", "Gracias, Rami.": "Thanks, Rami.", "\"No sé… es tu decisión.\"": "\"I don't know… it's your decision.\"", "Sí, ya sé que es mía. Por eso te pregunto.": "Yeah, I know it's mine. That's why I'm asking.", "\"¿Para qué? Acá estás bien. Allá es todo ruido, tráfico y gente apurada.\"": "\"What for? You're fine here. Over there it's all noise, traffic and people in a rush.\"", "Hablás igual que mi hermano.": "You sound just like my brother.", "Siempre ven lo malo. Allá hay escuelas, muestras, gente que hace lo mismo que yo. Hay lugar para crecer.": "You always see the bad side. There are schools there, exhibitions, people doing the same thing I do. There's room to grow.", "Mira para otro lado. Creo que acabo de decir lo peor posible.": "She looks away. I think I just said the worst possible thing.", "¿Y vos? ¿Qué vas a hacer cuando termines el colegio?": "And you? What are you going to do after school?", "Quiero estudiar Diseño Gráfico en Campana. Voy y vuelvo en colectivo todos los días, así que no me muevo de Zárate.": "I want to study Graphic Design in Campana. I'll go back and forth by bus every day, so I'm not leaving Zárate.", "¿Diseño Gráfico? Te queda. Tenés pinta de hacer afiches.": "Graphic Design? It suits you. You look like someone who makes posters.", "Y vas a terminar siendo experto en dormir en el colectivo.": "And you'll end up being an expert at sleeping on the bus.", "Igual a veces me pregunto: si hago el mismo camino todos los días, ¿cambio o me quedo igual?": "Still, sometimes I wonder: if I take the same road every day, do I change or do I stay the same?", "¿Vos creés que uno es la misma persona toda la vida?": "Do you think a person stays the same their whole life?", "¿Uno cambia?": "Do people change?", "\"Creo que cambiamos todo el tiempo, pero algo queda. Como esta plaza: le cambiaron los bancos mil veces y sigue siendo Plaza Italia.\"": "\"I think we change all the time, but something stays. Like this plaza: they've changed the benches a thousand times and it's still Plaza Italia.\"", "¿Me estás haciendo filosofía con los bancos de la plaza?": "Are you doing philosophy with the park benches?", "Me encantó.": "I loved it.", "\"Ni idea. Es demasiado profundo para un sábado.\"": "\"No idea. That's too deep for a Saturday.\"", "Tenés razón, perdón. Me pongo intensa.": "You're right, sorry. I get intense.", "\"Uno es como es. La gente no cambia.\"": "\"You are who you are. People don't change.\"", "Qué triste pensar así.": "That's a sad way to think.", "Yo espero no ser la misma de los trece. Era insoportable.": "I hope I'm not the same as when I was thirteen. I was unbearable.", "¿Sabés qué me da miedo en realidad? No irme. Volver y que todo siga igual… menos yo.": "You know what really scares me? Not leaving. Coming back and finding everything the same… except me.", "Como cuando volvés a tu escuela primaria y todo es chiquito.": "Like when you go back to your elementary school and everything is tiny.", "A mí me da miedo lo contrario. Quedarme, y que todo cambie alrededor menos yo.": "I'm scared of the opposite. Staying, and everything changing around me except me.", "…Entonces somos dos miedosos complementarios.": "…So we're two complementary scaredy-cats.", "Nos reímos. El helado ya es sopa.": "We laugh. The ice cream is soup by now.", "Ronda rápida, sin pensar. ¿Película favorita?": "Quick round, don't think. Favorite movie?", "Ronda rápida · Película": "Quick round · Movie", "\"Amélie\". La vi de casualidad y me quedé pensando en ella una semana.": "\"Amélie\". I saw it by accident and couldn't stop thinking about it for a week.", "¡NO! ¡Es mi favorita!": "NO! It's my favorite!", "Por los detalles, obvio. Sabía que había algo raro en vos.": "Because of the details, obviously. I knew there was something different about you.", "\"Volver al futuro\". Sin dudar.": "\"Back to the Future\". No doubt.", "¡Clásico! Buena elección.": "A classic! Good choice.", "La mía es \"Amélie\". Por los detalles, obvio.": "Mine is \"Amélie\". Because of the details, obviously.", "\"Toy Story 3\". Lloro siempre en el final.": "\"Toy Story 3\". I always cry at the ending.", "Todos lloramos en ese final. Todos.": "We all cry at that ending. All of us.", "¿Perro o gato?": "Dog or cat?", "Ronda rápida · Mascota": "Quick round · Pet", "\"Gato. Hacen lo que quieren e igual los querés.\"": "\"Cat. They do whatever they want and you love them anyway.\"", "¡Exacto! Tengo una gata, se llama Rollo.": "Exactly! I have a cat, her name is Rollo.", "Como los rollos de fotos. Obviamente.": "Like a roll of film. Obviously.", "\"Perro. Tengo uno, se llama Fideo.\"": "\"Dog. I have one, his name is Fideo.\"", "¿FIDEO? Necesito conocer a Fideo urgente.": "FIDEO? I need to meet Fideo right now.", "Igual yo soy de gatos. Tengo una, se llama Rollo.": "I'm a cat person, though. I have one, her name is Rollo.", "\"Los dos. No me hagas elegir.\"": "\"Both. Don't make me choose.\"", "Diplomático. Muy diplomático.": "Diplomatic. Very diplomatic.", "Yo tengo una gata, se llama Rollo. Como los rollos de fotos.": "I have a cat, her name is Rollo. Like a roll of film.", "Último: ¿playa o río?": "Last one: beach or river?", "Ronda rápida · Playa o río": "Quick round · Beach or river", "\"Río. Somos de Zárate, ¿qué voy a decir?\"": "\"River. We're from Zárate, what else would I say?\"", "Respuesta correcta.": "Correct answer.", "Ya vas a ver por qué, más tarde.": "You'll see why later.", "\"Playa. El mar es otra cosa.\"": "\"Beach. The sea is something else.\"", "Bueno, la playa tiene lo suyo…": "Well, the beach has its charm…", "Pero el río es el río. Ya vas a ver más tarde.": "But the river is the river. You'll see later.", "\"Pileta. Sin arena y sin barro.\"": "\"Pool. No sand and no mud.\"", "¡Ja! Práctico.": "Ha! Practical.", "Yo soy de río. Ya vas a ver por qué, más tarde.": "I'm a river girl. You'll see why later.", "Mercado de Zárate": "Zárate Market", "18:50": "6:50 PM", "El Mercado está lleno de mesas, olor a pizza, empanadas y café. Natalia se mueve entre los puestos como si fuera su casa.": "The Market is full of tables and smells like pizza, empanadas and coffee. Natalia moves between the stalls like she owns the place.", "Acá venía con mi abuelo los sábados. Pedíamos café con medialunas. Yo odiaba el café, pero lo tomaba igual para sentirme grande.": "I used to come here with my grandpa on Saturdays. We'd order coffee with medialunas. I hated coffee, but I drank it anyway to feel grown-up.", "Se murió el año pasado. Perdón, no me quiero poner triste. Es que este lugar es muy él.": "He died last year. Sorry, I don't want to get sad. It's just that this place is so him.", "No pidas perdón. Contame de él.": "Don't apologize. Tell me about him.", "Era relojero. Tenía un local chiquito, lleno de tic-tacs. Decía que el tiempo no se arregla, pero los relojes sí.": "He was a watchmaker. He had a tiny shop full of tick-tocks. He used to say you can't fix time, but you can fix clocks.", "Me dejó la cámara y una caja con negativos que nunca reveló. Fotos de Zárate de hace cuarenta años.": "He left me the camera and a box of negatives he never developed. Pictures of Zárate from forty years ago.", "Quiero revelarlos y sacar las mismas fotos, en los mismos lugares, ahora. Un antes y un después.": "I want to develop them and take the same pictures, in the same places, now. A before and after.", "Su proyecto": "Her project", "\"Es una idea hermosa. Si querés, te acompaño a buscar los lugares.\"": "\"That's a beautiful idea. If you want, I'll help you find the places.\"", "¿En serio harías eso?": "Would you really do that?", "Mirá que son como doscientos negativos, eh.": "Just so you know, there are like two hundred negatives.", "\"Suena a mucho laburo.\"": "\"Sounds like a lot of work.\"", "Lo es. Pero las cosas que valen la pena suelen serlo.": "It is. But things worth doing usually are.", "\"¿Y para qué? Zárate está igual que siempre.\"": "\"What for? Zárate is the same as always.\"", "No. No está igual. Por eso mismo.": "No. It's not the same. That's exactly why.", "De golpe aparece Tomás, uno del curso, con dos amigos.": "Suddenly Tomás shows up, a guy from class, with two friends.", "—¿Qué hacen ustedes acá? ¿Teniendo una cita? —dice, riéndose.": "—What are you two doing here? On a date? —he says, laughing.", "Qué metido este Tomás. ¿Qué le importa?": "Tomás is so nosy. What does he care?", "Tomás espera tu respuesta": "Tomás waits for your answer", "\"Sí, es una cita. Nos estamos conociendo.\"": "\"Yeah, it's a date. We're getting to know each other.\"", "Tomás levanta las cejas, no sabe qué contestar, y sigue de largo.": "Tomás raises his eyebrows, doesn't know what to say, and keeps walking.", "\"Nos estamos conociendo\". Me gustó cómo sonó eso.": "\"We're getting to know each other\". I liked how that sounded.", "(Reírte y no decir nada)": "(Laugh and say nothing)", "Tomás se ríe con sus amigos y sigue de largo.": "Tomás laughs with his friends and keeps walking.", "Siempre igual ese.": "Always the same, that guy.", "\"No, nada que ver. Somos amigos.\"": "\"No, not at all. We're just friends.\"", "Tomás se encoge de hombros y se va.": "Tomás shrugs and leaves.", "…Amigos. Claro.": "…Friends. Sure.", "Me mira un segundo de más. Creo que dije algo que no pensaba.": "She looks at me a second too long. I think I said something I didn't mean.", "Quedate quieto ahí, al lado de la pizarra con el menú.": "Stay still there, next to the menu board.", "¿Te puedo sacar una foto?": "Can I take your picture?", "Posar para Natalia": "Posing for Natalia", "\"Dale, pero sacame mal, así queda auténtica.\"": "\"Sure, but make me look bad, so it's authentic.\"", "¡Esa es la actitud!": "That's the attitude!", "Click. Salgo con cara de tonto. Ella parece feliz con el resultado.": "Click. I come out looking like a dork. She seems happy with the result.", "\"Bueno, dale.\"": "\"Okay, sure.\"", "Sonreí un poquito, aunque sea.": "Smile a little, at least.", "Click.": "Click.", "\"Esperá que me acomodo el pelo. Desde abajo salgo mejor.\"": "\"Wait, let me fix my hair. I look better from below.\"", "Okay, modelo.": "Okay, model.", "Te estás haciendo el canchero, ¿sabías?": "You're showing off, you know?", "Click. Saca la foto igual, pero sin ganas.": "Click. She takes the picture anyway, without much enthusiasm.", "Me quedan pocas fotos en el rollo. Las estoy cuidando.": "I don't have many shots left on the roll. I'm saving them.", "Pide dos cafés con medialunas. Me da uno sin decir nada.": "She orders two coffees with medialunas. She hands me one without saying a word.", "Por mi abuelo. Y no, el café me sigue pareciendo horrible.": "For my grandpa. And no, I still think coffee is horrible.", "Costanera": "Riverside", "19:40": "7:40 PM", "Bajamos a la costanera justo cuando el sol empieza a hundirse en el Paraná.": "We walk down to the riverside just as the sun starts sinking into the Paraná.", "Mi abuelo me traía a pescar acá. Nunca pescábamos nada. Era lo de menos.": "My grandpa used to bring me fishing here. We never caught anything. That wasn't the point.", "Siempre repetía una frase de un filósofo griego: que nadie se baña dos veces en el mismo río. Porque el río ya es otro… y vos también.": "He always repeated a quote from a Greek philosopher: that no one steps in the same river twice. Because the river is already different… and so are you.", "De chica no la entendía. Ahora creo que sí.": "As a kid I didn't get it. Now I think I do.", "Se apoya en la baranda y se queda callada, mirando el agua.": "She leans on the railing and goes quiet, looking at the water.", "El silencio": "The silence", "(Apoyarte a su lado y quedarte en silencio con ella)": "(Lean next to her and stay silent with her)", "No digo nada. El río tampoco. Al rato, siento su hombro contra el mío.": "I don't say anything. Neither does the river. After a while, I feel her shoulder against mine.", "Gracias por no llenar el silencio.": "Thanks for not filling the silence.", "\"¿Estás bien?\"": "\"Are you okay?\"", "Sí, sí. Solo me acordé de él.": "Yeah, yeah. I just remembered him.", "\"Bueno… ¿vamos? Se está haciendo tarde.\"": "\"Well… shall we go? It's getting late.\"", "Ah. Sí… claro.": "Oh. Yeah… sure.", "Arruiné el momento. Lo noto en cómo guarda las manos en los bolsillos.": "I ruined the moment. I can tell by the way she puts her hands in her pockets.", "¿Puedo preguntarte algo? ¿Qué harías si supieras que nadie te va a juzgar?": "Can I ask you something? What would you do if you knew nobody would judge you?", "Sin que nadie te juzgue": "Without being judged", "\"Le diría a mi viejo que voy a estudiar Diseño Gráfico, aunque él quiera que haga algo \"con salida\".\"": "\"I'd tell my dad I'm going to study Graphic Design, even if he wants me to study something 'with a future'.\"", "Eso no es poca cosa.": "That's no small thing.", "Y para que conste: yo no te juzgaría.": "And for the record: I wouldn't judge you.", "\"Bailaría en la calle, supongo.\"": "\"Dance in the street, I guess.\"", "¡Quiero verlo!": "I want to see that!", "Ahora en serio. ¿No hay nada que dejes de hacer por miedo a lo que digan?": "Seriously though. Isn't there anything you don't do because you're afraid of what people will say?", "…Bueno, sí. Con mi viejo. Quiere que estudie algo \"con salida\", no Diseño Gráfico.": "…Well, yeah. With my dad. He wants me to study something \"with a future\", not Graphic Design.", "\"Nada distinto. No me importa lo que piensen.\"": "\"Nothing different. I don't care what people think.\"", "Todos dicen eso.": "Everyone says that.", "Es lo que más dice la gente a la que le importa muchísimo.": "It's what people who care a lot say the most.", "…Capaz tenés razón. Me importa lo que piense mi viejo. Quiere que estudie algo \"con salida\", no Diseño Gráfico.": "…Maybe you're right. I care what my dad thinks. He wants me to study something \"with a future\", not Graphic Design.", "¿Y por qué le cuesta tanto aceptarlo?": "And why is it so hard for him to accept it?", "Labura en el puerto desde los diecisiete. Para él, Diseño Gráfico es \"hacer dibujitos\". No laburar.": "He's worked at the port since he was seventeen. For him, Graphic Design is \"drawing doodles\". Not real work.", "¿Y para vos qué es?": "And what is it for you?", "Para mí es… contar algo que no sé decir de otra forma.": "For me it's… saying something I can't say any other way.", "Entonces es lo mismo que mis fotos.": "Then it's the same as my photos.", "Te conté un montón de cosas hoy. Ahora te toca: algo que nadie sepa de vos.": "I told you a ton of stuff today. Now it's your turn: something nobody knows about you.", "Un secreto": "A secret", "\"Ensayé frente al espejo qué decirte hoy. No me salió nada de lo que practiqué.\"": "\"I practiced in front of the mirror what to say to you today. None of it came out.\"", "¡No!": "No way!", "Es lo más tierno que escuché en todo el año.": "That's the sweetest thing I've heard all year.", "\"Me dan miedo las palomas.\"": "\"I'm scared of pigeons.\"", "¿Las palomas?": "Pigeons?", "Bueno… es algo.": "Well… that's something.", "\"Nah, no soy de contar cosas.\"": "\"Nah, I'm not one to share stuff.\"", "Ah, re justo. Yo te cuento mi vida y vos nada.": "Oh, how convenient. I tell you my whole life and you tell me nothing.", "El sol ya se fue. El río se pone violeta, después gris.": "The sun is gone. The river turns purple, then gray.", "¿Te diste cuenta de que el atardecer dura re poco? Y por eso lo miramos.": "Have you noticed sunsets are really short? And that's why we watch them.", "Si durara todo el día, nadie se pararía acá.": "If they lasted all day, nobody would stop here.", "Capaz que con las personas pasa lo mismo.": "Maybe it's the same with people.", "…¿Eso fue una frase linda, Ramiro?": "…Was that a nice line, Ramiro?", "Se me escapó.": "It slipped out.", "Se te escapó bien.": "It slipped out well.", "Puente Zárate–Brazo Largo": "Zárate–Brazo Largo Bridge", "20:30": "8:30 PM", "Ya de noche, caminamos hasta un lugar desde donde se ve el puente, iluminado sobre el río.": "Night has fallen. We walk to a spot where you can see the bridge, lit up over the river.", "De chica pensaba que las torres eran dos gigantes sosteniendo el río con hilos.": "As a kid I thought the towers were two giants holding up the river with strings.", "Ahora pienso otra cosa: un puente es lo único que se construye para irse y para volver al mismo tiempo.": "Now I think something else: a bridge is the only thing built for leaving and coming back at the same time.", "Si me voy a estudiar, quiero acordarme de esto: que todo lugar que uno deja también es un lugar al que se puede volver.": "If I go away to study, I want to remember this: every place you leave is also a place you can come back to.", "¿Vos creés en el destino? ¿O todo es casualidad?": "Do you believe in fate? Or is everything chance?", "Destino o casualidad": "Fate or chance", "\"Creo en las casualidades… y en lo que uno hace con ellas. Que nos tocara el mismo curso fue casualidad. Venir hoy, no.\"": "\"I believe in chance… and in what you do with it. Ending up in the same class was chance. Coming today wasn't.\"", "Buena respuesta.": "Good answer.", "\"Ni idea. Pasa lo que tiene que pasar.\"": "\"No idea. Whatever happens, happens.\"", "Muy zen de tu parte.": "Very zen of you.", "\"Destino, obvio. Estaba escrito que salieras conmigo.\"": "\"Fate, obviously. It was written that you'd go out with me.\"", "Uy. Ahí volvió el canchero.": "Ugh. There's the show-off again.", "Un auto cruza el puente. Sus luces se mueven como una estrella fugaz en cámara lenta.": "A car crosses the bridge. Its lights move like a shooting star in slow motion.", "Fue un lindo día, ¿no?": "It was a nice day, wasn't it?", "Última respuesta": "Last answer", "\"Para mí fue el mejor día en mucho tiempo. Y me gustaría repetirlo.\"": "\"For me it was the best day in a long time. And I'd love to do it again.\"", "\"Sí, estuvo bueno.\"": "\"Yeah, it was good.\"", "Sí.": "Yeah.", "\"Sí, aunque lo del mercado fue medio embole.\"": "\"Yeah, although the market part was kind of boring.\"", "Ah…": "Oh…", "Final ♥ · Luces sobre el Paraná": "Ending ♥ · Lights over the Paraná", "Natalia se sintió escuchada todo el día. La foto número 36 va a ser la favorita.": "Natalia felt heard all day. Photo number 36 will be her favorite.", "Me queda una sola foto en el rollo. La número treinta y seis.": "I have one shot left on the roll. Number thirty-six.", "¿Puedo sacarnos una? A los dos.": "Can I take one of us? Both of us.", "Levanta la cámara del abuelo, estira el brazo y nos apunta, con el puente de fondo. Click.": "She raises her grandpa's camera, stretches out her arm and points it at us, with the bridge behind. Click.", "Después la baja, se acerca, y me da un beso. Corto. Torpe. Perfecto.": "Then she lowers it, leans in, and kisses me. Short. Clumsy. Perfect.", "Para que el rollo tenga algo que valga la pena revelar.": "So the roll has something worth developing.", "Final · Sin apuro": "Ending · No rush", "Hubo química, pero algunas respuestas no terminaron de convencerla. Hay segunda cita.": "There was chemistry, but some answers didn't quite convince her. There's a second date.", "Me caés bien, Rami. En serio.": "I like you, Rami. Really.", "¿Me acompañás el sábado que viene a buscar los lugares de los negativos? Sin apuro.": "Will you come with me next Saturday to find the places from the negatives? No rush.", "Me pasa su cuenta de fotos. Treinta y dos seguidores. Ahora treinta y tres.": "She gives me her photo account. Thirty-two followers. Now thirty-three.", "Final · El último colectivo": "Ending · The last bus", "Natalia no se sintió comprendida. Prestá atención a lo que cuenta de sí misma: las pistas están ahí.": "Natalia didn't feel understood. Pay attention to what she tells you about herself: the clues are there.", "Gracias por la tarde.": "Thanks for the afternoon.", "No sé, Rami… creo que somos muy distintos.": "I don't know, Rami… I think we're too different.", "Se va caminando a la parada. Me quedo mirando el puente. Las luces siguen ahí, como si nada.": "She walks off to the bus stop. I stay looking at the bridge. The lights are still there, as if nothing happened.", "RAMIRO Y NATALIA": "RAMIRO & NATALIA", "Continuar": "Continue", "Empezar": "Start", "Nueva partida": "New game", "Finales:": "Endings:", "📷 Ver la foto 36": "📷 See photo 36", "Jugar de nuevo": "Play again", "Volver al título": "Back to title", "¿Seguro? Tocá de nuevo": "Sure? Tap again", "Zárate VN · Un juego de Frandie Games · Juego hecho con IA": "Zárate VN · A game by Frandie Games · Game made with AI", "📜 Historial": "📜 History", "🗺️ Progreso": "🗺️ Progress", "📓 Natalia": "📓 Natalia", "⚙️ Opciones": "⚙️ Options", "Reanudar": "Resume", "▶ Auto": "▶ Auto", "⏩ Saltar": "⏩ Skip", "⏸ Pausa": "⏸ Pause", "Tocá para continuar": "Tap to continue", "Tocá para cerrar": "Tap to close", "36/36 · Puente Zárate–Brazo Largo": "36/36 · Zárate–Brazo Largo Bridge", "📓 Nuevo dato sobre Natalia": "📓 New fact about Natalia", "Datos de Natalia": "Natalia facts", "Momentos clave:": "Key moments:", "Finales descubiertos": "Endings found", "pista": "hint", "¡los encontraste todos! 🎉": "you found them all! 🎉", "Escuchala de verdad, respetá sus decisiones y sé honesto.": "Really listen to her, respect her decisions and be honest.", "No hace falta acertar todo: alcanza con no fallar en lo importante.": "You don't need to get everything right: just don't fail at what matters.", "Probá llevarle la contraria a todo lo que valora…": "Try going against everything she values…", "Elegiste": "You chose", "Todavía no pasó nada.": "Nothing has happened yet.", "decisiones": "decisions", "datos de Natalia": "Natalia facts", "finales": "endings", "??? · Final bloqueado": "??? · Locked ending", "Recién empiezan. Todavía se están midiendo.": "You're just starting. Still getting a feel for each other.", "Está muy cómoda con vos. Se le nota en cómo se ríe.": "She's really comfortable with you. You can tell by how she laughs.", "Te está conociendo. Hay onda, pero todavía duda.": "She's getting to know you. There's a spark, but she's still unsure.", "Algo no le termina de cerrar. Fijate en lo que te cuenta.": "Something doesn't quite click for her. Pay attention to what she tells you.", "Lo que sabés de Natalia": "What you know about Natalia", "Usalo para elegir mejor.": "Use it to choose better.", "🎵 Música": "🎵 Music", "🔊 Efectos": "🔊 Sound effects", "Velocidad del texto:": "Text speed:", "Lenta": "Slow", "Normal": "Normal", "Rápida": "Fast", "Instantánea": "Instant", "Modo auto:": "Auto mode:", "Lento": "Slow", "Rápido": "Fast", "Idioma:": "Language:", "Atajos: Espacio/Enter avanzar · 1-2-3 elegir · Esc pausa · H historial · A auto · Ctrl (mantener) o S saltar": "Shortcuts: Space/Enter advance · 1-2-3 choose · Esc pause · H history · A auto · Ctrl (hold) or S skip", "Una tarde. Seis lugares. Una primera cita.": "One afternoon. Six places. A first date.", "Treinta y seis fotos. Una sola tarde.": "Thirty-six photos. One single afternoon.", "Nadie se baña dos veces en el mismo río.": "No one steps in the same river twice.", "Lo que digas importa. Lo que escuches, más.": "What you say matters. What you hear, even more.", "Saca fotos con la cámara analógica de su abuelo: 36 fotos por rollo.": "She shoots with her grandpa's analog camera: 36 shots per roll.", "Su hermano la sobreprotege y eso la tiene cansada.": "Her brother is overprotective and she's tired of it.", "No soporta a los que se hacen los cancheros.": "She can't stand show-offs.", "Nunca pide el mismo gusto de helado dos veces.": "She never orders the same ice cream flavor twice.", "Escucha Spinetta; se lo ponía su abuelo los domingos.": "She listens to Spinetta; her grandpa played him on Sundays.", "Quiere estudiar fotografía en Buenos Aires, pero le da miedo irse.": "She wants to study photography in Buenos Aires, but she's scared of leaving.", "Su película favorita es \"Amélie\", por los detalles.": "Her favorite movie is \"Amélie\", because of the details.", "Tiene una gata que se llama Rollo, como los rollos de fotos.": "She has a cat named Rollo, like a roll of film.", "Su abuelo era relojero y murió el año pasado.": "Her grandpa was a watchmaker and died last year.", "Quiere revelar los negativos de su abuelo y repetir esas fotos hoy.": "She wants to develop her grandpa's negatives and retake those photos today.", "No soporta que la gente se meta en su vida.": "She hates it when people pry into her life.", "Su abuelo le repetía: \"nadie se baña dos veces en el mismo río\".": "Her grandpa used to say: \"no one steps in the same river twice\".", "Piensa que un puente sirve para irse y para volver.": "She thinks a bridge is for leaving and for coming back.", "Saltar hasta la próxima elección (S / Ctrl)": "Skip to the next choice (S / Ctrl)", "Pausa (Esc)": "Pause (Esc)"};
+const $=id=>document.getElementById(id);
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const jget=(k,d)=>{try{return JSON.parse(store.get(k))||d}catch(e){return d}};
+const SET=Object.assign({mv:.8,sv:.8,spd:24,auto:1,aff:false},jget('zvn_set',{}));
+const saveSet=()=>store.set('zvn_set',JSON.stringify(SET));
+A.mv=SET.mv;A.sv=SET.sv;
+if(!SET.lang)SET.lang=((navigator.languages&&navigator.languages[0])||navigator.language||'es').toLowerCase().startsWith('es')?'es':'en';
+function T(s){if(SET.lang!=='en'||s==null)return s;if(EN[s]!==undefined)return EN[s];const q=EN['"'+s+'"'];return q!==undefined?q.slice(1,-1):s}
+function applyI18n(){document.documentElement.lang=SET.lang;document.querySelectorAll('[data-i]').forEach(el=>{if(el._es===undefined)el._es=el.textContent;el.textContent=T(el._es)});
+ document.querySelectorAll('[data-it]').forEach(el=>{if(el._est===undefined)el._est=el.title;el.title=T(el._est)});
+ document.querySelectorAll('.langb').forEach(b=>b.classList.toggle('act',b.dataset.l===SET.lang))}
+function setLang(l){SET.lang=l;saveSet();applyI18n();
+ if(inGame){if(inChoice){const c=$('choices')._c;$('choices').querySelector('.q').textContent=T(c.q);$('choices').querySelectorAll('button').forEach((b,k)=>b.lastChild.textContent=T(curOpts[k][0]))}
+  else if($('box').style.display==='block'&&!typing){const h=G.hist[G.hist.length-1];if(h&&h.w!=='c')$('text').textContent=full=T(h.t)}}
+ else refreshTitle();if(paused)renderPause()}
+const SCENES=[['plaza','Plaza Mitre'],['peatonal','Peatonal Justa Lima'],['italia','Plaza Italia'],['mercado','Mercado de Zárate'],['costanera','Costanera'],['puente','Puente Zárate–Brazo Largo']];
+const FACTS={camara:'Saca fotos con la cámara analógica de su abuelo: 36 fotos por rollo.',hermano:'Su hermano la sobreprotege y eso la tiene cansada.',canchero:'No soporta a los que se hacen los cancheros.',helado:'Nunca pide el mismo gusto de helado dos veces.',musica:'Escucha Spinetta; se lo ponía su abuelo los domingos.',futuro:'Quiere estudiar fotografía en Buenos Aires, pero le da miedo irse.',peli:'Su película favorita es "Amélie", por los detalles.',gata:'Tiene una gata que se llama Rollo, como los rollos de fotos.',abuelo:'Su abuelo era relojero y murió el año pasado.',negativos:'Quiere revelar los negativos de su abuelo y repetir esas fotos hoy.',zarate:'No soporta que la gente se meta en su vida.',rio:'Su abuelo le repetía: "nadie se baña dos veces en el mismo río".',puente:'Piensa que un puente sirve para irse y para volver.'};
+[['camara','Esta cámara era de mi abuelo'],['hermano','Mi hermano dice que parezco turista'],['canchero','haciéndose el canchero'],['helado','nunca pido lo mismo dos veces'],['musica','Pongo ese disco y mi abuelo'],['futuro','Quiero estudiar fotografía'],['abuelo','Era relojero'],['negativos','Quiero revelarlos'],['zarate','Qué metido este Tomás'],['rio','nadie se baña dos veces'],['puente','para irse y para volver']]
+ .forEach(([id,txt])=>{const k=S.findIndex(x=>(x.s||x.n||'').includes(txt));if(k>=0)S.splice(k+1,0,{fact:id})});
+const NCH=S.filter(x=>x.c).length;
+const END_ORDER=['alta','media','baja'];
+
+let Q=[],i=0,G=null,typing=false,full='',tmr=null,busy=false,curBg=null,inChoice=false,curOpts=[],paused=false,auto=false,skip=false,autoT=null,curWho=null,pauseTab='hist',inGame=false;
+const newRun=()=>({aff:0,log:[],hist:[],facts:[],scene:-1});
+function bgHTML(id){return `<img src="img/${id}.webp" alt="${BG[id].name}" onerror="this.outerHTML=BG['${id}'].svg">`}
+Object.keys(BG).forEach(id=>{const im=new Image();im.src=`img/${id}.webp`});
+function setBg(id){curBg=id;$('bg').innerHTML=bgHTML(id)}
+function setSprite(e,show){const sp=$('sprite');if(e)sp.firstElementChild.innerHTML=natalia(e);if(show!==undefined)sp.classList.toggle('on',!!show)}
+function fx(cls){const sp=$('sprite');sp.classList.remove('hop','recoil');void sp.offsetWidth;sp.classList.add(cls)}
+function updAff(){}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
+function updHud(){$('btnAuto').classList.toggle('act',auto);$('btnSkip').classList.toggle('act',skip);$('hud').style.display=inGame?'flex':'none'}
+
+function say(who,txt){
+ $('box').style.display='block';const nm=$('name'),t=$('text');curWho=who;
+ if(who){nm.style.display='block';nm.textContent=who==='s'?'Natalia':'Ramiro';nm.className=who==='s'?'nat':'ram'}else nm.style.display='none';
+ t.className=who?'':'narr';full=T(txt);t.textContent='';typing=true;$('next').style.display='none';
+ G.hist.push({w:who||'n',t:txt});if(G.hist.length>300)G.hist.shift();
+ clearInterval(tmr);clearTimeout(autoT);
+ if(skip||!SET.spd){endType();return}
+ let k=0;tmr=setInterval(()=>{if(paused)return;k++;t.textContent=full.slice(0,k);
+  if(who&&k%2===0&&full[k-1]!==' ')sfx(who==='s'?'blipN':'blipR');
+  if(k>=full.length)endType()},SET.spd);
+}
+function endType(){clearInterval(tmr);typing=false;$('text').textContent=full;$('next').style.display='block';schedule()}
+function schedule(){clearTimeout(autoT);if(paused||inChoice||busy||!inGame)return;
+ if(skip)autoT=setTimeout(advance,80);else if(auto)autoT=setTimeout(advance,(1000+full.length*38)*SET.auto)}
+function card(t,s){return new Promise(res=>{$('cardT').textContent=t;$('cardS').textContent=s;$('card').classList.add('on');setTimeout(res,750)}).then(()=>new Promise(res=>setTimeout(()=>{$('card').classList.remove('on');res()},skip?500:1100)))}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function autosave(sIdx){store.set('zvn_save',JSON.stringify({s:sIdx,aff:G.aff,log:G.log,hist:G.hist.slice(-150),facts:G.facts,scene:G.scene,date:Date.now()}))}
+
+async function step(){
+ if(busy||paused||!inGame||i>=Q.length)return;
+ const x=Q[i];
+ if(x.fin){i++;return showEnd(x.fin)}
+ i++;
+ if(x.scene){busy=true;$('box').style.display='none';setSprite(null,false);sfx('whoosh');
+  G.scene=SCENES.findIndex(s=>s[0]===x.scene);autosave(S.indexOf(x));
+  setTrack(x.scene);setAmb(x.scene);
+  const p=card(T(x.t),`${G.scene+1}/${SCENES.length} · ${T(x.sub)}`);setTimeout(()=>setBg(x.scene),700);await p;busy=false;return step()}
+ if(x.show){setSprite(x.e,true);return step()}
+ if(x.sfx){sfx(x.sfx);return step()}
+ if(x.photo){showPhoto(true);return}
+ if(x.fact){if(!G.facts.includes(x.fact)){G.facts.push(x.fact);toast(T('📓 Nuevo dato sobre Natalia'))}return step()}
+ if(x.n){say(null,x.n);return}
+ if(x.r){say('r',x.r);return}
+ if(x.s){if(x.e)setSprite(x.e);say('s',x.s);return}
+ if(x.c){showChoice(x.c);return}
+ if(x.ending){return ending()}
+}
+function showChoice(c){
+ skip=false;updHud();clearTimeout(autoT);
+ $('box').style.display='none';const box=$('choices');box.innerHTML=`<div class="q">${esc(T(c.q))}</div>`;
+ inChoice=true;curOpts=shuffle(c.o);
+ curOpts.forEach((o,k)=>{const b=document.createElement('button');b.innerHTML=`<span class="k">${k+1}</span><span></span>`;b.lastChild.textContent=T(o[0]);
+  b.onclick=e=>{e.stopPropagation();pick(c,o)};box.appendChild(b)});
+ box.classList.add('arming');box.style.display='flex';
+ if(document.activeElement)document.activeElement.blur();
+ setTimeout(()=>box.classList.remove('arming'),350);box._c=c;
+}
+function pick(c,o){
+ if(!inChoice||paused)return;inChoice=false;
+ $('choices').style.display='none';G.aff+=o[1];updAff();sfx('select');
+ setTimeout(()=>{if(o[1]>0)sfx('pos',c.w);else if(o[1]<0)sfx('neg',c.w)},180);
+ G.log.push({id:c.id,q:c.q,w:c.w,v:o[1],t:o[0],max:Math.max(...c.o.map(x=>x[1]))});
+ G.hist.push({w:'c',t:o[0]});
+ if(o[1]>0)fx('hop');else if(o[1]<0)fx('recoil');
+ $('sprite').style.filter=o[1]<0?'saturate(.75) brightness(.92)':'';
+ setTimeout(()=>{$('sprite').style.filter=''},2400);
+ const add=o[2].slice();if(o[0].startsWith('"'))add.unshift({r:o[0].endsWith('"')?o[0].slice(1,-1):o[0]});
+ Q.splice(i,0,...add);step();
+}
+function ending(){
+ const k=G.aff>=T_ALTA?'alta':G.aff>=T_MEDIA?'media':'baja';
+ store.del('zvn_save');const got=jget('zvn_endings',[]);if(!got.includes(k)){got.push(k);store.set('zvn_endings',JSON.stringify(got))}
+ auto=false;skip=false;updHud();setTrack(k);Q.splice(i,0,...ENDINGS[k].steps,{fin:k});step();
+}
+const ENDHINT={alta:'Escuchala de verdad, respetá sus decisiones y sé honesto.',media:'No hace falta acertar todo: alcanza con no fallar en lo importante.',baja:'Probá llevarle la contraria a todo lo que valora…'};
+function showEnd(k){
+ const E=ENDINGS[k],got=jget('zvn_endings',[]);inGame=false;updHud();updAff();$('box').style.display='none';
+ $('endT').textContent=T(E.t);$('endR').innerHTML=`${T(E.r)}<br>${T('Datos de Natalia')}: ${G.facts.length}/${Object.keys(FACTS).length}`;
+ const miss=END_ORDER.filter(e=>!got.includes(e));
+ $('endL').innerHTML=`<li style="opacity:.6">${T('Momentos clave:')}</li>`+G.log.filter(l=>l.w>1).map(l=>`<li>${l.v>0?'💗':l.v<0?'💔':'·'} ${T(l.q)}</li>`).join('')
+  +`<li style="margin-top:1.4cqh"><b>${T('Finales descubiertos')}: ${got.length}/3</b>${miss.length?` — ${T('pista')}: ${T(ENDHINT[miss[0]])}`:' — '+T('¡los encontraste todos! 🎉')}</li>`;
+ $('end').style.display='flex';
+}
+let photoOpen=false;
+function showPhoto(inStory){$('photoHint').textContent=T('Tocá para continuar');$('pimg').innerHTML=photoSVG();$('photoOv').style.display='flex';photoOpen=inStory?'story':'view';$('box').style.display='none';store.set('zvn_photo','1');clearTimeout(autoT)}
+$('photoOv').onclick=e=>{e.stopPropagation();const m=photoOpen;$('photoOv').style.display='none';photoOpen=false;if(m==='story')step()};
+function advance(){
+ if(busy||inChoice||paused||!inGame||photoOpen)return;
+ if(typing){endType();return}
+ step();
+}
+
+/* ---------- PAUSA ---------- */
+function openPause(tab){
+ if(!inGame)return;
+ paused=true;clearTimeout(autoT);if(tab)pauseTab=tab;
+ if(A.ctx){A.lp.frequency.setTargetAtTime(700,A.ctx.currentTime,.15)}
+ $('pause').style.display='flex';$('btnTitle').textContent=T('Volver al título');renderPause();
+}
+function closePause(){
+ paused=false;$('pause').style.display='none';
+ if(A.ctx){A.lp.frequency.setTargetAtTime(2600,A.ctx.currentTime,.15)}
+ if(!typing&&!inChoice)schedule();
+}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function mood(){
+ if(!G.log.length)return['🌱',T('Recién empiezan. Todavía se están midiendo.')];
+ const mx=G.log.reduce((a,l)=>a+l.max,0),r=G.aff/mx;
+ return r>=.65?['💗',T('Está muy cómoda con vos. Se le nota en cómo se ríe.')]:r>=.3?['🙂',T('Te está conociendo. Hay onda, pero todavía duda.')]:['😕',T('Algo no le termina de cerrar. Fijate en lo que te cuenta.')];
+}
+function renderPause(){
+ document.querySelectorAll('#ptabs button').forEach(b=>b.classList.toggle('act',b.dataset.t===pauseTab));
+ const P=$('pbody');let h='';
+ if(pauseTab==='hist'){
+  h='<div class="hist">'+(G.hist.length?G.hist.map(e=>e.w==='c'?`<div class="hc">➜ ${T('Elegiste')}: ${esc(T(e.t))}</div>`:e.w==='n'?`<div class="hn">${esc(T(e.t))}</div>`:`<div><b class="${e.w==='s'?'tn':'tr'}">${e.w==='s'?'Natalia':'Ramiro'}:</b> ${esc(T(e.t))}</div>`).join(''):`<div class="hn">${T('Todavía no pasó nada.')}</div>`)+'</div>';
+ }else if(pauseTab==='prog'){
+  const got=jget('zvn_endings',[]),[em,mt]=mood();
+  h=`<div class="route">${SCENES.map(([id,nm],k)=>`<div class="stop ${k<G.scene?'done':k===G.scene?'now':''}"><span class="dot">${k<G.scene?'✓':k+1}</span><span>${T(nm)}</span></div>`).join('<div class="lnk"></div>')}</div>
+  <div class="stats"><div><b>${G.log.length}/${NCH}</b><small>${T('decisiones')}</small></div><div><b>${G.facts.length}/${Object.keys(FACTS).length}</b><small>${T('datos de Natalia')}</small></div><div><b>${got.length}/3</b><small>${T('finales')}</small></div></div>
+  <div class="mood"><span>${em}</span>${mt}</div>
+  <div class="ends">${END_ORDER.map(e=>`<div class="${got.includes(e)?'on':''}">${got.includes(e)?T(ENDINGS[e].t):T('??? · Final bloqueado')}</div>`).join('')}</div>`;
+ }else if(pauseTab==='nat'){
+  h=`<div class="facts"><p class="sub">${T('Lo que sabés de Natalia')} (${G.facts.length}/${Object.keys(FACTS).length}). ${T('Usalo para elegir mejor.')}</p>${Object.keys(FACTS).map(k=>G.facts.includes(k)?`<div class="f on">📌 ${T(FACTS[k])}</div>`:`<div class="f">🔒 ???</div>`).join('')}</div>`;
+ }else{
+  const sp=[[40,'Lenta'],[24,'Normal'],[10,'Rápida'],[0,'Instantánea']],au=[[1.5,'Lento'],[1,'Normal'],[.6,'Rápido']];
+  h=`<div class="opts">
+  <label>${T('🎵 Música')} <input type="range" min="0" max="1" step=".05" value="${SET.mv}" id="oMv"></label>
+  <label>${T('🔊 Efectos')} <input type="range" min="0" max="1" step=".05" value="${SET.sv}" id="oSv"></label>
+  <div>${T('Velocidad del texto:')} ${sp.map(([v,n])=>`<button class="chip ${SET.spd===v?'act':''}" data-spd="${v}">${T(n)}</button>`).join('')}</div>
+  <div>${T('Modo auto:')} ${au.map(([v,n])=>`<button class="chip ${SET.auto===v?'act':''}" data-au="${v}">${T(n)}</button>`).join('')}</div>
+  <div>${T('Idioma:')} <button class="chip langb ${SET.lang==='es'?'act':''}" data-l="es">Español</button><button class="chip langb ${SET.lang==='en'?'act':''}" data-l="en">English</button></div>
+  <p class="sub">${T('Atajos: Espacio/Enter avanzar · 1-2-3 elegir · Esc pausa · H historial · A auto · Ctrl (mantener) o S saltar')}</p></div>`;
+ }
+ P.innerHTML=h;
+ if(pauseTab==='hist')P.firstElementChild.scrollTop=1e6;
+ if(pauseTab==='opts'){
+  P.querySelectorAll('.langb').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+  $('oMv').oninput=e=>{SET.mv=A.mv=+e.target.value;saveSet();if(A.ctx){const n=A.ctx.currentTime;A.mg.gain.cancelScheduledValues(n);A.mg.gain.setTargetAtTime(A.mv*.55,n,.05);A.ag.gain.setTargetAtTime(A.mv,n,.05)}};
+  $('oSv').oninput=e=>{SET.sv=A.sv=+e.target.value;saveSet();if(A.ctx)A.sg.gain.value=A.sv*.7};
+  $('oSv').onchange=()=>sfx('pos');
+  P.querySelectorAll('[data-spd]').forEach(b=>b.onclick=()=>{SET.spd=+b.dataset.spd;saveSet();renderPause()});
+  P.querySelectorAll('[data-au]').forEach(b=>b.onclick=()=>{SET.auto=+b.dataset.au;saveSet();renderPause()});
+ }
+}
+document.querySelectorAll('#ptabs button').forEach(b=>b.onclick=()=>{pauseTab=b.dataset.t;sfx('select');renderPause()});
+$('btnResume').onclick=closePause;
+$('btnTitle').onclick=()=>{const b=$('btnTitle');if(b.textContent!==T('¿Seguro? Tocá de nuevo')){b.textContent=T('¿Seguro? Tocá de nuevo');return}closePause();toTitle()};
+
+/* ---------- INICIO / TÍTULO ---------- */
+function resetUI(){clearInterval(tmr);clearTimeout(autoT);typing=false;inChoice=false;busy=false;paused=false;auto=false;skip=false;
+ ['box','choices','end','pause','photoOv'].forEach(id=>$(id).style.display='none');setSprite(null,false);}
+function begin(fromSave){
+ initAudio();titleAnim(false);$('bg').innerHTML='';curBg=null;resetUI();
+ const sv=fromSave&&jget('zvn_save',null);
+ G=newRun();
+ if(sv){Object.assign(G,{aff:sv.aff,log:sv.log,hist:sv.hist,facts:sv.facts});Q=S.slice(sv.s)}else Q=S.slice();
+ i=0;inGame=true;updAff();updHud();$('title').style.display='none';step();
+}
+function toTitle(){resetUI();inGame=false;G=G||newRun();updHud();updAff();setBg('plaza');$('title').style.display='flex';refreshTitle();setTrack('title');setAmb(null)}
+const TSHOW=['plaza','peatonal','italia','mercado','costanera','puente'],TLINES=['Una tarde. Seis lugares. Una primera cita.','Treinta y seis fotos. Una sola tarde.','Nadie se baña dos veces en el mismo río.','Lo que digas importa. Lo que escuches, más.'],TEXP=['happy','think','grin','tender','smug','happy'];
+let tIdx=0,tTimer=null;
+function titleAnim(on){
+ clearInterval(tTimer);if(!on)return;
+ const tick=()=>{const a=$('ts'+(tIdx%2)),b=$('ts'+((tIdx+1)%2));const id=TSHOW[tIdx%TSHOW.length];
+  a.style.backgroundImage=`url(img/${id}.webp)`;a.classList.remove('on','zin','zout');void a.offsetWidth;a.classList.add('on',tIdx%2?'zout':'zin');b.classList.remove('on');
+  $('tnat').firstElementChild.innerHTML=uniq(natalia(TEXP[tIdx%TEXP.length]),'tn');
+  const tg=$('tTag');tg.style.opacity=0;const li=tIdx%TLINES.length;setTimeout(()=>{tg.textContent=T(TLINES[li]);tg.style.opacity=.8},600);
+  tIdx++};
+ tick();tTimer=setInterval(tick,7000);
+ if(!$('tparts').children.length)$('tparts').innerHTML=[...Array(22)].map(()=>{const s=4+Math.random()*14;return `<span style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s"></span>`}).join('');
+}
+function refreshTitle(){titleAnim(true);
+ const sv=jget('zvn_save',null),got=jget('zvn_endings',[]);
+ $('btnCont').style.display=sv?'inline-block':'none';
+ if(sv)$('btnCont').textContent=`${T('Continuar')} · ${SCENES[sv.scene]?T(SCENES[sv.scene][1]):''}`;
+ $('btnStart').textContent=T(sv?'Nueva partida':'Empezar');
+ $('btnPhoto').style.display=store.get('zvn_photo')?'inline-block':'none';
+ $('titleEnds').innerHTML=`${T('Finales:')} ${END_ORDER.map(e=>got.includes(e)?{alta:'💗',media:'🙂',baja:'💔'}[e]:'🔒').join(' ')}`;
+}
+$('btnStart').onclick=()=>begin(false);
+$('btnPhoto').onclick=e=>{e.stopPropagation();showPhoto(false);$('photoHint').textContent=T('Tocá para cerrar')};
+$('btnCont').onclick=()=>begin(true);
+$('btnAgain').onclick=()=>begin(false);
+$('btnEndTitle').onclick=toTitle;
+
+/* ---------- CONTROLES ---------- */
+$('box').addEventListener('click',advance);
+$('game').addEventListener('click',e=>{if(e.target.closest('#bg')||e.target.id==='bgShade'||e.target===$('game'))advance()});
+$('game').addEventListener('wheel',e=>{if(e.deltaY<0&&inGame&&!paused)openPause('hist')});
+$('btnPause').onclick=e=>{e.stopPropagation();openPause()};
+$('btnAuto').onclick=e=>{e.stopPropagation();auto=!auto;skip=false;updHud();if(!typing)schedule()};
+$('btnSkip').onclick=e=>{e.stopPropagation();if(inChoice)return;skip=!skip;auto=false;updHud();if(skip){if(typing)endType();else schedule()}};
+document.addEventListener('keydown',e=>{
+ if(photoOpen&&!inGame){if(e.key==='Escape'||e.code==='Enter'||e.code==='Space')$('photoOv').click();return}
+ if(!inGame)return;
+ if(photoOpen){if(['Space','Enter','Escape'].includes(e.code)||e.key==='Escape')$('photoOv').click();return}
+ if(e.key==='Escape'){paused?closePause():openPause();return}
+ if(paused)return;
+ if(e.key==='h'||e.key==='H'){openPause('hist');return}
+ if(e.key==='a'||e.key==='A'){$('btnAuto').click();return}
+ if(e.key==='s'||e.key==='S'){$('btnSkip').click();return}
+ if(e.key==='Control'&&!e.repeat){if(!skip)$('btnSkip').click();return}
+ if(inChoice){const n=parseInt(e.key);if(n>=1&&n<=curOpts.length&&!$('choices').classList.contains('arming'))pick($('choices')._c,curOpts[n-1]);return}
+ if(['Space','Enter'].includes(e.code)){e.preventDefault();advance()}
+});
+document.addEventListener('keyup',e=>{if(e.key==='Control'&&skip){skip=false;updHud()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&inGame&&!paused)openPause()});
+document.addEventListener('pointerdown',()=>{if(!A.ctx){initAudio();if(!inGame)setTrack('title')}},{once:true});
+
+
+setBg('plaza');G=newRun();updHud();applyI18n();refreshTitle();
+document.querySelectorAll('#title .langb').forEach(b=>b.onclick=e=>{e.stopPropagation();setLang(b.dataset.l);sfx('select')});
+</script>
+<!-- frandie-lobby-btn -->
+<script>
+(function(){
+  var host=document.createElement('div');
+  host.style.cssText='position:fixed;top:4px;left:4px;z-index:2147483647;';
+  var r=host.attachShadow({mode:'open'});
+  r.innerHTML='<style>a{display:inline-flex;align-items:center;gap:5px;font:600 11px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;background:rgba(15,15,25,.62);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 10px;text-decoration:none;opacity:.5;transition:opacity .2s;backdrop-filter:blur(4px);-webkit-tap-highlight-color:transparent}a:hover,a:focus{opacity:1}</style><a href="../" id="b" title="Volver al inicio">&#8592; Inicio</a>';
+  var L='';try{L=localStorage.getItem('frandie_lang')||''}catch(e){}
+  if(L!=='es'&&L!=='en')L=((navigator.language||'es').toLowerCase().indexOf('es')===0)?'es':'en';
+  if(L==='en'){var b=r.getElementById('b');b.title='Back to home';b.innerHTML='&#8592; Home'}
+  if(location.protocol==='file:')r.getElementById('b').href='../index.html';
+  function add(){document.body.appendChild(host);}
+  if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
+  document.addEventListener('pointerlockchange',function(){host.style.display=document.pointerLockElement?'none':'';});
+})();
+</script>
+<!-- /frandie-lobby-btn -->
+</body>
+</html>
